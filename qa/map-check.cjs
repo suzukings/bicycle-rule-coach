@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: MIT
-// Local UI/integration checks. Run with Node + Playwright, BRC_MODEL_DIR
-// (unmodified model, shards, JS and WASM), and optionally BRC_CHROMIUM.
+// Run with Node + Playwright. Optionally set BRC_CHROMIUM or WEBKIT=1.
 // No network fallback, microphone, camera hardware, or audible speech.
 // Browser inference, the app, the MP4 decoder and canvas drawing are real.
 'use strict';
-const {chromium} = require('playwright');
+const {chromium,webkit} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -12,9 +11,9 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const prefix = '/bicycle-rule-coach/';
 const fixture = 'training/Bicycle_Rule_Coach_3D_Mobile.mp4';
-const assets = process.env.BRC_MODEL_DIR;
+
 const mime = {'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html; charset=utf-8',
-  '.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm',
+  '.png':'image/png','.webmanifest':'application/manifest+json','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm',
   '.bin':'application/octet-stream','.mp3':'audio/mpeg','.mp4':'video/mp4','.jpg':'image/jpeg'};
 const server=http.createServer(async (req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
@@ -76,7 +75,7 @@ function testDevices(clip) {
     const v=document.createElement('video');
     v.muted=true;
     v.playsInline=true;
-    v.src=clip;
+    v.src=URL.createObjectURL(new Blob([globalThis.brcBytes('Bicycle_Rule_Coach_3D_Mobile.mp4')],{type:'video/mp4'}));
     await v.play();
     function draw() {
       if (track.readyState==='ended') {
@@ -162,18 +161,12 @@ async function exercise(browser,base,lang) {
   const page=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'});
   page.setDefaultTimeout(30000);
   const errors=[],denied=[],models=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,210));});
+  page.on('console',m=>{if(m.type()==='error'||m.text().startsWith('Setup failed'))console.error(m.text().slice(0,160));});
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.protocol==='blob:'||url.protocol==='data:')return route.continue();
     if (url.href.startsWith(base) && ['GET','HEAD'].includes(route.request().method())) return route.continue();
-    const name=path.basename(url.pathname);
-    if(['https://cdn.jsdelivr.net','https://storage.googleapis.com'].includes(url.origin) &&
-        /^(tf\.min\.js|coco-ssd\.min\.js|tf-backend-wasm\.min\.js|tfjs-backend-wasm[\w-]*\.wasm|model\.json|group1-shard[1-5]of5)$/.test(name)) {
-      models.push(name);
-      const body=await fs.promises.readFile(path.join(assets,name));
-      return route.fulfill({contentType:mime[path.extname(name)]||'application/octet-stream',
-        headers:{'access-control-allow-origin':'*'},body});
-    }
     denied.push(url.origin+url.pathname);
     return route.abort();
   });
@@ -212,7 +205,7 @@ async function exercise(browser,base,lang) {
       await page.waitForFunction(()=>testLive.frames.some(f=>f.drawn),null,{timeout:15500});
       await shot('model-'+id);
       if(scene==='river' && mode==='bicycle') {
-        await page.waitForFunction(()=>testLive.speech.some(x=>x.cue!=='loading')||testLive.sound.some(x=>x.offset>0),null,{timeout:14000});
+        await page.waitForFunction(()=>testLive.sound.some(x=>x.offset>0),null,{timeout:14000});
         await page.locator('#left').click();
         await page.waitForTimeout(1050);
         await shot('turned-'+id);
@@ -258,12 +251,12 @@ async function exercise(browser,base,lang) {
 }
 
 (async()=>{
-  if (!assets) throw new Error('Set BRC_MODEL_DIR to a local copy of the pinned JS, WASM and model files.');
+
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base='http://127.0.0.1:'+server.address().port+prefix;
   let browser;
   try {
-    browser=await chromium.launch({executablePath:process.env.BRC_CHROMIUM,args:['--disable-gpu']});
+    browser=process.env.WEBKIT?await webkit.launch({executablePath:process.env.WK_BINARY}):await chromium.launch({executablePath:process.env.BRC_CHROMIUM,args:['--disable-gpu','--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run']});
     for (const lang of (process.env.TEST_LANG?[process.env.TEST_LANG]:['ja','en'])) await exercise(browser,base,lang);
   } finally {
     await browser?.close();

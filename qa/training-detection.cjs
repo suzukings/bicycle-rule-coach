@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // node qa/training-detection.cjs > new-report.json
-// Optional BRC_MODEL_DIR (pinned model files), BRC_CHROMIUM (executable).
+// Optional BRC_CHROMIUM (executable).
 // Measurements use the player code. The browser receives no scene metadata,
 // class labels or expected boxes. Only Node scores the returned predictions.
 'use strict';
@@ -31,7 +31,7 @@ async function measure(videoBytes, times) {
       const p=new URL(req.url,'http://localhost').pathname;
       if (p==='/') return res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><title>Video test</title>');
       if (p==='/local.mp4') return res.writeHead(200,{'Content-Type':'video/mp4'}).end(videoBytes);
-      if (!/^\/(src\/[\w-]+|training\/frame)\.mjs$/.test(p)) return res.writeHead(403).end();
+      if (p!=='/runtime/engine-051.js' && !/^\/(src\/[\w-]+|training\/frame)\.mjs$/.test(p)) return res.writeHead(403).end();
       const data=await fs.readFile(path.join(root,p));
       res.writeHead(200,{'Content-Type':'text/javascript'}).end(data);
     } catch { res.writeHead(404).end(); }
@@ -43,13 +43,6 @@ async function measure(videoBytes, times) {
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     if (process.env.BRC_TRACE) page.on('console',msg=>console.error(msg.text().slice(0,240)));
-    if (process.env.BRC_MODEL_DIR) for (const prefix of ['https://cdn.jsdelivr.net/**','https://storage.googleapis.com/**']) {
-      await page.route(prefix, async route=>{
-        const name=path.basename(new URL(route.request().url()).pathname);
-        return route.fulfill({contentType:mime[path.extname(name)]||'application/octet-stream',
-          path:path.join(process.env.BRC_MODEL_DIR,name),headers:{'access-control-allow-origin':'*'}});
-      });
-    }
     await page.goto(origin+'/');
     const result=await page.evaluate(async times=>{
       const {openRideVideo}=await import('./src/ride-video.mjs');
@@ -75,7 +68,7 @@ async function measure(videoBytes, times) {
           if (r.status!=='done') throw new Error('Analysis failed at '+seconds);
           frames.push({seconds,elapsedMs:r.elapsedMs,detections:r.detections});
         }
-        return {backend:globalThis.tf.getBackend(),setupMs,width:clip.video.videoWidth,height:clip.video.videoHeight,
+        return {backend:detector.backend,setupMs,width:clip.video.videoWidth,height:clip.video.videoHeight,
           duration:clip.duration,frames};
       } finally {
         detector.dispose();
@@ -244,7 +237,7 @@ async function main() {
   result.timingMs=timings(result.frames.filter(f=>f.scene!=='credits'));
   result.videoSha256=sha256(clip);
   result.codeSha256={};
-  for (const file of ['training/frame.mjs','src/ride-detection.mjs','src/vision.mjs','src/road-evidence.mjs',
+  for (const file of ['training/frame.mjs','src/ride-detection.mjs','src/vision.mjs','src/objects.mjs','runtime/engine-051.js','src/road-evidence.mjs',
       'src/signal-review-adapter.mjs','src/ride-video.mjs']) {
     result.codeSha256[file]=sha256(await fs.readFile(path.join(root,file)));
   }
