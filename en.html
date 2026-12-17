@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#122838">
   <meta name="description" content="Learn Japan's traffic rules for bicycles, qualifying electric kick scooters, and qualifying powered wheelchairs. Explore simulated intersections and review footage on your device.">
   <title>Bicycle Rule Coach</title>
-  <link rel="stylesheet" href="./style.css?v=dd74325c">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=review-beta-20261217">
   <link rel="stylesheet" href="./evidence.css">
 </head>
 <body>
@@ -41,6 +43,7 @@
     <p id="language-status" class="sub" role="status"></p>
     <nav class="row navigation" aria-label="App views">
       <button type="button" class="selected" aria-pressed="true" data-page="learn">Rule demos</button>
+      <button type="button" aria-pressed="false" data-page="demo">Detection demo</button>
       <button type="button" aria-pressed="false" data-page="capture">Record</button>
       <button type="button" aria-pressed="false" data-page="review">Review</button>
     </nav>
@@ -102,38 +105,46 @@
       </article>
     </section>
 
+    <section id="demo" aria-label="Detection demo" hidden>
+      <div class="heading"><div><h2>What would you check along the way?</h2></div></div>
+      <p class="box">As the scene changes, different signals, signs, people, and vehicles come into view. Learn what to check from the candidates visible in the footage.</p>
+      <div id="detection-demo"></div>
+      <div id="demo-use-cases"></div>
+    </section>
+
     <section id="capture" aria-label="Camera recording" hidden>
       <div class="heading"><div><p class="sub">Up to two minutes per recording</p><h2>Record with the forward-facing camera</h2></div></div>
-      <fieldset id="record-profile" class="panel mobility-selector" hidden>
-        <legend>Travel mode for this recording</legend>
-        <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
-        <div id="record-context-wrap" class="lesson-context" hidden>
-          <label for="record-context">Where you traveled throughout the recording</label>
-          <select id="record-context">
-            <option value="">Unspecified or mixed conditions</option>
-            <option value="road">Roadway</option>
-            <option value="eligibleSidewalk">Sidewalk with vehicle requirements and signs confirmed</option>
-          </select>
-        </div>
-        <p class="sub">If you are unsure of the vehicle category or riding conditions, review will show possible detections and what to verify.</p>
-      </fieldset>
-      <div class="grid">
+      <div class="media-flow">
         <article class="panel screen">
           <div class="stage camera-stage">
-            <video id="camera" playsinline muted hidden></video>
+            <video id="camera" aria-label="Camera view" playsinline muted hidden></video>
             <p id="camera-placeholder">Camera is off</p>
           </div>
-          <div class="player row">
+          <div class="player row media-actions">
             <button type="button" id="start" class="primary">Turn on the camera</button>
             <button type="button" id="stop" hidden>Stop</button>
+            <button type="button" id="expand-camera" aria-pressed="false" hidden>Expand view</button>
           </div>
+          <p id="record-status" class="media-status" role="status">Check the camera angle while stopped.</p>
         </article>
+        <fieldset id="record-profile" class="panel mobility-selector" hidden>
+          <legend>Travel mode for this recording</legend>
+          <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
+          <div id="record-context-wrap" class="lesson-context" hidden>
+            <label for="record-context">Where you traveled throughout the recording</label>
+            <select id="record-context">
+              <option value="">Unspecified or mixed conditions</option>
+              <option value="road">Roadway</option>
+              <option value="eligibleSidewalk">Sidewalk with vehicle requirements and signs confirmed</option>
+            </select>
+          </div>
+          <p class="sub">If you are unsure of the vehicle category or riding conditions, review will show possible detections and what to verify.</p>
+        </fieldset>
         <article class="panel readout">
           <h3>Recording settings</h3>
           <label class="check"><input type="checkbox" id="phone-light"> <span>Use the phone light while recording</span></label>
           <p class="sub" id="phone-light-status" role="status">On supported devices, the light turns on when recording starts. Set this while stopped and use the vehicle’s headlight at night.</p>
-          <p id="record-status" role="status">Check the camera angle while stopped. The preview and analysis pause during recording.</p>
-          <p class="box">Target: 640 × 360 at 15 fps. The app records forward video until you stop recording or leave this view. It records video without audio or location data.</p>
+          <p class="sub">The preview pauses during recording. Audio and location are excluded.</p>
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">Open Google Maps while stopped ↗</a>
         </article>
       </div>
@@ -141,13 +152,35 @@
 
     <section id="review" aria-label="Review footage" hidden>
       <div class="heading"><div><p class="sub">Review while stopped</p><h2>Review your recording</h2></div></div>
-      <div class="grid">
+      <div class="media-flow">
         <article class="panel screen">
           <div class="stage camera-stage">
-            <video id="clip" playsinline muted controls preload="metadata" hidden></video>
+            <video id="clip" aria-label="Recording preview" playsinline muted controls preload="metadata" hidden></video>
             <p id="clip-placeholder">Your unsaved recording will appear here</p>
           </div>
-          <div class="player row"><a id="save" class="button" hidden>Save video</a><button type="button" id="clear" hidden>Discard recording</button></div>
+          <section class="clip-tools" id="clip-tools" aria-labelledby="clip-title" hidden>
+            <div class="clip-heading">
+              <h3 id="clip-title">Recording preview</h3>
+              <p id="clip-meta" role="status"></p>
+            </div>
+            <div class="player row clip-versions" role="group" aria-label="Video to preview and save">
+              <button type="button" class="selected" id="preview-original" aria-pressed="true" aria-controls="clip">Original</button>
+              <button type="button" id="preview-compressed" aria-pressed="false" aria-controls="clip" disabled>Compressed</button>
+            </div>
+            <div class="clip-compression">
+              <div class="player row clip-actions">
+                <button type="button" id="compress-clip" disabled>Compress on device</button>
+                <button type="button" id="cancel-compress" hidden>Cancel compression</button>
+              </div>
+              <progress id="compression-progress" max="1" value="0" aria-label="Video compression progress" hidden></progress>
+              <p id="compression-status" role="status"></p>
+            </div>
+            <div class="player row clip-actions clip-save">
+              <a id="save" class="button" hidden>Save video</a>
+              <button type="button" id="clear" hidden>Discard recording</button>
+              <button type="button" id="expand-review" aria-pressed="false">Expand view</button>
+            </div>
+          </section>
         </article>
         <article class="panel readout">
           <h3>Possible detections</h3>
@@ -228,8 +261,12 @@
       </ul>
       <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">Ministry of Land, Infrastructure, Transport and Tourism guide to bicycle travel</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">Tokyo Metropolitan Police cycling rules</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">National Police Agency cycling portal</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">Road Traffic Act Enforcement Order</a></p>
     </details>
+    <footer class="panel guide release-links">
+      <p>Try the demo without an account. You can reuse the open source or suggest an improvement.</p>
+      <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">Source (MIT)</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">Suggest an improvement on GitHub</a><a class="button" href="./privacy.html#en">Recording and privacy</a></div>
+    </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=night-crossing-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=review-beta-20261217"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>

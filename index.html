@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#122838">
   <meta name="description" content="自転車、特定小型の電動キックボード、基準に適合する電動車いすのルールを、交差点のデモと手元の映像で確認するウェブアプリ。">
   <title>自転車ルールコーチ</title>
-  <link rel="stylesheet" href="./style.css?v=dd74325c">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=review-beta-20261217">
   <link rel="stylesheet" href="./evidence.css">
 </head>
 <body>
@@ -34,6 +36,7 @@
     </fieldset>
     <nav class="row navigation" aria-label="画面を選ぶ">
       <button type="button" class="selected" aria-pressed="true" data-page="learn">ルールデモ</button>
+      <button type="button" aria-pressed="false" data-page="demo">映像の検知デモ</button>
       <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
       <button type="button" aria-pressed="false" data-page="review">振り返り</button>
     </nav>
@@ -95,38 +98,46 @@
       </article>
     </section>
 
+    <section id="demo" aria-label="映像の検知デモ" hidden>
+      <div class="heading"><div><h2>映像を見ながら、何を確かめる？</h2></div></div>
+      <p class="box">道を進むと、信号や標識、人や車の見え方が変わります。映像に出た候補から、次に何を確かめるかを学びます。</p>
+      <div id="detection-demo"></div>
+      <div id="demo-use-cases"></div>
+    </section>
+
     <section id="capture" aria-label="カメラ録画" hidden>
       <div class="heading"><div><p class="sub">連続録画は最大2分</p><h2>前方カメラを録画</h2></div></div>
-      <fieldset id="record-profile" class="panel mobility-selector" hidden>
-        <legend>録画時の区分</legend>
-        <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
-        <div id="record-context-wrap" class="lesson-context" hidden>
-          <label for="record-context">録画全体の通行場所</label>
-          <select id="record-context">
-            <option value="">指定しない・条件が混在</option>
-            <option value="road">車道</option>
-            <option value="eligibleSidewalk">特例の車体要件・標識を確認した歩道</option>
-          </select>
-        </div>
-        <p class="sub">区分や条件が確かめられない場合は、振り返りで候補と確認点を表示します。</p>
-      </fieldset>
-      <div class="grid">
+      <div class="media-flow">
         <article class="panel screen">
           <div class="stage camera-stage">
-            <video id="camera" playsinline muted hidden></video>
+            <video id="camera" aria-label="カメラの映像" playsinline muted hidden></video>
             <p id="camera-placeholder">カメラはオフ</p>
           </div>
-          <div class="player row">
+          <div class="player row media-actions">
             <button type="button" id="start" class="primary">カメラを起動</button>
             <button type="button" id="stop" hidden>終了</button>
+            <button type="button" id="expand-camera" aria-pressed="false" hidden>画面を広げる</button>
           </div>
+          <p id="record-status" class="media-status" role="status">停車中にカメラの向きを確認してください。</p>
         </article>
+        <fieldset id="record-profile" class="panel mobility-selector" hidden>
+          <legend>録画時の区分</legend>
+          <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
+          <div id="record-context-wrap" class="lesson-context" hidden>
+            <label for="record-context">録画全体の通行場所</label>
+            <select id="record-context">
+              <option value="">指定しない・条件が混在</option>
+              <option value="road">車道</option>
+              <option value="eligibleSidewalk">特例の車体要件・標識を確認した歩道</option>
+            </select>
+          </div>
+          <p class="sub">区分や条件が確かめられない場合は、振り返りで候補と確認点を表示します。</p>
+        </fieldset>
         <article class="panel readout">
           <h3>録画の設定</h3>
-          <p id="record-status" role="status">止まった状態でカメラの向きを確認してください。録画中は映像表示と解析を休止します。</p>
           <label class="check"><input type="checkbox" id="phone-light"> <span>スマホの補助ライトをつけて録画</span></label>
           <p class="sub" id="phone-light-status" role="status">対応端末では録画の開始時に点灯します。停車中に設定し、夜道では車体の前照灯を使います。</p>
-          <p class="box">目標 640×360・15 fps。マイクと位置情報は使いません。録画を終了するか、この画面が隠れるまで前方映像を記録します。</p>
+          <p class="sub">録画中はプレビューを休止します。マイクと位置情報は使いません。</p>
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">停車中に Google マップを開く ↗</a>
         </article>
       </div>
@@ -134,13 +145,35 @@
 
     <section id="review" aria-label="振り返り" hidden>
       <div class="heading"><div><p class="sub">停止中の確認</p><h2>録画を見直す</h2></div></div>
-      <div class="grid">
+      <div class="media-flow">
         <article class="panel screen">
           <div class="stage camera-stage">
-            <video id="clip" playsinline muted controls preload="metadata" hidden></video>
+            <video id="clip" aria-label="録画プレビュー" playsinline muted controls preload="metadata" hidden></video>
             <p id="clip-placeholder">保存前の録画がここに表示されます</p>
           </div>
-          <div class="player row"><a id="save" class="button" hidden>映像を保存</a><button type="button" id="clear" hidden>録画を消去</button></div>
+          <section class="clip-tools" id="clip-tools" aria-labelledby="clip-title" hidden>
+            <div class="clip-heading">
+              <h3 id="clip-title">録画プレビュー</h3>
+              <p id="clip-meta" role="status"></p>
+            </div>
+            <div class="player row clip-versions" role="group" aria-label="プレビューと保存に使う動画">
+              <button type="button" class="selected" id="preview-original" aria-pressed="true" aria-controls="clip">元の動画</button>
+              <button type="button" id="preview-compressed" aria-pressed="false" aria-controls="clip" disabled>圧縮版</button>
+            </div>
+            <div class="clip-compression">
+              <div class="player row clip-actions">
+                <button type="button" id="compress-clip" disabled>端末内で圧縮</button>
+                <button type="button" id="cancel-compress" hidden>圧縮を中止</button>
+              </div>
+              <progress id="compression-progress" max="1" value="0" aria-label="動画の圧縮進捗" hidden></progress>
+              <p id="compression-status" role="status"></p>
+            </div>
+            <div class="player row clip-actions clip-save">
+              <a id="save" class="button" hidden>映像を保存</a>
+              <button type="button" id="clear" hidden>録画を消去</button>
+              <button type="button" id="expand-review" aria-pressed="false">画面を広げる</button>
+            </div>
+          </section>
         </article>
         <article class="panel readout">
           <h3>映像から確認する候補</h3>
@@ -151,7 +184,7 @@
             <button type="button" id="analyze-near" disabled>この時間の前後を解析</button>
             <button type="button" id="cancel-analysis" hidden>中止</button>
           </div>
-          <p class="box">信号の色、人、車、自転車を候補として表示します。信号の適用、距離、優先関係や違反は実際の場面を見て確認してください。</p>
+          <p class="box">信号、青い丸形標識、人、車、自転車を候補として表示します。通行条件や実際の間隔は現地で確認します。</p>
         </article>
       </div>
       <div id="findings" class="results" aria-label="解析したコマ"></div>
@@ -221,8 +254,12 @@
       </ul>
       <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">国土交通省 自転車は道路のどこを走るか</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">警視庁 自転車の交通ルール</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">警察庁 自転車ポータル</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">道路交通法施行令</a></p>
     </details>
+    <footer class="panel guide release-links">
+      <p>このデモは登録なしで試せます。公開ソースを使ったり、改善したい点を伝えたりできます。</p>
+      <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">ソース（MIT）</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">改善の要望（GitHub）</a><a class="button" href="./privacy.html#ja">録画とプライバシー</a></div>
+    </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=night-crossing-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=review-beta-20261217"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>

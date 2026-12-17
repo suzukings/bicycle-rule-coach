@@ -1,4 +1,4 @@
-import { openCamera, startRecording } from './capture.mjs';
+import { openCamera, startRecording } from './capture.mjs?v=review-beta-20261217';
 import { drawScene } from './scene.mjs';
 import { sampleTimes } from './scenarios.mjs';
 import { getProfileStatus, profileReviewPrompts } from './mobility-rules.mjs';
@@ -7,6 +7,9 @@ import { encounterCases, encounterEvidence, focusedSampleTimes } from './encount
 import { englishProfile, englishScene } from './english-lessons.mjs';
 import { englishCase, englishReviewPrompts } from './english-evidence.mjs';
 import { recordingLightSupported, setRecordingLight, hasLowLight } from './recording-light.mjs';
+import { canCompressClip, compressClip } from './clip-compression.mjs';
+import { mountDetectionDemo } from './detection-demo.mjs';
+import { mountUseCases } from './demo-use-cases.mjs';
 
 const $ = (id) => document.getElementById(id);
 const english = document.documentElement.lang === 'en';
@@ -34,12 +37,17 @@ const firstAnswers = new Map();
 let demoTimer;
 let camera;
 let opening = false;
+let cameraPermission;
 let finalizing = false;
 let cameraRequest = 0;
 let recording;
 let clip;
+let compression;
 let analysis;
 let speaking;
+let expandedMedia;
+const detectionDemo = $('detection-demo') ? mountDetectionDemo($('detection-demo')) : undefined;
+mountUseCases($('demo-use-cases'), english);
 
 function stopSpeech() {
   if (speaking) {
@@ -351,19 +359,88 @@ $('toggle-guide').addEventListener('click', () => {
 function selectPage(nextPage) {
   if (nextPage === page) return;
   stopDemo();
+  closeExpandedMedia();
   if (page === 'capture') closeCapture();
-  if (page === 'review') cancelAnalysis();
+  if (page === 'demo') detectionDemo?.stop();
+  if (page === 'review') {
+    cancelAnalysis();
+    cancelCompression();
+  }
   page = nextPage;
   document.querySelectorAll('[data-page]').forEach((button) => {
     const active = button.dataset.page === page;
     button.setAttribute('aria-pressed', String(active));
     button.classList.toggle('selected', active);
   });
-  ['learn', 'capture', 'review'].forEach((name) => { $(name).hidden = name !== page; });
+  ['learn', 'demo', 'capture', 'review'].forEach((name) => { const section = $(name); if (section) section.hidden = name !== page; });
+  if (page === 'capture' || page === 'review') {
+    const section = $(page);
+    const heading = section.querySelector('h2');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    section.scrollIntoView({ block: 'start' });
+  }
 }
 
 document.querySelectorAll('[data-page]').forEach((button) => {
   button.addEventListener('click', () => selectPage(button.dataset.page));
+});
+
+function closeExpandedMedia() {
+  if (!expandedMedia) return;
+  const { button, panel } = expandedMedia;
+  expandedMedia = undefined;
+  panel.classList.remove('media-presentation');
+  panel.removeAttribute('role');
+  panel.removeAttribute('aria-modal');
+  panel.removeAttribute('aria-label');
+  document.body.classList.remove('media-presentation');
+  button.textContent = pick('画面を広げる', 'Expand view');
+  button.setAttribute('aria-pressed', 'false');
+}
+
+for (const id of ['expand-camera', 'expand-review']) {
+  $(id)?.addEventListener('click', () => {
+    if (expandedMedia) {
+      closeExpandedMedia();
+      return;
+    }
+    const button = $(id);
+    const panel = button.closest('.screen');
+    if (!panel) return;
+    expandedMedia = { button, panel };
+    document.body.classList.add('media-presentation');
+    panel.classList.add('media-presentation');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', pick('映像の拡大表示', 'Expanded media view'));
+    button.textContent = pick('元の画面に戻る', 'Return to normal view');
+    button.setAttribute('aria-pressed', 'true');
+    button.focus();
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (!expandedMedia) return;
+  if (event.key === 'Escape') {
+    const { button } = expandedMedia;
+    closeExpandedMedia();
+    button.focus();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const { panel } = expandedMedia;
+  const targets = [...panel.querySelectorAll('button:not(:disabled), a[href], video[controls]')]
+    .filter((element) => element.getClientRects().length);
+  const first = targets[0];
+  const last = targets[targets.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
 });
 
 function renderCapture(status) {
@@ -374,8 +451,10 @@ function renderCapture(status) {
   $('start').hidden = isRecording;
   $('start').disabled = opening || finalizing;
   $('start').textContent = camera ? pick('録画を開始', 'Start recording') : pick('カメラを起動', 'Turn on camera');
-  $('stop').hidden = !camera;
-  $('stop').textContent = isRecording ? pick('録画を終了', 'Stop recording') : pick('カメラを終了', 'Turn off camera');
+  $('stop').hidden = !camera && !cameraPermission;
+  if ($('expand-camera')) $('expand-camera').hidden = !camera;
+  $('stop').textContent = isRecording ? pick('録画を終了', 'Stop recording')
+    : cameraPermission ? pick('カメラ起動を中止', 'Cancel camera setup') : pick('カメラを終了', 'Turn off camera');
   const modeLocked = Boolean(opening || camera || recording || finalizing);
   $('record-profile').disabled = modeLocked;
   document.querySelectorAll('[data-mobility]').forEach((button) => { button.disabled = modeLocked; });
@@ -394,6 +473,11 @@ function renderCapture(status) {
 
 function closeCapture(status) {
   cameraRequest += 1;
+  if (cameraPermission) {
+    cameraPermission.abort();
+    cameraPermission = undefined;
+    opening = false;
+  }
   if (recording) {
     const pending = recording;
     recording = undefined;
@@ -404,29 +488,67 @@ function closeCapture(status) {
     camera.close();
     camera = undefined;
   }
+  if (expandedMedia?.button.id === 'expand-camera') closeExpandedMedia();
   renderCapture(status);
 }
 
 function clearClip() {
   cancelAnalysis();
+  cancelCompression();
+  if (expandedMedia?.button.id === 'expand-review') closeExpandedMedia();
   const preview = $('clip');
   preview.pause();
   preview.removeAttribute('src');
   preview.load();
-  if (clip) URL.revokeObjectURL(clip.url);
+  if (clip) {
+    URL.revokeObjectURL(clip.url);
+    if (clip.compressed) URL.revokeObjectURL(clip.compressed.url);
+  }
   clip = undefined;
   $('findings').replaceChildren();
   renderClip();
 }
 
+function formatClipSize(bytes) {
+  const unit = bytes >= 1_000_000 ? 'MB' : 'KB';
+  const size = bytes / (unit === 'MB' ? 1_000_000 : 1000);
+  return `${new Intl.NumberFormat(pick('ja-JP', 'en-US'), { maximumFractionDigits: unit === 'MB' ? 1 : 0 }).format(size)} ${unit}`;
+}
+
+function selectedClipFile() {
+  return clip?.variant === 'compressed' ? clip.compressed : clip;
+}
+
 function renderClip() {
-  $('clip').hidden = !clip;
+  const file = selectedClipFile();
+  const busy = Boolean((analysis && !analysis.signal.aborted) || compression);
+  $('clip').hidden = !file;
   $('clip-placeholder').hidden = Boolean(clip);
-  $('save').hidden = !clip;
+  $('clip-tools').hidden = !clip;
+  $('save').hidden = !file;
   $('clear').hidden = !clip;
-  $('analyze').disabled = !clip || Boolean(analysis);
-  $('analyze-near').disabled = !clip || Boolean(analysis);
-  $('cancel-analysis').hidden = !analysis;
+  $('analyze').disabled = !clip || Boolean(analysis || compression);
+  $('analyze-near').disabled = !clip || Boolean(analysis || compression);
+  $('cancel-analysis').hidden = !analysis || analysis.signal.aborted;
+  $('preview-original').disabled = !clip || busy;
+  $('preview-compressed').disabled = !clip?.compressed || busy;
+  $('compress-clip').disabled = !clip || busy || Boolean(clip.compressed) || !canCompressClip();
+  $('cancel-compress').hidden = !compression;
+  $('cancel-compress').disabled = Boolean(compression?.controller.signal.aborted);
+  $('compression-progress').hidden = !compression;
+  if (file) {
+    const compact = clip.variant === 'compressed';
+    const variantLabel = compact ? pick('圧縮版', 'Smaller copy') : pick('元の動画', 'Original');
+    const duration = Number.isFinite(clip.durationSeconds) ? Math.max(1, Math.round(clip.durationSeconds)) : null;
+    const time = duration === null ? '' : pick(`約 ${duration} 秒 · `, `About ${duration} sec · `);
+    $('clip-meta').textContent = `${variantLabel} · ${time}${formatClipSize(file.blob.size)}`;
+    $('save').href = file.url;
+    $('save').download = `bicycle-clip${compact ? '-smaller' : ''}.${file.extension}`;
+    $('preview-original').setAttribute('aria-pressed', String(!compact));
+    $('preview-original').classList.toggle('selected', !compact);
+    $('preview-compressed').setAttribute('aria-pressed', String(compact));
+    $('preview-compressed').classList.toggle('selected', compact);
+  }
   const clipLabel = $('clip-profile');
   clipLabel.hidden = !clip;
   if (clip) {
@@ -437,6 +559,8 @@ function renderClip() {
   }
   if (!clip) {
     $('save').removeAttribute('href');
+    $('clip-meta').textContent = '';
+    $('compression-status').textContent = '';
     $('analysis-status').textContent = pick('録画を停止すると解析できます。', "Stop recording before analyzing a clip.");
     if (!hasUnsavedCameraWork() && $('language-status')) $('language-status').textContent = '';
   }
@@ -446,13 +570,74 @@ function receiveClip(result, recordedProfile) {
   finalizing = false;
   renderCapture();
   clearClip();
-  clip = { ...result, profile: recordedProfile, url: URL.createObjectURL(result.blob) };
-  $('clip').src = clip.url;
-  $('save').href = clip.url;
-  $('save').download = `bicycle-clip.${result.extension}`;
+  clip = { ...result, profile: recordedProfile, variant: 'original', url: URL.createObjectURL(result.blob) };
+  showClipVariant('original');
+  $('compression-status').textContent = canCompressClip()
+    ? pick('内容を確認して保存できます。容量を減らしたいときは圧縮を選びます。', 'Check the video before saving. Compress it if you need a smaller file.')
+    : pick('このブラウザでは録画の圧縮を利用できません。元の動画を再生して保存できます。', 'Video compression is unavailable here. You can preview and save your original recording.');
+  if (page === 'capture' && !document.hidden) selectPage('review');
+}
+
+function showClipVariant(variant) {
+  if (!clip || (analysis && !analysis.signal.aborted) || (variant === 'compressed' && !clip.compressed)) return;
+  clip.variant = variant;
+  const video = $('clip');
+  const file = selectedClipFile();
+  video.pause();
+  if (video.getAttribute('src') !== file.url) {
+    video.src = file.url;
+    $('findings').replaceChildren();
+  }
   $('analysis-status').textContent = pick('必要なときだけ、映像の一部を端末内で解析できます。初回はモデル取得に約20 MBの通信を使います。', "Analyze selected frames on this device when needed. The first model download uses about 20 MB of data.");
   renderClip();
-  if (page === 'capture' && !document.hidden) selectPage('review');
+}
+
+function cancelCompression() {
+  if (!compression || compression.controller.signal.aborted) return;
+  compression.controller.abort();
+  if (clip) {
+    $('compression-status').textContent = pick('圧縮を中止しました。元の動画は保存できます。', 'Compression canceled. Your original recording is still available.');
+    renderClip();
+  }
+}
+
+async function compressCurrentClip() {
+  if (!clip || clip.compressed || compression || (analysis && !analysis.signal.aborted) || !canCompressClip()) return;
+  const source = clip;
+  const run = { controller: new AbortController() };
+  compression = run;
+  $('clip').pause();
+  $('compression-progress').value = 0;
+  $('compression-status').textContent = pick('端末内で圧縮しています。終わるまでこの画面を開いてください。', 'Compressing on this device. Keep this screen open.');
+  renderClip();
+  try {
+    const result = await compressClip(source.blob, {
+      signal: run.controller.signal,
+      durationSeconds: source.durationSeconds,
+      onProgress(progress) {
+        if (compression === run && !run.controller.signal.aborted) $('compression-progress').value = progress;
+      },
+    });
+    if (clip !== source || run.controller.signal.aborted) return;
+    if (result.blob.size >= source.blob.size) {
+      $('compression-status').textContent = pick('これ以上小さくできなかったため、元の動画を保存できます。', 'The original was already as small. You can save it.');
+      return;
+    }
+    source.compressed = { ...result, url: URL.createObjectURL(result.blob) };
+    const before = formatClipSize(source.blob.size);
+    const after = formatClipSize(result.blob.size);
+    $('compression-status').textContent = pick(`圧縮できました。${before} → ${after}。両方を再生して選べます。`, `Compressed from ${before} to ${after}. You can preview and save either version.`);
+    showClipVariant('compressed');
+  } catch (error) {
+    if (!run.controller.signal.aborted && clip === source) {
+      $('compression-status').textContent = pick('この動画の圧縮はできませんでした。元の動画は再生して保存できます。', 'This clip could not be compressed. You can still preview and save its original.');
+    }
+  } finally {
+    if (compression === run) {
+      compression = undefined;
+      renderClip();
+    }
+  }
 }
 
 async function startCapture() {
@@ -463,11 +648,13 @@ async function startCapture() {
       return;
     }
     const request = ++cameraRequest;
+    const permission = new AbortController();
+    cameraPermission = permission;
     opening = true;
     renderCapture(pick('カメラの利用を許可すると映像を表示します。', "Allow camera access to open a preview."));
     $('camera').hidden = false;
     try {
-      const opened = await openCamera($('camera'));
+      const opened = await openCamera($('camera'), { signal: permission.signal });
       if (request !== cameraRequest || page !== 'capture' || document.hidden) {
         opened.close();
         return;
@@ -480,8 +667,11 @@ async function startCapture() {
     } catch (error) {
       if (request === cameraRequest) renderCapture(cameraErrorMessage(error));
     } finally {
-      opening = false;
-      renderCapture();
+      if (cameraPermission === permission) {
+        cameraPermission = undefined;
+        opening = false;
+        renderCapture();
+      }
     }
     return;
   }
@@ -535,12 +725,17 @@ $('start').addEventListener('click', startCapture);
 $('stop').addEventListener('click', () => closeCapture(pick('カメラを終了しました。', "The camera is off.")));
 $('map').addEventListener('click', () => closeCapture(pick('地図を開くためカメラを終了しました。', "The camera was turned off before opening the map.")));
 $('clear').addEventListener('click', clearClip);
+$('preview-original').addEventListener('click', () => showClipVariant('original'));
+$('preview-compressed').addEventListener('click', () => showClipVariant('compressed'));
+$('compress-clip').addEventListener('click', compressCurrentClip);
+$('cancel-compress').addEventListener('click', cancelCompression);
 $('record-confirm').addEventListener('change', () => renderCapture());
 $('phone-light')?.addEventListener('change', () => renderCapture());
 
 function cancelAnalysis() {
   if (!analysis || analysis.signal.aborted) return;
   analysis.abort();
+  $('clip').controls = true;
   renderClip();
   if (clip) $('analysis-status').textContent = pick('解析を中止しました。', "Analysis canceled.");
 }
@@ -623,7 +818,7 @@ function addFinding(time, items, recordedProfile, frame, dark) {
   const promptBuilder = english ? englishReviewPrompts : profileReviewPrompts;
   const { text, prompts } = promptBuilder(key, recordedProfile.context, items);
   const evidence = encounterEvidence(items, frame.width);
-  const labels = english ? { person: 'Person', vehicle: 'Vehicle', bicycle: 'Bicycle', signal: 'Signal' } : { person: '人', vehicle: '車両', bicycle: '自転車', signal: '信号機' };
+  const labels = english ? { person: 'Person', vehicle: 'Vehicle', bicycle: 'Bicycle', signal: 'Signal', sign: 'Sign candidate' } : { person: '人', vehicle: '車両', bicycle: '自転車', signal: '信号機', sign: '標識候補' };
   const people = evidence.groups.find(({ kind }) => kind === 'person');
   const cameraPosition = evidence.groups.filter(({ kind, centerCount }) => kind !== 'person' && centerCount)
     .map(({ kind, centerCount }) => pick(`${labels[kind]}の候補${centerCount}件`, `${labels[kind]} candidates: ${centerCount}`));
@@ -631,6 +826,23 @@ function addFinding(time, items, recordedProfile, frame, dark) {
   const picture = evidenceFrame(frame, items, labels);
   if (picture) article.append(picture);
   const observations = [];
+  const signs = items.filter(({ kind }) => kind === 'sign');
+  if (signs.length) observations.push(pick(
+    `青い丸形の標識候補 ${signs.length}件。図柄、補助標識、通行区間は映像と現地で確認します。`,
+    `Round blue sign candidates: ${signs.length}. Check the symbol, supplementary plates, and the affected part of the road.`,
+  ));
+  const lights = items.filter(({ kind }) => kind === 'signal');
+  if (lights.length > 1 || lights.some(({ multipleColors }) => multipleColors)) {
+    const colors = {
+      red: pick('赤', 'red'), green: pick('青', 'green'), yellow: pick('黄', 'yellow'), unknown: pick('不明', 'unclear'),
+    };
+    const ordered = [...lights].sort((a, b) => (a.bbox?.[0] || 0) - (b.bbox?.[0] || 0));
+    const colorsInView = ordered.map(({ color }) => colors[color] || colors.unknown).join(pick('、', ', '));
+    observations.push(pick(
+      `信号候補の色を画面の左から表示：${colorsInView}。自分に適用される信号は現地で確認します。`,
+      `Signal candidates from left to right: ${colorsInView}. Verify on site which signal applies to you.`,
+    ));
+  }
   if (dark === true) observations.push(pick(
     '照明不足で要確認。暗い部分や映像外にも人や車がいる可能性があります。',
     'Low light: check the scene. People or vehicles may be obscured in dark areas or outside the frame.',
@@ -671,7 +883,7 @@ function addFinding(time, items, recordedProfile, frame, dark) {
 }
 
 async function analyzeClip(focused) {
-  if (!clip || analysis) return;
+  if (!clip || analysis || compression) return;
   const run = new AbortController();
   const selectedClip = clip;
   analysis = run;
@@ -691,7 +903,7 @@ async function analyzeClip(focused) {
     video.pause();
     video.controls = false;
     $('analysis-status').textContent = pick('物体検出モデルを読み込んでいます。', "Loading the object detection model.");
-    const { createDetector } = await import('./vision.mjs');
+    const { createDetector } = await import('./vision.mjs?v=review-beta-20261217');
     if (run.signal.aborted) return;
     detector = await createDetector();
     for (const time of times) {
@@ -722,8 +934,10 @@ $('analyze-near').addEventListener('click', () => analyzeClip(true));
 $('cancel-analysis').addEventListener('click', cancelAnalysis);
 function pausePage() {
   stopDemo();
+  detectionDemo?.stop();
   closeCapture();
   cancelAnalysis();
+  cancelCompression();
 }
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausePage(); });
@@ -731,3 +945,11 @@ window.addEventListener('pagehide', pausePage);
 renderProfile();
 renderCapture();
 renderClip();
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {
+      // Learning and recording remain available while online.
+    });
+  }, { once: true });
+}

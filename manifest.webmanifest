@@ -1,0 +1,19 @@
+{
+  "name": "自転車ルールコーチ",
+  "short_name": "交通ルール",
+  "description": "自転車・電動キックボード・電動車いすの交通ルールを、日英の場面と録画で学びます。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f7",
+  "theme_color": "#122838",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
