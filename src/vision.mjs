@@ -1,3 +1,6 @@
+import { findBlueSignCandidates } from './road-evidence.mjs';
+import { reviewSignalCandidates, reviewSignalCrop, reviewSignalFrame } from './signal-review-adapter.mjs';
+
 const scripts = [
   {
     global: 'tf',
@@ -133,6 +136,7 @@ export function classifySignal({ data, width, height }) {
 }
 
 function cropBounds(box, frame) {
+  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] <= 0) return null;
   const [x, y, width, height] = box;
   const left = Math.max(0, Math.floor(x));
   const top = Math.max(0, Math.floor(y));
@@ -140,6 +144,14 @@ function cropBounds(box, frame) {
   const bottom = Math.min(frame.height, Math.ceil(y + height));
   if (right <= left || bottom <= top) return null;
   return [left, top, right - left, bottom - top];
+}
+
+function overlapWithSmallerBox(first, second) {
+  const [ax, ay, aw, ah] = first;
+  const [bx, by, bw, bh] = second;
+  const width = Math.max(0, Math.min(ax + aw, bx + bw) - Math.max(ax, bx));
+  const height = Math.max(0, Math.min(ay + ah, by + bh) - Math.max(ay, by));
+  return width * height / Math.min(aw * ah, bw * bh);
 }
 
 export async function createDetector() {
@@ -166,22 +178,64 @@ export async function createDetector() {
     const predictions = await model.detect(frame, 30, minimumScores.person);
     if (closed) return [];
 
+    const scaleX = width / frame.width;
+    const scaleY = height / frame.height;
+    const toSourceBox = ([x, y, boxWidth, boxHeight]) => [x * scaleX, y * scaleY, boxWidth * scaleX, boxHeight * scaleY];
     const detections = [];
+    const signalHeads = [];
     for (const prediction of predictions) {
       const kind = kinds.get(prediction.class);
       if (!kind || prediction.score < minimumScores[kind]) continue;
       const box = cropBounds(prediction.bbox, frame);
       if (!box) continue;
 
-      const [x, y, boxWidth, boxHeight] = box;
-      const scaleX = width / frame.width;
-      const scaleY = height / frame.height;
-      const bbox = [x * scaleX, y * scaleY, boxWidth * scaleX, boxHeight * scaleY];
-      const result = { kind, score: prediction.score, bbox };
+      const result = { kind, score: prediction.score, bbox: toSourceBox(box) };
       if (kind === 'signal') {
-        result.color = classifySignal(context.getImageData(...box));
+        const { color, multipleColors, multipleHeads } = reviewSignalCrop(context.getImageData(...box));
+        result.color = color;
+        result.multipleColors = multipleColors;
+        result.multipleHeads = multipleHeads;
+        signalHeads.push(result);
       }
       detections.push(result);
+    }
+
+    const imageData = context.getImageData(0, 0, frame.width, frame.height);
+    for (const observed of reviewSignalFrame(imageData)) {
+      const box = cropBounds(observed.bbox, frame);
+      if (!box) continue;
+      const bbox = toSourceBox(box);
+      const overlapping = signalHeads.filter(signal => overlapWithSmallerBox(signal.bbox, bbox) >= 0.5);
+      if (overlapping.length) {
+        for (const signal of overlapping) {
+          if (observed.multipleHeads) {
+            signal.multipleHeads = true;
+            signal.color = 'unknown';
+          }
+          if (observed.multipleColors) signal.multipleColors = true;
+          if (signal.color !== 'unknown' && observed.color !== 'unknown' && signal.color !== observed.color) {
+            signal.color = 'unknown';
+            signal.multipleColors = true;
+          }
+        }
+        continue;
+      }
+      const signal = { ...observed, bbox };
+      signalHeads.push(signal);
+      detections.push(signal);
+    }
+
+    if (signalHeads.length) {
+      // A frame can show heads for different directions. Each color stays
+      // attached to its own box, with unresolved applicability across heads.
+      const { ambiguous, conflicting } = reviewSignalCandidates(signalHeads);
+      const signalContext = conflicting ? 'conflicting' : ambiguous ? 'multiple' : 'single';
+      for (const signal of signalHeads) signal.signalContext = signalContext;
+    }
+
+    const signBoxes = findBlueSignCandidates(imageData);
+    for (const { x, y, width: boxWidth, height: boxHeight } of signBoxes) {
+      detections.push({ kind: 'sign', cue: 'round-blue', bbox: toSourceBox([x, y, boxWidth, boxHeight]) });
     }
     return detections;
   }
