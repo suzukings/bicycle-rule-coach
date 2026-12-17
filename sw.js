@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-17-installable-beta-1`;
+const cacheName = `${cachePrefix}2026-12-17-ride-demo-beta-2`;
 
 // One complete version for offline study. Camera media and the optional
 // detection model are outside this snapshot.
@@ -8,6 +8,7 @@ const shellPaths = [
   'index.html',
   'en.html',
   'privacy.html',
+  'ride-footage.html',
   'style.css',
   'evidence.css',
   'manifest.webmanifest',
@@ -23,6 +24,16 @@ const shellPaths = [
   'src/evidence-ui.mjs',
   'src/mobility-rules.mjs',
   'src/recording-light.mjs',
+  'src/ride-demo.mjs',
+  'src/ride-detection.mjs',
+  'src/ride-photo-bicycle.mjs',
+  'src/ride-photo-scooter.mjs',
+  'src/ride-photo-wheelchair.mjs',
+  'src/ride-sample-1.mjs',
+  'src/ride-sample-2.mjs',
+  'src/ride-sample-3.mjs',
+  'src/ride-scene.mjs',
+  'src/ride-video.mjs',
   'src/road-evidence.mjs',
   'src/scene.mjs',
   'src/scenarios.mjs',
