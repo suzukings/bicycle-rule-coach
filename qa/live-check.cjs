@@ -15,7 +15,7 @@ const fixture = 'training/Bicycle_Rule_Coach_3D_Mobile.mp4';
 const assets = process.env.BRC_MODEL_DIR;
 const mime = {'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html; charset=utf-8',
   '.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm',
-  '.mp4':'video/mp4','.jpg':'image/jpeg'};
+  '.bin':'application/octet-stream','.mp3':'audio/mpeg','.mp4':'video/mp4','.jpg':'image/jpeg'};
 const server=http.createServer(async (req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
   const src=path.resolve(root,pathname.slice(prefix.length));
@@ -42,6 +42,17 @@ const server=http.createServer(async (req,res)=>{
 function testDevices(clip) {
   const q=window.testLive={requests:[],tracks:[],speech:[],cancelled:0,frames:[],camera:'deny'};
   const clock=()=>Math.round(performance.now());
+  const start=AudioBufferSourceNode.prototype.start;
+  q.sound=[];
+  AudioBufferSourceNode.prototype.start=function(...args) {
+    const [when,offset,duration]=args;
+    const b=this.buffer,data=b.getChannelData(0);
+    const a=Math.round(offset*b.sampleRate),end=Math.min(data.length,Math.round((offset+duration)*b.sampleRate));
+    let energy=0;
+    for (let i=a;i<end;i+=10) energy+=data[i]*data[i];
+    q.sound.push({offset,duration,energy,at:clock(),cue:document.querySelector('#advice').dataset.cue});
+    return start.apply(this,args);
+  };
   class Utterance { constructor(text){this.text=text;} }
   Object.defineProperty(window,'SpeechSynthesisUtterance',{value:Utterance,configurable:true});
   Object.defineProperty(window,'speechSynthesis',{value:{
@@ -121,11 +132,15 @@ async function layout(page, active=false) {
       if (!fits(advice)||advice.top<stop.bottom||details.bottom>status.top+1||details.bottom>innerHeight+1)
         issues.push('guidance');
       const feed=rect('#feed'),boxes=rect('#boxes');
+      const overlaps=(a,b)=>a.left<b.right-.5 && a.right>b.left+.5 && a.top<b.bottom-.5 && a.bottom>b.top+.5;
+      for(const part of ['.tools','.guidance','#status']) if(overlaps(feed,rect(part)))issues.push('overlap '+part);
+      if(feed.height<95 || feed.width<150) issues.push('view size');
+      if(!document.querySelector('#compare').hidden && rect('#hold').bottom>status.top+1)issues.push('controls offscreen');
       if(['x','y','width','height'].some(k=>Math.abs(feed[k]-boxes[k])>1)) issues.push('boxes');
       if(['#feed','#boxes'].some(s=>getComputedStyle(document.querySelector(s)).objectFit!=='contain'))
         issues.push('object fit');
     } else {
-      for(const id of ['#mode','#start','#sample','#language','.settings']) if(!fits(rect(id))) issues.push(id);
+      for(const id of ['#mode','#start','#simulate','#language','.settings']) if(!fits(rect(id))) issues.push(id);
     }
     return {width:innerWidth,height:innerHeight,issues};
   },active);
@@ -188,16 +203,25 @@ async function exercise(browser,base,lang) {
   assert.equal(await page.evaluate(()=>testLive.speech.length),0);
   assert.deepEqual(models,[]);
 
+  if(!ja) {
+    await page.locator('#voice').check();
+    await page.locator('#preview').click();
+    await page.waitForFunction(()=>testLive.sound.some(v=>v.energy>0));
+    await page.locator('#preview').click();
+    assert.equal(await page.evaluate(()=>testLive.requests.length),2);
+    await page.evaluate(()=>testLive.sound=[]);
+  }
   // Start a normal clip. Let natural frame sampling and inference produce
   // both visible boxes and speech text distinct from the opening message.
   await page.locator('#voice').check();
   if(!ja) await page.locator('#eco').uncheck();
+  await page.locator("#help summary").click();
   await page.locator('#sample').click();
   await page.locator('#stage').waitFor();
   await page.waitForFunction(()=>testLive.frames.some(f=>f.drawn),null,{timeout:30000});
-  await page.waitForFunction(()=>testLive.speech.some(s=>s.cue!=='loading'),null,{timeout:25000});
+  await page.waitForFunction(ja=>(ja ? testLive.speech : testLive.sound).some(s=>s.cue!=='loading'),ja,{timeout:25000});
   const sample=await page.evaluate(()=>({
-    frames:testLive.frames.slice(),speech:testLive.speech.slice(),requests:testLive.requests.length,
+    frames:testLive.frames.slice(),speech:testLive.speech.slice(),sound:testLive.sound.slice(),requests:testLive.requests.length,
     width:document.querySelector('#boxes').width,height:document.querySelector('#boxes').height,
     backend:window.tf.getBackend()
   }));
@@ -206,9 +230,45 @@ async function exercise(browser,base,lang) {
   assert.ok(sample.frames.some(f=>f.drawn&&f.objects.includes('×')&&/\d+\.\d{2}/.test(f.latency)));
   assert.ok(sample.frames.every(f=>f.drawn===f.objects.includes('×')));
   assert.ok(sample.speech.every(s=>s.lang===(ja?'ja-JP':'en-US')));
-  assert.ok(sample.speech.some(s=>s.cue!=='loading' && (ja?/[ぁ-龥]/u:/[a-z]/i).test(s.text)));
+  if(ja)assert.ok(sample.speech.some(s=>s.cue!=='loading' && (ja?/[ぁ-龥]/u:/[a-z]/i).test(s.text)));
+  if(!ja) {
+    assert.equal(sample.speech.length,0);
+    assert.ok(sample.sound.length>=2 && sample.sound.every(a=>a.energy>3 && a.duration>1));
+    assert.ok(sample.sound[0].offset===0 && sample.sound[1].offset>0);
+  }
   assert.ok(models.includes('model.json') && models.includes('group1-shard5of5'));
   await layout(page,true);
+  if (process.env.BRC_QA_DIR) await page.waitForFunction(()=>testLive.frames.some(f=>f.sample>3.75 && f.drawn),null,{timeout:15000});
+  await page.locator('#hold').click();
+  await page.locator('#toggle').waitFor();
+  const paused=await page.evaluate(()=>{
+    const snap=document.querySelector('#snapshot');
+    return {pixels:snap.toDataURL(),frame:document.querySelector('#feed').currentTime,paused:document.querySelector('#feed').paused,ink:testLive.ink()};
+  });
+  assert.ok(paused.paused&&paused.ink);
+  await page.locator('#toggle').click();
+  assert.ok(await page.locator('#boxes').isHidden());
+  assert.equal(await page.locator('#snapshot').evaluate(c=>c.toDataURL()),paused.pixels);
+  await page.locator('#toggle').click();
+  assert.ok(await page.locator('#boxes').isVisible());
+  for(const [width,height] of [[320,568],[375,667],[390,844],[568,320],[667,375],[844,390],[1280,720],[1440,900]]) {
+    await page.setViewportSize({width,height});await layout(page,true);
+    if(process.env.BRC_QA_DIR) await page.screenshot({path:process.env.BRC_QA_DIR+'/held-'+lang+width+'.jpg'});
+  }
+  if(process.env.BRC_QA_DIR && !ja) {
+    const data=await page.evaluate(()=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=640;canvas.height=360;
+      const c=canvas.getContext('2d');
+      c.drawImage(document.querySelector('#snapshot'),0,0);
+      c.drawImage(document.querySelector('#boxes'),0,0);
+      return canvas.toDataURL('image/jpeg',.93);
+    });
+    fs.writeFileSync(process.env.BRC_QA_DIR+'/example.jpg',Buffer.from(data.split(',')[1],'base64'));
+  }
+  await page.locator('#hold').click();
+  await page.waitForFunction(t=>document.querySelector('#feed').currentTime>t+.15,paused.frame);
+  await page.waitForFunction(()=>document.getElementById('latency').textContent.length>0);
   await page.setViewportSize({width:568,height:320});
   await layout(page,true);
   if(ja) {
@@ -222,10 +282,10 @@ async function exercise(browser,base,lang) {
     await page.locator('#feed').evaluate(v=>{v.currentTime=v.duration-.35;});
   }
   await stopped(page);
-  assert.ok(await page.evaluate(()=>testLive.cancelled>0));
+  if(ja) assert.ok(await page.evaluate(()=>testLive.cancelled>0));
   if(!ja) assert.match(await page.locator('#status').textContent(),/complete/i);
   const report={lang,backend:sample.backend,clipFirst:sample.frames.find(f=>f.drawn),
-    clipSpeech:sample.speech.find(s=>s.cue!=='loading')};
+    clipSpeech:(ja?sample.speech:sample.sound).find(s=>s.cue!=='loading')};
 
   // Exercise the camera path with a real MediaStream but no hardware.
   if(ja) {
@@ -252,6 +312,13 @@ async function exercise(browser,base,lang) {
     await stopped(page);
     assert.ok(await page.evaluate(()=>testLive.tracks.every(t=>t.readyState==='ended')));
     report.cameraReleased=true;
+  }
+  if(process.env.BRC_QA_DIR) {
+    for(const [width,height] of [[375,667],[1280,840]]) {
+      await page.setViewportSize({width,height});
+      await page.goto(url);
+      await page.screenshot({path:process.env.BRC_QA_DIR+'/home-'+lang+width+'.jpg',fullPage:true});
+    }
   }
   assert.deepEqual(denied,[]);
   assert.deepEqual(errors,[]);
