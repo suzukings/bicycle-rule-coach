@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { canvasRenderer } from './software-map.mjs';
 // Mesh coordinates are metres, +Y forward and +Z up. There are no detector
 // calls, labels, box coordinates, obstacle events or hint tables in this file.
 export const districts = {
@@ -110,8 +111,10 @@ async function mesh(g,id,signal) {
    const basis=new Float32Array(bytes,pos+16,6);
    pos+=40;
    const motion=frames?new Float32Array(bytes,pos,frames*12):null;pos+=frames*48;
-   const vertices=upload(g,new Uint8Array(bytes,pos,n*10));pos+=n*10;
-   const elements=upload(g,new Uint16Array(bytes,pos,indices),g.ELEMENT_ARRAY_BUFFER);
+   const raw=new Uint8Array(bytes,pos,n*10);pos+=n*10;
+   const vertices=g?upload(g,raw):raw;
+   const ids=new Uint16Array(bytes,pos,indices);
+   const elements=g?upload(g,ids,g.ELEMENT_ARRAY_BUFFER):ids;
    pos=(pos+indices*2+3)&~3;
    objects.push({rig,indices,vertices,elements,basis,motion,frames,model:identity()});
  }
@@ -136,12 +139,25 @@ function shadows(g,size) {
  g.deleteFramebuffer(id);g.deleteRenderbuffer(color);g.deleteTexture(depth);return {};
 }
 
-export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,auto=true}) {
+export async function openMap(canvas,options) {
+ try { return await buildMap(canvas,options,false); }
+ catch(error){
+   if(options.signal.aborted)throw error;
+   // A canvas cannot change context type. Replace the failed surface only.
+   const backup=canvas.cloneNode(false);
+   backup.width=options.eco?512:640;
+   backup.height=backup.width*9/16;
+   backup.dataset.renderer='cpu';
+   canvas.replaceWith(backup);
+   return buildMap(backup,options,true);
+ }
+}
+async function buildMap(canvas,{district,mode,eco,signal,onChange,onError,auto=true},software) {
  const [baseX,y,limit,yaw,pitch,span,cap]=districts[district];
  const x=district==='crossing'&&mode==='wheelchair'?3.15:baseX;
  const [height,vmax,kind,handDrop]=rigs[mode];
- const g=canvas.getContext('webgl',{alpha:false,antialias:!eco,preserveDrawingBuffer:true,powerPreference:eco?'low-power':'default'});
- if(!g || !g.getExtension('OES_standard_derivatives'))throw Error('WebGL unavailable');
+ const g=software?null:canvas.getContext('webgl',{alpha:false,antialias:!eco,preserveDrawingBuffer:true,powerPreference:eco?'low-power':'default'});
+ if(!software && (!g || !g.getExtension('OES_standard_derivatives')))throw Error('WebGL unavailable');
  let release=()=>{};
  let alive=true, raf, moving=auto, xLook=0, aim=0, travel=0, elapsed=0;
  let started=auto, speed=0, last=0, shadowAt=-1, onHold=false, frame=0, lastReport='';
@@ -153,42 +169,66 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,
    release();
  }
  function lost(){if(alive)onError();}
- signal.addEventListener('abort',dispose,{once:true});
- canvas.addEventListener('webglcontextlost',lost);
  const [street,rigs3d]=await Promise.all([mesh(g,district,signal),mesh(g,'cockpits',signal)]);
  const shapes=street.concat(rigs3d.filter(m=>m.rig===kind || (m.rig===4&&kind<3)));
- const scene=program(g,vertex,frag),sky=program(g,quadVS,quadFS);
- const shadow=program(g,vertex,'precision mediump float;void main(){gl_FragColor=vec4(1.);}');
- const quad=upload(g,new Float32Array([-1,-1,3,-1,-1,3]));
- const size=eco?640:1536, sun=shadows(g,size);
- release=()=>{
-   g.useProgram(null);
-   for(const part of street.concat(rigs3d)){
-     g.deleteBuffer(part.vertices);g.deleteBuffer(part.elements);
+ function makeGpuRenderer(){
+   const scene=program(g,vertex,frag),sky=program(g,quadVS,quadFS);
+   const shadow=program(g,vertex,'precision mediump float;void main(){gl_FragColor=vec4(1.);}');
+   const quad=upload(g,new Float32Array([-1,-1,3,-1,-1,3]));
+   const size=eco?640:1536, sun=shadows(g,size);
+   release=()=>{
+     g.useProgram(null);
+     for(const part of street.concat(rigs3d)){
+       g.deleteBuffer(part.vertices);g.deleteBuffer(part.elements);
+     }
+     for(const m of [scene,sky,shadow])g.deleteProgram(m.p);
+     g.deleteBuffer(quad);
+     if(sun.id){g.deleteFramebuffer(sun.id);g.deleteRenderbuffer(sun.color);g.deleteTexture(sun.depth);}
+     g.flush();
+   };
+   if(!alive||signal.aborted){release();throw Error('Cancelled');}
+   const center=[x,y+17,0];
+   g.enableVertexAttribArray(0);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
+   function pass({p,u},shade){
+     g.useProgram(p);g.enableVertexAttribArray(1);
+     g.uniform1i(u.shadowPass,shade);g.uniform3fv(u.sunCenter,center);
+     for (const o of shapes){
+       if(shade && o.rig)continue;
+       if(!shade)g.uniform1i(u.rider,!!o.rig);
+       g.bindBuffer(g.ARRAY_BUFFER,o.vertices);
+       g.vertexAttribPointer(0,3,g.SHORT,false,10,0);
+       g.vertexAttribPointer(1,4,g.UNSIGNED_BYTE,false,10,6);
+       g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,o.elements);
+       g.uniform3fv(u.bias,o.basis.subarray(0,3));g.uniform3fv(u.stepSize,o.basis.subarray(3));
+       g.uniformMatrix4fv(u.model,false,o.model);
+       g.drawElements(g.TRIANGLES,o.indices,g.UNSIGNED_SHORT,0);
+     }
    }
-   for(const m of [scene,sky,shadow])g.deleteProgram(m.p);
-   g.deleteBuffer(quad);
-   if(sun.id){g.deleteFramebuffer(sun.id);g.deleteRenderbuffer(sun.color);g.deleteTexture(sun.depth);}
-   g.flush();
- };
- if(!alive||signal.aborted){release();throw Error('Cancelled');}
- const center=[x,y+17,0];
- g.enableVertexAttribArray(0);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
- function pass({p,u},shade){
-   g.useProgram(p);g.enableVertexAttribArray(1);
-   g.uniform1i(u.shadowPass,shade);g.uniform3fv(u.sunCenter,center);
-   for (const o of shapes){
-     if(shade && o.rig)continue;
-     if(!shade)g.uniform1i(u.rider,!!o.rig);
-     g.bindBuffer(g.ARRAY_BUFFER,o.vertices);
-     g.vertexAttribPointer(0,3,g.SHORT,false,10,0);
-     g.vertexAttribPointer(1,4,g.UNSIGNED_BYTE,false,10,6);
-     g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,o.elements);
-     g.uniform3fv(u.bias,o.basis.subarray(0,3));g.uniform3fv(u.stepSize,o.basis.subarray(3));
-     g.uniformMatrix4fv(u.model,false,o.model);
-     g.drawElements(g.TRIANGLES,o.indices,g.UNSIGNED_SHORT,0);
+   return function drawGPU(eye,a,b,c,d,angle){
+     if(sun.id && (elapsed-shadowAt>(eco ? .23 : .13) || shadowAt<0)){
+       g.bindTexture(g.TEXTURE_2D,null);
+       g.bindFramebuffer(g.FRAMEBUFFER,sun.id);
+       g.viewport(0,0,size,size);g.clear(g.DEPTH_BUFFER_BIT);
+       pass(shadow,true);g.bindFramebuffer(g.FRAMEBUFFER,null);shadowAt=elapsed;
+     }
+     g.viewport(0,0,canvas.width,canvas.height);g.clear(g.DEPTH_BUFFER_BIT);
+     g.useProgram(sky.p);g.disableVertexAttribArray(1);
+     g.bindBuffer(g.ARRAY_BUFFER,quad);g.vertexAttribPointer(0,2,g.FLOAT,false,8,0);
+     g.uniform1f(sky.u.tilt,angle);g.drawArrays(g.TRIANGLES,0,3);
+     g.useProgram(scene.p);const u=scene.u;
+     g.uniform3fv(u.eye,eye);g.uniform3f(u.rightV,a,b,0);
+     g.uniform3f(u.upV,b*d,-a*d,c);g.uniform3f(u.dir,-b*c,a*c,d);
+     g.uniform1f(u.zoom,district==='crossing'?1.23:1.078);
+     g.uniform1i(u.shadows,!!sun.id);g.uniform1i(u.depthMap,0);
+     if(sun.id)g.bindTexture(g.TEXTURE_2D,sun.depth);
+     pass(scene,false);
    }
  }
+ if(signal.aborted)throw Error('Cancelled');
+ const render=software?canvasRenderer(canvas,shapes,district==='crossing'?1.23:1.078):makeGpuRenderer();
+ canvas.dataset.renderer=software?'cpu':'webgl';
+ signal.addEventListener('abort',dispose,{once:true});
+ if(!software)canvas.addEventListener('webglcontextlost',lost);
  function draw(){
    const walk=travel*2.37;
    const h=height+Math.min(1,speed)*Math.sin(walk)*.008;
@@ -202,23 +242,8 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,
      const tick=Math.min(o.frames-1,Math.floor(elapsed*20));
      for(let k=0;k<12;k++)o.model[(k%4)*4+Math.floor(k/4)]=o.motion[tick*12+k];
    }
-   if(sun.id && (elapsed-shadowAt>(eco ? .23 : .13) || shadowAt<0)){
-     g.bindTexture(g.TEXTURE_2D,null);
-     g.bindFramebuffer(g.FRAMEBUFFER,sun.id);
-     g.viewport(0,0,size,size);g.clear(g.DEPTH_BUFFER_BIT);
-     pass(shadow,true);g.bindFramebuffer(g.FRAMEBUFFER,null);shadowAt=elapsed;
-   }
-   g.viewport(0,0,canvas.width,canvas.height);g.clear(g.DEPTH_BUFFER_BIT);
-   g.useProgram(sky.p);g.disableVertexAttribArray(1);
-   g.bindBuffer(g.ARRAY_BUFFER,quad);g.vertexAttribPointer(0,2,g.FLOAT,false,8,0);
-   g.uniform1f(sky.u.tilt,angle);g.drawArrays(g.TRIANGLES,0,3);
-   g.useProgram(scene.p);const u=scene.u;
-   g.uniform3fv(u.eye,eye);g.uniform3f(u.rightV,a,b,0);
-   g.uniform3f(u.upV,b*d,-a*d,c);g.uniform3f(u.dir,-b*c,a*c,d);
-   g.uniform1f(u.zoom,district==='crossing'?1.23:1.078);
-   g.uniform1i(u.shadows,!!sun.id);g.uniform1i(u.depthMap,0);
-   if(sun.id)g.bindTexture(g.TEXTURE_2D,sun.depth);
-   pass(scene,false);frame++;
+   render(eye,a,b,c,d,angle);
+   frame++;
  }
  function notify(){
    const ended=travel>=limit, key=[ended,moving,aim,Math.floor(travel*5)].join('/');
@@ -227,7 +252,7 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,
  }
  function advance(now){
    if(!alive||onHold)return;
-   if(!last || now-last>=(eco?80:39)){
+   if(!last || now-last>=(software?(eco?125:90):eco?80:39)){
      const dt=last?Math.min(.18,(now-last)*.001):0;last=now;
      const target=moving?Math.min(cap,vmax,Math.sqrt(4*Math.max(0,limit-travel))):0;
      const before=speed;
@@ -244,6 +269,7 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,
    raf=requestAnimationFrame(advance);
  }
  return {
+   software,
    start(){advance(performance.now());},
    steer(sign){aim=sign;notify();},
    toggle(){
