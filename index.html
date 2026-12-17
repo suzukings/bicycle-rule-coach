@@ -8,7 +8,7 @@
   <title>自転車ルールコーチ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=review-beta-20261217">
+  <link rel="stylesheet" href="./style.css?v=ride-demo-20261217">
   <link rel="stylesheet" href="./evidence.css">
 </head>
 <body>
@@ -21,9 +21,15 @@
       <div class="row"><span class="local">端末内処理</span><a id="language-link" href="./en.html" lang="en">English</a></div>
     </div>
   </header>
-  <main class="frame">
+  <main class="frame" data-view="demo">
     <p class="safety"><strong>安全な場所に停まって操作。</strong> デモと振り返りは走行前後に使います。</p>
     <p id="language-status" class="sub" role="status"></p>
+    <nav class="row navigation" aria-label="画面を選ぶ">
+      <button type="button" class="selected" aria-pressed="true" data-page="demo">走行デモ</button>
+      <button type="button" aria-pressed="false" data-page="learn">ルールデモ</button>
+      <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
+      <button type="button" aria-pressed="false" data-page="review">振り返り</button>
+    </nav>
     <fieldset class="panel mobility-selector">
       <legend>乗り物のモード</legend>
       <div class="row">
@@ -34,15 +40,19 @@
       <p id="mode-summary" class="sub" hidden></p>
       <p id="mode-sources" class="sub" hidden></p>
     </fieldset>
-    <nav class="row navigation" aria-label="画面を選ぶ">
-      <button type="button" class="selected" aria-pressed="true" data-page="learn">ルールデモ</button>
-      <button type="button" aria-pressed="false" data-page="demo">映像の検知デモ</button>
-      <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
-      <button type="button" aria-pressed="false" data-page="review">振り返り</button>
-    </nav>
     <noscript><p>デモの再生とカメラにはJavaScriptが必要です。下の「信号と歩行者の基本ルール」はそのまま読めます。</p></noscript>
 
-    <section id="learn" aria-label="ルールデモ">
+    <section id="demo" aria-label="走行デモ">
+      <div id="ride-demo"></div>
+      <p class="ride-note sub">映像から候補を探す試作です。撮影中の警報や、進んでよいかの判定には使いません。</p>
+      <details id="still-demo" class="ride-more">
+        <summary>静止画の検知と事故場面の教材を見る</summary>
+        <div id="detection-demo"></div>
+        <div id="demo-use-cases"></div>
+      </details>
+    </section>
+
+    <section id="learn" aria-label="ルールデモ" hidden>
       <div class="heading">
         <div><p class="sub">交差点の合成サンプル</p><h2 id="lesson-title">自分が従う信号はどれ？</h2></div>
         <label class="check"><input id="sound" type="checkbox"> 音声を付ける</label>
@@ -96,13 +106,6 @@
         <p id="trial-score" class="sub"></p>
         <p id="trial-sources" class="sub">出典　<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">東京地裁の判決</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">国土交通省の事故調査</a></p>
       </article>
-    </section>
-
-    <section id="demo" aria-label="映像の検知デモ" hidden>
-      <div class="heading"><div><h2>映像を見ながら、何を確かめる？</h2></div></div>
-      <p class="box">道を進むと、信号や標識、人や車の見え方が変わります。映像に出た候補から、次に何を確かめるかを学びます。</p>
-      <div id="detection-demo"></div>
-      <div id="demo-use-cases"></div>
     </section>
 
     <section id="capture" aria-label="カメラ録画" hidden>
@@ -259,7 +262,7 @@
       <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">ソース（MIT）</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">改善の要望（GitHub）</a><a class="button" href="./privacy.html#ja">録画とプライバシー</a></div>
     </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=review-beta-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=ride-demo-20261217"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>
