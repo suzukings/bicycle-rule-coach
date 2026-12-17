@@ -7,7 +7,11 @@ const preferredRecordingTypes = [
   'video/webm',
 ];
 
-export async function openCamera(videoElement) {
+export async function openCamera(videoElement, { signal } = {}) {
+  const checkCancellation = () => {
+    if (signal?.aborted) throw new DOMException('Camera request canceled.', 'AbortError');
+  };
+  checkCancellation();
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('カメラを使うには、対応ブラウザでHTTPSのページを開いてください。');
   }
@@ -24,6 +28,7 @@ export async function openCamera(videoElement) {
       },
     });
   } catch (error) {
+    checkCancellation();
     if (error.name === 'NotAllowedError' || error.name === 'SecurityError') {
       throw new Error('ブラウザのサイト設定でカメラを許可してください。', { cause: error });
     }
@@ -42,12 +47,15 @@ export async function openCamera(videoElement) {
   }
 
   try {
+    checkCancellation();
     videoElement.muted = true;
     videoElement.playsInline = true;
     videoElement.srcObject = stream;
     await videoElement.play();
+    checkCancellation();
   } catch (error) {
     close();
+    checkCancellation();
     throw new Error('カメラ映像を表示できませんでした。ページを開き直して再試行してください。', { cause: error });
   }
   return { stream, close };
