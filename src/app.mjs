@@ -6,6 +6,7 @@ import { toSpeechText } from './speech-text.mjs?v=bilingual-20261217';
 import { encounterCases, encounterEvidence, focusedSampleTimes } from './encounters.mjs?v=bilingual-20261217';
 import { englishProfile, englishScene } from './english-lessons.mjs';
 import { englishCase, englishReviewPrompts } from './english-evidence.mjs';
+import { recordingLightSupported, setRecordingLight, hasLowLight } from './recording-light.mjs';
 
 const $ = (id) => document.getElementById(id);
 const english = document.documentElement.lang === 'en';
@@ -378,6 +379,14 @@ function renderCapture(status) {
   const modeLocked = Boolean(opening || camera || recording || finalizing);
   $('record-profile').disabled = modeLocked;
   document.querySelectorAll('[data-mobility]').forEach((button) => { button.disabled = modeLocked; });
+  const lightControl = $('phone-light');
+  if (lightControl) {
+    const unavailable = Boolean(camera && !recordingLightSupported(camera.stream));
+    lightControl.disabled = Boolean(opening || finalizing || isRecording || (unavailable && !lightControl.checked));
+    $('phone-light-status').textContent = unavailable
+      ? pick('このカメラとブラウザでは、補助ライトを制御できません。', 'This camera and browser do not expose phone light controls.')
+      : pick('対応端末では録画の開始時に点灯します。停車中に設定し、夜道では車体の前照灯を使います。', 'On supported devices, the light turns on when recording starts. Set it while stopped and use the vehicle’s headlight at night.');
+  }
   if (!hasUnsavedCameraWork() && $('language-status')) $('language-status').textContent = '';
   if (!modeLocked) $('record-context').disabled = !$('record-confirm').checked;
   if (status) $('record-status').textContent = status;
@@ -477,6 +486,25 @@ async function startCapture() {
     return;
   }
   if (clip && !window.confirm(pick('前の一時録画は新しい録画の確定時に置き換わります。続けますか？', "The new recording will replace the previous temporary clip. Continue?"))) return;
+  const useLight = $('phone-light')?.checked;
+  if (useLight) {
+    const activeCamera = camera;
+    opening = true;
+    renderCapture(pick('録画用の補助ライトを確認しています。', 'Checking the recording light.'));
+    const showedLight = await setRecordingLight(activeCamera.stream, true);
+    opening = false;
+    if (camera !== activeCamera || page !== 'capture' || document.hidden) {
+      if (showedLight && camera === activeCamera) closeCapture();
+      renderCapture();
+      return;
+    }
+    if (!showedLight) {
+      // An application error or interruption can leave the physical state
+      // unknown; release the track to extinguish any active light.
+      closeCapture(pick('補助ライトを確認できませんでした。ライトの設定を見直してカメラを開き直してください。', 'The light could not be confirmed. Check the light setting and reopen the camera.'));
+      return;
+    }
+  }
   const recordedProfile = profileAppliesToRecording();
   try {
     recording = startRecording(camera.stream, {
@@ -494,7 +522,10 @@ async function startCapture() {
       onClip(result) { receiveClip(result, recordedProfile); },
     });
     $('camera').pause();
-    renderCapture(pick('録画中。止まってから操作してください。最大2分で終了します。', "Recording. Stop before using the controls. The recording ends after two minutes."));
+    const recordingMessage = useLight
+      ? pick('補助ライトをつけて録画中。終了時に消灯します。', 'Recording with the phone light. The light turns off when recording ends.')
+      : pick('録画中。止まってから操作してください。最大2分で終了します。', 'Recording. Stop before using the controls. The recording ends after two minutes.');
+    renderCapture(recordingMessage);
   } catch (error) {
     closeCapture(error.message);
   }
@@ -505,6 +536,7 @@ $('stop').addEventListener('click', () => closeCapture(pick('カメラを終了�
 $('map').addEventListener('click', () => closeCapture(pick('地図を開くためカメラを終了しました。', "The camera was turned off before opening the map.")));
 $('clear').addEventListener('click', clearClip);
 $('record-confirm').addEventListener('change', () => renderCapture());
+$('phone-light')?.addEventListener('change', () => renderCapture());
 
 function cancelAnalysis() {
   if (!analysis || analysis.signal.aborted) return;
@@ -583,7 +615,7 @@ function evidenceFrame(source, detections, labels) {
   return figure;
 }
 
-function addFinding(time, items, recordedProfile, frame) {
+function addFinding(time, items, recordedProfile, frame, dark) {
   const article = create('article');
   article.className = 'panel result';
   const seconds = time.toFixed(1);
@@ -599,6 +631,10 @@ function addFinding(time, items, recordedProfile, frame) {
   const picture = evidenceFrame(frame, items, labels);
   if (picture) article.append(picture);
   const observations = [];
+  if (dark === true) observations.push(pick(
+    '照明不足で要確認。暗い部分や映像外にも人や車がいる可能性があります。',
+    'Low light: check the scene. People or vehicles may be obscured in dark areas or outside the frame.',
+  ));
   if (people) {
     observations.push(pick(`このコマの人の候補 ${people.count}人（中央付近 ${people.centerCount}人）。`, `Possible people in this frame: ${people.count}. Near the image center: ${people.centerCount}.`));
     if (people.count >= 2) observations.push(pick('複数の人が写っています。幅に余裕があるか確認し、安全な間隔が取れなければ手前で待ちましょう。', 'Several people may be visible. Check the available space and wait if you cannot pass with enough clearance.'));
@@ -664,7 +700,8 @@ async function analyzeClip(focused) {
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
       const items = await detector.detect(canvas);
       if (run.signal.aborted) return;
-      addFinding(time, items, selectedClip.profile, canvas);
+      const frame = context.getImageData(0, 0, canvas.width, canvas.height);
+      addFinding(time, items, selectedClip.profile, canvas, hasLowLight(frame));
       finished += 1;
       $('analysis-status').textContent = pick(`${finished} / ${times.length} コマを解析しました。`, `Analyzed ${finished} of ${times.length} frames.`);
     }
