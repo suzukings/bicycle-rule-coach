@@ -47,6 +47,49 @@ test('missing evidence or a missing frame width leaves scene details unknown', (
   assert.match(unlocated.unknown.join(' '), /位置を確認できない/);
 });
 
+test('an undetected signal cannot select a no-signal crossing or establish road markings', () => {
+  const people = [{ kind: 'person', bbox: [350, 30, 50, 100] }];
+  const withoutSignal = encounterEvidence(people, 900);
+  const withSignal = encounterEvidence([...people, { kind: 'signal', color: 'red' }], 900);
+  assert.deepEqual(withoutSignal, withSignal);
+  assert.ok(withoutSignal.recommendedCaseIds.includes('person-crossing-unsignalized'));
+  assert.ok(withoutSignal.recommendedCaseIds.includes('person-crossing-unmarked'));
+  assert.match(withoutSignal.unknown.join(' '), /信号機と横断歩道の有無.*現地で確認/);
+
+  for (const profile of ['bicycle', 'scooter']) {
+    const cards = encounterCases(profile);
+    const marked = cards.find(({ id }) => id === 'person-crossing-unsignalized');
+    const unmarked = cards.find(({ id }) => id === 'person-crossing-unmarked');
+    assert.match(marked.guide, /渡ろうとする人.*一時停止/);
+    assert.match(marked.confirmation, /38条1項/);
+    assert.match(unmarked.guide, /交差点やその直近.*渡っている人.*妨げない/);
+    assert.match(unmarked.confirmation, /38条の2/);
+  }
+  const pedestrian = encounterCases('wheelchair').find(({ id }) => id === 'person-crossing-unmarked');
+  assert.match(pedestrian.guide, /近くに横断歩道があればそこを使い/);
+  assert.doesNotMatch(pedestrian.guide, /停止線|38条/);
+});
+
+test('two and five distinct visible people bring up the group case without judging the width', () => {
+  const people = Array.from({ length: 5 }, (_, index) => ({
+    kind: 'person',
+    bbox: [80 + 150 * index, 40, 60, 120],
+  }));
+  assert.ok(!encounterEvidence(people.slice(0, 1), 900).recommendedCaseIds.includes('person-group'));
+  for (const count of [2, 5]) {
+    const observed = encounterEvidence(people.slice(0, count), 900);
+    assert.equal(observed.groups[0].count, count);
+    assert.equal(observed.groups[0].unlocatedCount, 0);
+    assert.equal(observed.recommendedCaseIds[0], 'person-group');
+    assert.match(observed.unknown.join(' '), /通過できる幅は分かりません/);
+  }
+  const group = (profile) => encounterCases(profile).find(({ id }) => id === 'person-group');
+  assert.match(group('bicycle').guide, /自転車を降りて押します/);
+  assert.match(group('scooter').guide, /特例.*一時停止/);
+  assert.match(group('wheelchair').guide, /車いすで通れる幅/);
+  assert.doesNotMatch(group('scooter').guide + group('wheelchair').guide, /自転車を降り/);
+});
+
 test('focused review samples at most three distinct nearby interior times', () => {
   assert.deepEqual(focusedSampleTimes(5, 10), [4.4, 5, 5.6]);
   assert.deepEqual(focusedSampleTimes(0, 10), [0.05, 0.6]);

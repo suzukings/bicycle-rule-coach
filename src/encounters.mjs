@@ -3,6 +3,7 @@ const bicycleRules = 'https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bi
 const scooterRules = 'https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html';
 const wheelchairRules = 'https://www.npa.go.jp/koutsuu/kikaku12/ri_04riyousyaha.pdf#page=2';
 const sidePassingRules = 'https://www.npa.go.jp/bureau/traffic/bicycle/202603.pdf';
+const trafficAct = 'https://laws.e-gov.go.jp/law/335AC0000000105';
 
 const riderCases = [
   {
@@ -33,6 +34,16 @@ const riderCases = [
     confirmation: '横断歩道、停止線、歩行者の動きと、車の陰を確認します。', source: trafficGuide,
   },
   {
+    id: 'person-crossing-unsignalized', group: 'person', title: '信号のない横断歩道に近づく',
+    guide: '渡る人がいないことが明らかな場合を除き、手前で止まれる速度にします。渡っている人・渡ろうとする人がいれば、停止線の手前（なければ横断歩道の手前）で一時停止して譲ります。',
+    confirmation: '横断歩道の標示や標識、停止線、歩行者の動き、物陰を確認します。道路交通法38条1項。', source: trafficAct,
+  },
+  {
+    id: 'person-crossing-unmarked', group: 'person', title: '横断歩道のない場所で人が渡る',
+    guide: '横断歩道のない交差点やその直近では、渡っている人の通行を妨げないよう、必要なら手前で止まります。交差点から離れた場所でも、進路が重なりそうなら減速し、必要なら待ちます。',
+    confirmation: '交差点との位置関係と横断歩道の有無、相手の動き、止まれる距離を確認します。交差点やその直近は道路交通法38条の2。', source: trafficAct,
+  },
+  {
     id: 'person-ahead', group: 'person', title: '通行できる共用路で前に人がいる',
     guide: '速度を落とし、歩行者を優先します。歩道で歩行者の通行を妨げるときは一時停止します。',
     confirmation: 'ここを通行できるか、歩行者が避けずに通れる幅を確保できるかを確認します。', source: trafficGuide,
@@ -41,6 +52,12 @@ const riderCases = [
     id: 'person-oncoming', group: 'person', title: '共用路で向かいから人が来る',
     guide: '減速し、安全な間隔を取れないときは手前で止まり、歩行者に道を譲ります。',
     confirmation: '道の通行条件と、相手の動き、曲がり角や植え込みで隠れる場所を確認します。', source: trafficGuide,
+  },
+  {
+    id: 'person-group', group: 'person', title: '複数の人がいて通りにくい',
+    guide: '通行できる歩道や共用路でも、人と間隔を取れなければ手前で止まって待ちます。混み合う歩道では、押して歩ける幅を確かめ、自転車を降りて押します。',
+    confirmation: '人の動きと、誰かに避けてもらわず通れる幅を確認します。検出した人数だけで幅は分かりません。',
+    source: 'https://www.npa.go.jp/bureau/traffic/bicycle/kids.html',
   },
   {
     id: 'bicycle-oncoming', group: 'bicycle', title: '通行できる歩道で自転車とすれ違う',
@@ -82,6 +99,14 @@ const wheelchairGuides = {
     '横断前に歩行者用信号と、自分や前の人が通れる位置を確認します。人が多いところでは間隔を空けて進みます。',
     '段差、横断先の幅、前の人の動きと右左折する車を確認します。',
   ],
+  'person-crossing-unsignalized': [
+    '渡る前に左右と曲がってくる車を確認します。近づく車がいるときは、止まったことを確認できるまで手前で待ちます。',
+    '信号の有無、車や自転車の動き、横断先の段差を現地で確認します。',
+  ],
+  'person-crossing-unmarked': [
+    '近くに横断歩道があればそこを使います。なければ見通しのよい場所で左右を確認し、車が近いときは待ちます。',
+    '近くの横断歩道、車の動き、横断先の段差と幅を現地で確認します。',
+  ],
   'person-ahead': [
     '前を歩く人の動きに合わせて減速します。通れる幅が確保できるまでは間隔を空けて待ちます。',
     '前の人との間隔、地面の状態、通路の幅を確認します。',
@@ -89,6 +114,10 @@ const wheelchairGuides = {
   'person-oncoming': [
     '対向する人には速度を落として譲り合います。無理に寄る必要があるときは、幅が広いところで待ちます。',
     '相手の動き、足元や車輪の近くの段差、待てる場所を確認します。',
+  ],
+  'person-group': [
+    '減速して人との間隔を取ります。車いすで通れる幅が確認できないときは、手前で待つか、幅のある経路を選びます。',
+    '人の動き、必要な幅、段差や傾斜を現地で確認します。検出した人数だけで幅は分かりません。',
   ],
   'bicycle-oncoming': [
     '対向する自転車と間隔を取れる場所で譲り合います。幅が足りないときは、急に進路を変えずに手前で待ちます。',
@@ -112,14 +141,23 @@ export function encounterCases(profileKey) {
     });
   }
   if (profileKey === 'scooter') {
-    return riderCases.map((card) => (card.source === bicycleRules ? { ...card, source: scooterRules } : card));
+    return riderCases.map((card) => {
+      if (card.id === 'person-group') {
+        return {
+          ...card,
+          guide: '特例で通行できる歩道でも、歩行者の通行を妨げるときは一時停止します。間隔が取れるまで手前で待ちます。',
+          source: scooterRules,
+        };
+      }
+      return card.source === bicycleRules ? { ...card, source: scooterRules } : card;
+    });
   }
   return profileKey === 'bicycle' ? riderCases : [];
 }
 
 const suggestions = new Map([
   ['vehicle', ['vehicle-approaching', 'vehicle-turning', 'vehicle-parked-door']],
-  ['person', ['person-crossing', 'person-ahead', 'person-oncoming']],
+  ['person', ['person-crossing', 'person-crossing-unsignalized', 'person-crossing-unmarked', 'person-ahead', 'person-oncoming']],
   ['bicycle', ['bicycle-oncoming']],
 ]);
 
@@ -154,12 +192,16 @@ export function encounterEvidence(detections, frameWidth) {
   const unknown = [
     '接近や進行方向、右左折、ドアが開くか、横断する意図は、検出候補だけでは分かりません。',
     '後方、画面外、物陰は確認できません。候補の画面上の位置から、実際の距離や通過できる幅は分かりません。',
+    '信号機と横断歩道の有無、交差点かどうかは現地で確認してください。',
   ];
   if (!observed.length) unknown.unshift('このコマで車両、人、自転車の候補は見つかりませんでした。');
   if (observed.some(({ unlocatedCount }) => unlocatedCount)) {
     unknown.unshift('画面上の位置を確認できない候補があります。');
   }
-  return { groups: observed, recommendedCaseIds: observed.flatMap(({ kind }) => suggestions.get(kind)), unknown };
+  const recommendedCaseIds = observed.flatMap(({ kind, count }) => (
+    kind === 'person' && count >= 2 ? ['person-group', ...suggestions.get(kind)] : suggestions.get(kind)
+  ));
+  return { groups: observed, recommendedCaseIds, unknown };
 }
 
 export function focusedSampleTimes(position, duration) {

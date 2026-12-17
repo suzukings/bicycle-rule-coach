@@ -16,11 +16,12 @@
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <div><h1>自転車ルールコーチ</h1><p class="sub">BICYCLE RULE COACH</p></div>
       </div>
-      <span class="local">端末内処理</span>
+      <div class="row"><span class="local">端末内処理</span><a id="language-link" href="./en.html" lang="en">English</a></div>
     </div>
   </header>
   <main class="frame">
     <p class="safety"><strong>安全な場所に停まって操作。</strong> デモと振り返りは走行前後に使います。</p>
+    <p id="language-status" class="sub" role="status"></p>
     <fieldset class="panel mobility-selector">
       <legend>乗り物のモード</legend>
       <div class="row">
@@ -123,6 +124,8 @@
         <article class="panel readout">
           <h3>録画の設定</h3>
           <p id="record-status" role="status">止まった状態でカメラの向きを確認してください。録画中は映像表示と解析を休止します。</p>
+          <label class="check"><input type="checkbox" id="phone-light"> <span>スマホの補助ライトをつけて録画</span></label>
+          <p class="sub" id="phone-light-status" role="status">対応端末では録画の開始時に点灯します。停車中に設定し、夜道では車体の前照灯を使います。</p>
           <p class="box">目標 640×360・15 fps。マイクと位置情報は使いません。録画を終了するか、この画面が隠れるまで前方映像を記録します。</p>
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">停車中に Google マップを開く ↗</a>
         </article>
@@ -159,6 +162,24 @@
       <summary>車・歩行者・自転車とすれ違う場面</summary>
       <p>乗り物のモードを選ぶと、場面ごとの対応を確認できます。</p>
       <div id="encounter-cards" class="results"></div>
+    </details>
+
+    <details class="panel guide" id="hand-signal-guide">
+      <summary>手信号と横断時の合図</summary>
+      <p id="hand-common">交通整理をしている警察官等が手信号を出しているときは、信号機の表示より手信号に従います。歩行者が手を上げるのは、渡る意思を知らせる一つの方法です。</p>
+      <div data-hand-profile="bicycle">
+        <ul>
+          <li>左折は左腕を横に伸ばすか、右腕のひじを上に曲げて合図します。</li>
+          <li>右折は右腕を横に伸ばすか、左腕のひじを上に曲げて合図します。交差点では二段階右折をします。</li>
+          <li>徐行・停止は、いずれかの腕を斜め下に伸ばして合図します。緊急時はブレーキ操作を優先します。</li>
+        </ul>
+        <p>左折の合図は交差点の30メートル手前から。同じ方向に進みながら進路を変える合図は3秒前からです。</p>
+      </div>
+      <p data-hand-profile="scooter" hidden>曲がるときは、車体の方向指示器で合図します。歩行者が渡っている場面では、人の通行を妨げないように待ちます。</p>
+      <p data-hand-profile="wheelchair" hidden>基準に適合する電動車いすは歩行者として通行します。横断するときは左右を確認し、曲がる車や近づく車の動きを確かめます。</p>
+      <button type="button" id="read-hand-signals">手信号の説明を読み上げる</button>
+      <p class="sub" id="hand-speech-status" role="status"></p>
+      <p><a href="https://laws.e-gov.go.jp/law/335CO0000000270?occasion_date=20260801">道路交通法施行令 第4条・第21条</a> · <a href="https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=8">警察庁 交通の方法に関する教則</a></p>
     </details>
 
     <details class="panel guide" id="road-guide">
@@ -201,7 +222,7 @@
       <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">国土交通省 自転車は道路のどこを走るか</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">警視庁 自転車の交通ルール</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">警察庁 自転車ポータル</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">道路交通法施行令</a></p>
     </details>
   </main>
-  <script type="module" src="./src/app.mjs?v=dd74325c"></script>
-  <script type="module" src="./src/evidence-ui.mjs"></script>
+  <script type="module" src="./src/app.mjs?v=night-crossing-20261217"></script>
+  <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>
