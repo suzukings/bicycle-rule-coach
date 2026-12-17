@@ -10,6 +10,7 @@ import { recordingLightSupported, setRecordingLight, hasLowLight } from './recor
 import { canCompressClip, compressClip } from './clip-compression.mjs';
 import { mountDetectionDemo } from './detection-demo.mjs';
 import { mountUseCases } from './demo-use-cases.mjs';
+import { mountRideDemo } from './ride-demo.mjs?v=ride-demo-20261217';
 
 const $ = (id) => document.getElementById(id);
 const english = document.documentElement.lang === 'en';
@@ -25,7 +26,7 @@ const create = (tag, value) => {
   return element;
 };
 
-let page = 'learn';
+let page = 'demo';
 let profileKey = 'bicycle';
 let lessonContext = 'road';
 let profile = localizedProfile(profileKey);
@@ -46,8 +47,17 @@ let compression;
 let analysis;
 let speaking;
 let expandedMedia;
-const detectionDemo = $('detection-demo') ? mountDetectionDemo($('detection-demo')) : undefined;
-mountUseCases($('demo-use-cases'), english);
+const rideDemo = mountRideDemo($('ride-demo'), english);
+let detectionDemo;
+$('still-demo').addEventListener('toggle', () => {
+  if ($('still-demo').open) {
+    rideDemo.suspend();
+    if (!detectionDemo) {
+      detectionDemo = mountDetectionDemo($('detection-demo'));
+      mountUseCases($('demo-use-cases'), english);
+    }
+  } else detectionDemo?.stop();
+});
 
 function stopSpeech() {
   if (speaking) {
@@ -180,6 +190,7 @@ document.querySelectorAll('[data-mobility]').forEach((button) => {
     $('record-confirm').checked = false;
     $('record-context').value = '';
     renderProfile();
+    rideDemo.setMode(profileKey);
   });
 });
 
@@ -361,12 +372,16 @@ function selectPage(nextPage) {
   stopDemo();
   closeExpandedMedia();
   if (page === 'capture') closeCapture();
-  if (page === 'demo') detectionDemo?.stop();
+  if (page === 'demo') {
+    detectionDemo?.stop();
+    rideDemo.close();
+  }
   if (page === 'review') {
     cancelAnalysis();
     cancelCompression();
   }
   page = nextPage;
+  document.querySelector('main').dataset.view = page;
   document.querySelectorAll('[data-page]').forEach((button) => {
     const active = button.dataset.page === page;
     button.setAttribute('aria-pressed', String(active));
@@ -935,6 +950,7 @@ $('cancel-analysis').addEventListener('click', cancelAnalysis);
 function pausePage() {
   stopDemo();
   detectionDemo?.stop();
+  rideDemo.suspend();
   closeCapture();
   cancelAnalysis();
   cancelCompression();
