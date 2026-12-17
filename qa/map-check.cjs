@@ -170,6 +170,12 @@ async function exercise(browser,base,lang) {
     denied.push(url.origin+url.pathname);
     return route.abort();
   });
+  if(process.env.NO_WEBGL)await page.addInitScript(()=>{
+    const get=HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext=function(type,...args){
+      return /webgl/.test(type)?null:get.call(this,type,...args);
+    };
+  });
   await page.addInitScript(testDevices,base+fixture);
   await page.goto(base+'live.html?lang='+lang);
   const dir=process.env.BRC_QA_DIR;
@@ -193,8 +199,8 @@ async function exercise(browser,base,lang) {
       if(mode==='bicycle'&&scene==='river'&&!process.env.SMOKE_ONLY) await page.locator('#motion').click();
       await page.waitForFunction(()=>testLive.frames.length>=2||document.querySelector('#stage').hidden,null,{timeout:22000});
       const state=await page.evaluate(()=>({text:document.querySelector('#status').textContent,hidden:document.querySelector('#stage').hidden,video:document.querySelector('#feed').currentSrc,
-        world:document.querySelector('#world').getContext('webgl')!==null,camera:testLive.requests.length}));
-      assert.ok(!state.hidden&&!state.video&&state.world&&!state.camera,JSON.stringify(state));
+        world:document.querySelector('#world').dataset.renderer,camera:testLive.requests.length}));
+      assert.ok(!state.hidden&&!state.video&&state.world===(process.env.NO_WEBGL?'cpu':'webgl')&&!state.camera,JSON.stringify(state));
       if(process.env.SMOKE_ONLY){
         const facts=await page.evaluate(()=>({frames:testLive.frames.length,objects:[...new Set(testLive.frames.map(x=>x.objects))],errors:document.getElementById('status').textContent}));
         console.log(JSON.stringify({id,...facts}));

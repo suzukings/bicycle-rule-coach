@@ -11,6 +11,12 @@ const {pathToFileURL}=require('node:url');
    executablePath:process.env.BRC_CHROMIUM,args:['--enable-unsafe-swiftshader','--disable-background-networking']});
  const ctx=await browser.newContext({viewport:{width:375,height:667},offline:!!file&&!process.env.WEBKIT});
  const p=await ctx.newPage();const network=[],errors=[];
+ if(process.env.NO_WEBGL)await p.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(type,...args){
+     return /webgl/.test(type)?null:get.call(this,type,...args);
+   };
+ });
  let phase=0;
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,200))});
  p.on('console',m=>{if(m.type()==='error'||m.text().startsWith('Setup failed'))console.error(m.text().slice(0,220));});
@@ -43,6 +49,7 @@ const {pathToFileURL}=require('node:url');
   await p.click('#simulate');
   await p.waitForFunction(()=>document.querySelector('#observed').textContent.includes('×')||document.querySelector('#stage').hidden);
   assert.equal(await p.isHidden('#stage'),false);
+  assert.equal(await p.getAttribute('#world','data-renderer'),process.env.NO_WEBGL?'cpu':'webgl');
   console.log('inference',await p.locator('#observed').textContent(),await p.locator('#latency').textContent());
   await p.keyboard.press('Space');
   assert.equal(await p.textContent('#motion'),'進む');
