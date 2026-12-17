@@ -1,10 +1,10 @@
-# Bicycle Rule Coach ｜ 自転車ルールコーチ
+# 自転車・電動キックボード・電動車いすの交通サポートアプリ
 
 **走りながら交通ルールを学び、違反や事故の予防を目指す、自転車の安全運転アシストアプリです。** スマートフォンの前方カメラから信号・人・自転車・車両などの候補を端末内で継続的に探し、その場で確認したいルールを短い音声で伝える仕組みを開発しています。
 
 > **試作版。実運用・実走テストは行っていません。** ソフトウェアやサンプル映像での確認に限られ、正確性、安全性、予防効果は保証しません。公道の走行判断に使用せず、安全な場所に停止してお試しください。走行中の操作や画面の注視はしないでください。
 
-[カメラと音声を試す](live.html?lang=ja) · [録画と振り返り](index.html#capture) · [利用上の注意と免責](safety.html#ja) · [プライバシー](privacy.html#ja)
+[3D体験とカメラ](live.html?lang=ja) · [録画と振り返り](index.html#capture) · [利用上の注意と免責](safety.html#ja) · [プライバシー](privacy.html#ja)
 
 ### どう知らせるか
 
@@ -16,7 +16,7 @@
 
 誤検出、見落とし、音声の遅延・中断、利用不能などにより生じた事故、けが、物損、交通違反、反則金、データ消失その他の損害について、開発者・提供者は法令により負う責任を除き責任を負いません。この免責は、故意・重大な過失による損害、消費者契約法が適用される場合の損害賠償責任その他法令上免除・制限できない責任には適用しません。必ず[詳細](safety.html#ja)をご確認ください。
 
-## Camera and voice assistance for cycling in Japan
+## Bicycle Rule Coach · Traffic support for bicycles, e-scooters and powered wheelchairs
 
 We are developing a bicycle safety assistant to help people learn traffic rules as they ride and prevent violations and crashes. It analyzes live camera frames on the device for possible signals, people, bicycles and vehicles. Short spoken reminders prompt riders to check their surroundings. The same detector can process the included 3D clip without camera access.
 
@@ -24,13 +24,21 @@ We are developing a bicycle safety assistant to help people learn traffic rules 
 
 No accuracy or safety warranty is provided. The developers and providers disclaim liability for accidents, injuries, penalties, property or data loss and other harm from using the app, missed detections or interrupted guidance, except where liability applies by law. This exclusion does not apply to intentional misconduct, gross negligence, liability under Japan’s Consumer Contract Act where applicable, or any liability that cannot lawfully be excluded or limited.
 
-[Try camera and voice](live.html?lang=en) · [Safety and liability](safety.html#en) · [Privacy](privacy.html#en)
+[Start the 3D simulation](live.html?lang=en) · [Safety and liability](safety.html#en) · [Privacy](privacy.html#en)
+
+### 3Dシミュレーション / Interactive simulator · v0.5
+
+[体験の手順](docs/ja/SIMULATOR.md) · [How to use the demo](docs/en/SIMULATOR.md)
+
+6つの架空の場所を3種類の視点で体験できます。3Dマップの描画を解析し、直近の検出コマで枠を表示・非表示にできます。場所ごとに移動経路は固定です。
+
+Try six virtual streets from three viewpoints. The app analyses the rendered pixels. Compare the same frame with and without detection boxes. Travel follows a short fixed route at each location.
 
 ### 試し方 / Trying the prototype
 
-下記のローカル起動手順で開き、「軽量3D映像で試す」または「カメラで開始」を選びます。ライブ解析と録画は別のモードです。初回の検出モデル取得には通信が必要です。音声は同じ種類の候補が連続した場合に絞ります。解析に1秒を超えたコマは棄却します。表示時間は1コマの解析時間で、音声が聞こえるまでの遅延は含みません。
+下記のローカル起動手順で開き、「3Dで体験する」を選びます。ヘルプから「軽量3D映像で試す」を選べます。ライブ解析と録画は別のモードです。初回の検出モデル取得には通信が必要です。音声は同じ種類の候補が連続した場合に絞ります。解析に1秒を超えたコマは棄却します。表示時間は1コマの解析時間で、音声が聞こえるまでの遅延は含みません。
 
-Serve the project over HTTPS or use the local server below. Select **Try the 3D clip** or **Start camera**. Recording is separate. Speech requires repeated observations. Frames taking more than one second to process are discarded. Displayed time measures frame processing only. No end-to-end latency is guaranteed.
+Serve the project over HTTPS or use the local server below. Select **Start 3D simulation**. The earlier clip is under **Help**. Recording is separate. Speech requires repeated observations. Frames taking more than one second to process are discarded. Displayed time measures frame processing only. No end-to-end latency is guaranteed.
 
 [日本語の資料一式](docs/ja/README.md)　·　[English documentation](docs/en/README.md)
 

@@ -5,32 +5,83 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102a36">
   <meta name="referrer" content="no-referrer">
-  <title>前方カメラと音声ガイド｜自転車ルールコーチ</title>
+  <title>自転車・電動キックボード・電動車いすの交通サポートアプリ</title>
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./live.css">
+  <link rel="stylesheet" href="./live.css?v=050">
 </head>
 <body>
   <main id="setup">
     <header>
       <a class="brand" id="home" href="./index.html">
         <img src="./icons/app-icon.svg" width="38" height="38" alt="">
-        <span data-en="Bicycle Rule Coach">自転車ルールコーチ</span>
+        <span data-en="Bicycle Rule Coach">交通サポート</span>
       </a>
       <a id="language" href="./live.html?lang=en" lang="en" hreflang="en">English</a>
     </header>
 
     <div class="workspace">
       <section class="intro">
-        <div class="tag">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v6l-6 10a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7 14h10"/></svg>
-          <span data-en="Prototype for controlled testing">屋内・閉鎖環境での試作</span>
-        </div>
-        <h1 data-en="Camera and voice guidance">前方カメラと音声ガイド</h1>
-        <p class="summary" data-en="Check the view ahead for possible hazards and hear reminders about traffic rules.">前方の人や車、信号などを探し、違反や事故を防ぐための交通ルールを音声でお知らせします。</p>
+        <div class="tag"><i aria-hidden="true"></i><span data-en="INTERACTIVE 3D · NO CAMERA">操作できる3D体験　/　カメラ不要</span></div>
+        <h1><span data-en="Bicycles, e-scooters and powered wheelchairs">自転車・電動キックボード・電動車いすの</span><b data-en="Traffic support app">交通サポートアプリ</b></h1>
+        <p class="summary" data-en="Explore a virtual street. The app scans the view with the same detector it uses for your camera. Look for boxes and listen for safety reminders.">仮想の街で、カメラと同じ検出機能を試せます。人や車などに付く枠を見て、どんな音声案内が出るか聞いてみましょう。</p>
         <figure>
-          <img src="./training/poster.jpg" width="960" height="540" alt="">
-          <figcaption data-en="Scene from the 3D lesson">3D講習の一場面</figcaption>
+          <img id="view-example" src="./training/maps/bicycle.jpg" width="640" height="360" alt="" />
+          <figcaption id="view-title" data-en="Simulation · Bicycle">シミュレーション・自転車</figcaption>
         </figure>
+      </section>
+      <section class="tour settings" aria-labelledby="try">
+        <h2 id="try" data-en="Choose your view and street">乗り物と場所を選ぶ</h2>
+        <label for="mode" data-en="Travel mode">乗り物</label>
+        <select id="mode">
+          <option value="bicycle" data-en="Bicycle">自転車</option>
+          <option value="scooter" data-en="Electric kick scooter">電動キックボード</option>
+          <option value="wheelchair" data-en="Powered wheelchair">電動車いす</option>
+        </select>
+        <label for="district" data-en="Street">場所</label>
+        <select id="district">
+          <option value="river" data-en="Riverbank · Walker and oncoming bike">川の土手　歩行者と対向自転車</option>
+          <option value="crossing" data-en="Intersection · Lights and crosswalk">交差点　信号と横断歩道</option>
+          <option value="station" data-en="Station · Busy shopping street">駅前の商店街　人混み</option>
+          <option value="avenue" data-en="Avenue · Signs and vehicles">街道沿い　標識と車</option>
+          <option value="park" data-en="Greenway · Oncoming bike">緑道　対向自転車</option>
+          <option value="lane" data-en="Narrow lane · Two pedestrians">住宅街の細い道　歩行者のすれ違い</option>
+        </select>
+        <button type="button" id="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg><span data-en="Start 3D simulation">3Dで体験する</span></button>
+        <p class="how" data-en="You move forward automatically. Stop, look left or right, then choose “Compare” to inspect the latest detection.">自動で進みます。「止まる」で停止し、左右を見てみましょう。枠が出たら「見比べる」で元の画面と比較できます。</p>
+        <div class="options">
+          <label><input type="checkbox" id="voice" checked><span data-en="Voice">音声案内</span></label>
+          <label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
+        </div>
+        <button id="preview" type="button" hidden>Preview English voice</button>
+        <span id="preview-note" role="status"></span>
+        <p class="small" data-en="Simulated views do not establish where riding is permitted. The detector can make mistakes. First use downloads about 20 MB for detection and 1–4 MB per map.">仮想の街での試作です。通行の可否を示すものではありません。見落としや誤検出があります。初回に検出モデル約20 MB、各マップ約1〜4 MBを読み込みます。</p>
+      </section>
+    </div>
+    <div id="recap" role="status" hidden></div>
+    <details id="help" class="tutorial">
+      <summary data-en="Help · Try the original 3D footage">ヘルプ・使い方　軽量3D映像で試す</summary>
+      <ol>
+        <li data-en="Select your mode above. Play the clip to see the detector look for people, traffic lights and vehicles.">上で乗り物を選び、下のボタンで映像を再生します。人や信号、車などに付く枠を探しましょう。</li>
+        <li data-en="The voice is triggered by repeated detections. Boxes can differ each time. The caption shows the app’s guidance.">同じ候補が続けて見つかると、アプリが音声で注意を促します。枠や案内は毎回変わることがあります。</li>
+        <li data-en="Use “Compare” and “Hide boxes” to check the exact same image. Choose “Resume” to continue.">「見比べる」→「枠を隠す」で検出前の画面を確認し、「続ける」で戻ります。</li>
+      </ol>
+        <button type="button" id="sample">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg>
+          <span data-en="Try the 3D clip">軽量3D映像で試す</span>
+        </button>
+      <p class="small" data-en="This 57-second clip has no embedded captions. The original 60-second film has Japanese narration and bilingual captions.">57秒の比較用映像は字幕を外しています。元の60秒版は日本語ナレーション・日英字幕付きです。</p>
+      <a id="original" href="./training/Bicycle_Rule_Coach_3D_Mobile.mp4" data-en="Watch the original 60-second film">元の軽量3D映像を見る（60秒）</a>
+    </details>
+    <div class="workspace secondary">
+      <section class="settings" aria-labelledby="ready">
+        <h2 id="ready" data-en="Try the camera while stopped">安全な場所で停まってカメラを試す</h2>
+        <p data-en="Use the same detector on your rear camera. Camera permission is required.">背面カメラでも同じ検出機能を試せます。カメラの使用許可が必要です。</p>
+        <button type="button" id="start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span data-en="Start camera">カメラで開始</span>
+        </button>
+      </section>
+      <section class="intro">
         <div class="safety">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20ZM12 10v4m0 3v.1"/></svg>
           <div>
@@ -40,29 +91,6 @@
             <a id="disclaimer" href="./safety.html#ja" data-en="Safety information and disclaimer">利用上の注意と免責</a>
           </div>
         </div>
-      </section>
-
-      <section class="settings" aria-labelledby="ready">
-        <h2 id="ready" data-en="Set up while stopped">停まってから設定</h2>
-        <label for="mode" data-en="Travel mode">乗り物</label>
-        <select id="mode">
-          <option value="bicycle" data-en="Bicycle">自転車</option>
-          <option value="scooter" data-en="Electric kick scooter">電動キックボード</option>
-          <option value="wheelchair" data-en="Powered wheelchair">電動車いす</option>
-        </select>
-        <div class="options">
-          <label><input type="checkbox" id="voice" checked><span data-en="Voice">音声案内</span></label>
-          <label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
-        </div>
-        <button type="button" id="start">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span data-en="Start camera">カメラで開始</span>
-        </button>
-        <button type="button" id="sample">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg>
-          <span data-en="Try the 3D clip">軽量3D映像で試す</span>
-        </button>
-        <p class="small" data-en="The 3D clip uses the same detector without opening your camera. The first model download uses about 20 MB of data.">3D映像はカメラを開かず、同じ検知プログラムで解析します。初回のモデル取得に約20 MBの通信が必要です。</p>
       </section>
     </div>
 
@@ -76,8 +104,12 @@
   </main>
 
   <section id="stage" hidden aria-labelledby="guidance">
-    <video id="feed" muted playsinline></video>
-    <canvas id="boxes" aria-hidden="true"></canvas>
+    <div class="view">
+      <canvas id="world" width="800" height="450" hidden aria-hidden="true"></canvas>
+      <video id="feed" muted playsinline></video>
+      <canvas id="snapshot" hidden aria-hidden="true"></canvas>
+      <canvas id="boxes" aria-hidden="true"></canvas>
+    </div>
     <div class="tools">
       <div id="guidance"><span data-en="Test only · Check ahead yourself">試作中・目視で確認</span></div>
       <button type="button" id="stop">
@@ -85,16 +117,27 @@
         <span data-en="Stop">終了</span>
       </button>
     </div>
+    <div id="drive" hidden>
+      <button type="button" id="left" aria-pressed="false" data-en="← Left">← 左</button>
+      <button type="button" id="motion" data-en="Brake">止まる</button>
+      <button type="button" id="right" aria-pressed="false" data-en="Right →">右 →</button>
+      <button type="button" id="reset" data-en="Reset">最初へ</button>
+    </div>
     <div class="guidance">
+      <div id="source-label" hidden></div>
       <p id="advice" aria-live="polite" aria-atomic="true"></p>
       <div class="details"><span id="observed"></span><span id="latency"></span></div>
+      <div id="compare" hidden>
+        <button type="button" id="hold" disabled data-en="Compare">見比べる</button>
+        <button type="button" id="toggle" hidden></button>
+      </div>
     </div>
   </section>
   <p id="status" role="status" aria-atomic="true"></p>
   <script>
     if (new URLSearchParams(location.search).get('lang') === 'en') {
       document.documentElement.lang = 'en';
-      document.title = 'Camera and voice guidance · Bicycle Rule Coach';
+      document.title = 'Traffic Support for Bikes, E-scooters and Power Wheelchairs';
       document.querySelectorAll('[data-en]').forEach(function (element) {
         element.textContent = element.dataset.en;
       });
@@ -109,6 +152,6 @@
       document.getElementById('disclaimer').href = './safety.html#en';
     }
   </script>
-  <script type="module" src="./src/live.mjs"></script>
+  <script type="module" src="./src/live.mjs?v=050"></script>
 </body>
 </html>
