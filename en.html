@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122838">
+  <meta name="description" content="Learn Japan's traffic rules for bicycles, qualifying electric kick scooters, and qualifying powered wheelchairs. Explore simulated intersections and review footage on your device.">
+  <title>Bicycle Rule Coach</title>
+  <link rel="stylesheet" href="./style.css?v=dd74325c">
+  <link rel="stylesheet" href="./evidence.css">
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><h1>Bicycle Rule Coach</h1><p class="sub">JAPAN TRAFFIC RULES</p></div>
+      </div>
+      <div class="locale-actions">
+        <span class="local">On-device</span>
+        <nav aria-label="Language">
+          <a id="language-link" href="./index.html" lang="ja" hreflang="ja">日本語</a>
+          <span aria-current="page">English</span>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <p class="safety"><strong>Stop somewhere safe before using the app.</strong> Use the demos and review tools before or after your trip.</p>
+    <fieldset class="panel mobility-selector">
+      <legend>Travel mode</legend>
+      <div class="row">
+        <button type="button" class="selected" aria-pressed="true" data-mobility="bicycle">Bicycle</button>
+        <button type="button" aria-pressed="false" data-mobility="scooter">Electric kick scooter</button>
+        <button type="button" aria-pressed="false" data-mobility="wheelchair">Powered wheelchair</button>
+      </div>
+      <p id="mode-summary" class="sub" hidden></p>
+      <p id="mode-sources" class="sub" hidden></p>
+    </fieldset>
+    <p class="sub">This demo explains traffic rules in Japan.</p>
+    <p id="language-status" class="sub" role="status"></p>
+    <nav class="row navigation" aria-label="App views">
+      <button type="button" class="selected" aria-pressed="true" data-page="learn">Rule demos</button>
+      <button type="button" aria-pressed="false" data-page="capture">Record</button>
+      <button type="button" aria-pressed="false" data-page="review">Review</button>
+    </nav>
+    <noscript><p>Enable JavaScript to play the demos and use the camera. You can still read the traffic rules below.</p></noscript>
+
+    <section id="learn" aria-label="Rule demos">
+      <div class="heading">
+        <div><p class="sub">Simulated intersections</p><h2 id="lesson-title">Which signal applies to me?</h2></div>
+        <label class="check"><input id="sound" type="checkbox"> Read aloud</label>
+      </div>
+      <div id="lesson-context-wrap" class="box lesson-context" hidden>
+        <label for="lesson-context">Scenario</label>
+        <select id="lesson-context">
+          <option value="road">Roadway</option>
+          <option value="eligibleSidewalk">Sidewalk where riding is permitted</option>
+        </select>
+        <p id="lesson-context-summary"></p>
+      </div>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage">
+            <canvas id="scene" width="768" height="432" role="img" aria-label="An intersection with a red vehicle signal"></canvas>
+            <span class="badge" id="scene-badge">Continuing straight on the roadway</span>
+          </div>
+          <div class="player row">
+            <button type="button" id="play">▶ Play demo</button>
+            <button type="button" id="previous" aria-label="Previous scene">‹</button>
+            <button type="button" id="next" aria-label="Next scene">›</button>
+            <span id="step-count" class="count">1 / 6</span>
+          </div>
+        </article>
+        <article class="panel readout">
+          <h3>What to do</h3>
+          <div id="message" aria-live="polite">
+            <p class="sub" id="applies">Applicable signal: vehicle signal facing you</p>
+            <div class="lamp"><span id="lamp-dot" class="dot red" aria-hidden="true"></span><p id="lamp-text">Red</p></div>
+            <p class="statement" id="guidance">The signal is red. Stop before the stop line.</p>
+            <p id="why" class="box">You are continuing straight on the roadway. In this example, follow the vehicle signal facing you.</p>
+          </div>
+          <button type="button" id="read" class="primary">Read this guidance aloud</button>
+          <p id="speech-status" class="sub" role="status"></p>
+        </article>
+      </div>
+      <article class="panel strip">
+        <h3>Choose a scene</h3>
+        <div class="scene-choices" id="scene-choices"></div>
+      </article>
+      <article id="trial" class="panel strip" hidden>
+        <div class="row trial-heading">
+          <h3>Learn from a crash scenario</h3>
+          <button type="button" id="toggle-occlusion" aria-pressed="false">Show the obstructed view</button>
+          <button type="button" id="toggle-guide" aria-pressed="true">Guidance on</button>
+        </div>
+        <p id="trial-question"></p>
+        <div id="trial-answers" class="row"></div>
+        <p id="trial-feedback" class="sub" aria-live="polite"></p>
+        <p id="trial-score" class="sub"></p>
+        <p id="trial-sources" class="sub">Sources: <a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">Tokyo District Court ruling</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">Ministry of Land, Infrastructure, Transport and Tourism crash investigation</a></p>
+      </article>
+    </section>
+
+    <section id="capture" aria-label="Camera recording" hidden>
+      <div class="heading"><div><p class="sub">Up to two minutes per recording</p><h2>Record with the forward-facing camera</h2></div></div>
+      <fieldset id="record-profile" class="panel mobility-selector" hidden>
+        <legend>Travel mode for this recording</legend>
+        <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
+        <div id="record-context-wrap" class="lesson-context" hidden>
+          <label for="record-context">Where you traveled throughout the recording</label>
+          <select id="record-context">
+            <option value="">Unspecified or mixed conditions</option>
+            <option value="road">Roadway</option>
+            <option value="eligibleSidewalk">Sidewalk with vehicle requirements and signs confirmed</option>
+          </select>
+        </div>
+        <p class="sub">If you are unsure of the vehicle category or riding conditions, review will show possible detections and what to verify.</p>
+      </fieldset>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage camera-stage">
+            <video id="camera" playsinline muted hidden></video>
+            <p id="camera-placeholder">Camera is off</p>
+          </div>
+          <div class="player row">
+            <button type="button" id="start" class="primary">Turn on the camera</button>
+            <button type="button" id="stop" hidden>Stop</button>
+          </div>
+        </article>
+        <article class="panel readout">
+          <h3>Recording settings</h3>
+          <p id="record-status" role="status">Check the camera angle while stopped. The preview and analysis pause during recording.</p>
+          <p class="box">Target: 640 × 360 at 15 fps. The app records forward video until you stop recording or leave this view. It records video without audio or location data.</p>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">Open Google Maps while stopped ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="review" aria-label="Review footage" hidden>
+      <div class="heading"><div><p class="sub">Review while stopped</p><h2>Review your recording</h2></div></div>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage camera-stage">
+            <video id="clip" playsinline muted controls preload="metadata" hidden></video>
+            <p id="clip-placeholder">Your unsaved recording will appear here</p>
+          </div>
+          <div class="player row"><a id="save" class="button" hidden>Save video</a><button type="button" id="clear" hidden>Discard recording</button></div>
+        </article>
+        <article class="panel readout">
+          <h3>Possible detections</h3>
+          <p id="clip-profile" class="sub" hidden></p>
+          <p id="analysis-status" role="status">Stop recording to start analysis.</p>
+          <div class="row">
+            <button type="button" id="analyze" class="primary" disabled>Analyze up to five frames</button>
+            <button type="button" id="analyze-near" disabled>Analyze around this moment</button>
+            <button type="button" id="cancel-analysis" hidden>Cancel</button>
+          </div>
+          <p class="box">Check possible signal colors, people, vehicles, and bicycles. Use the actual scene to verify which signal applies, distances, who has priority, and whether rules were followed.</p>
+        </article>
+      </div>
+      <div id="findings" class="results" aria-label="Analyzed frames"></div>
+      <div id="road-evidence"></div>
+    </section>
+
+    <details class="panel guide" id="encounter-guide">
+      <summary>Sharing the road with vehicles, pedestrians, and cyclists</summary>
+      <p>Select a travel mode to see guidance for each situation.</p>
+      <div id="encounter-cards" class="results"></div>
+    </details>
+
+    <details class="panel guide" id="hand-signal-guide">
+      <summary>Hand signals and crossing gestures</summary>
+      <p id="hand-common">When a police officer or authorized traffic officer directs traffic by hand, follow their signals. A pedestrian may raise a hand to show they intend to cross.</p>
+      <div data-hand-profile="bicycle">
+        <ul>
+          <li>To signal a left turn, extend your left arm sideways, or extend your right upper arm with the forearm pointing up.</li>
+          <li>To signal a right turn, extend your right arm sideways, or extend your left upper arm with the forearm pointing up. At intersections, cyclists turn right in two stages.</li>
+          <li>To signal slowing or stopping, extend either arm diagonally downward. In an emergency, prioritize braking.</li>
+        </ul>
+      </div>
+      <p data-hand-profile="bicycle">Give the left-turn signal from 30 meters before the intersection. Signal three seconds before moving sideways while traveling in the same direction.</p>
+      <p data-hand-profile="scooter" hidden>Use the scooter's turn indicators when turning. When people are crossing, wait and give them room to pass.</p>
+      <p data-hand-profile="wheelchair" hidden>Users of qualifying powered wheelchairs follow pedestrian rules. Before crossing, look both ways and check for approaching or turning vehicles.</p>
+      <button type="button" id="read-hand-signals">Read the hand signal guide aloud</button>
+      <p class="sub" id="hand-speech-status" role="status"></p>
+      <p><a href="https://laws.e-gov.go.jp/law/335CO0000000270?occasion_date=20260801">Road Traffic Act Enforcement Order, Articles 4 and 21</a> · <a href="https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=8">National Police Agency traffic guide</a></p>
+    </details>
+
+    <details class="panel guide" id="road-guide">
+      <summary>Left-turning vehicles and bicycle routes</summary>
+      <h3>When a vehicle turns left across your route</h3>
+      <ul>
+        <li><strong>On the roadway.</strong> A turning vehicle ahead does not give you permission to use the sidewalk. Wait behind it at a safe distance and look ahead and to both sides. Keep clear of its left side as it turns.</li>
+        <li><strong>On a sidewalk where cycling is permitted.</strong> Ride slowly and give pedestrians priority. If a turning vehicle crosses your path at a parking entrance or side street, wait before the crossing until you can check the vehicle and nearby pedestrians.</li>
+      </ul>
+      <h3>What to check when entering a route</h3>
+      <ul>
+        <li><strong>A marked bicycle lane on the roadway.</strong> Use the designated lane to the left in your direction of travel. Follow the direction of traffic and check signals, markings, and merging vehicles at intersections or where the lane ends.</li>
+        <li><strong>A physically separated cycle track.</strong> Keep to the left edge of the track and follow any posted directions, including one-way signs.</li>
+        <li><strong>A bicycle-only road.</strong> Check the entry signs and travel direction, and normally keep left. Slow down at crossings and entrances, and check for signals, stop requirements, and people crossing.</li>
+        <li><strong>A route shared with pedestrians.</strong> Give pedestrians priority wherever sidewalk cycling is permitted. Check the posted signs, any supplementary plates, and where they apply. Blue chevrons alone do not establish a designated bicycle lane.</li>
+      </ul>
+      <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">Ministry of Land, Infrastructure, Transport and Tourism road guidance</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/pdf/20240625guideline.pdf#page=119">National bicycle infrastructure guidelines</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/navimark.html">Tokyo Metropolitan Police bicycle navigation markings</a></p>
+    </details>
+
+    <details class="panel guide" id="narrow-guide">
+      <summary>Riverbanks, narrow roads, and passing on sidewalks</summary>
+      <ul>
+        <li><strong>Two bicycles riding together.</strong> On public roads, ride single file as a rule. Where signs permit side-by-side riding, up to two ordinary bicycles may ride abreast. Check signs and route-manager instructions on riverbank paths. On narrow shared paths, ride slowly in single file and wait until there is room.</li>
+        <li><strong>Two people on one bicycle.</strong> Carrying a friend or an adult on an ordinary bicycle is generally prohibited. In Tokyo, exceptions include a rider aged 16 or over carrying a preschool child in a dedicated child seat. Tokyo permits two riders on a two-wheeled tandem, which must be walked on ordinary sidewalks. Check local rules elsewhere.</li>
+        <li><strong>A narrow road without a center line.</strong> When cycling on the roadway, stay to the left in your direction of travel. If you cannot pass a vehicle or person with enough space, stop and wait where the road is wider. Check one-way and other signs before entering.</li>
+        <li><strong>Meeting another cyclist on a sidewalk open to bicycles.</strong> You may use a sidewalk on the right side of the road where cycling is permitted and no direction is posted. On the sidewalk, give pedestrians priority and normally ride slowly on the side nearest the roadway, or within any designated bicycle section. When meeting another cyclist, slow down. If there is room, keep the other cyclist to your right. Stop before passing if there is too little room or you would obstruct pedestrians, and walk the bicycle if needed.</li>
+      </ul>
+      <p><a href="https://laws.e-gov.go.jp/law/335AC0000000105">Road Traffic Act, Articles 17–19, 57, 63-4 and 63-5</a> · <a href="https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=26">National Police Agency traffic guide</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">Tokyo Metropolitan Police cycling rules</a> · <a href="https://www.ktr.mlit.go.jp/edogawa/edogawa00109.html">Edogawa River pedestrian and bicycle route</a></p>
+    </details>
+
+    <details class="panel guide" id="bicycle-basics">
+      <summary>Basic cycling rules and sources</summary>
+      <ul>
+        <li>As a rule, cycle on the left side of the roadway. Use a designated bicycle lane where one is provided.</li>
+        <li>On the roadway, generally follow the vehicle signal facing you. Follow the facing pedestrian signal when it is marked for pedestrians and bicycles, or when using a pedestrian crossing.</li>
+        <li>At a red signal that applies to you, stop before the designated stopping point. A yellow vehicle signal generally also means stop, unless you are already too close to stop safely when it changes.</li>
+        <li>Check your surroundings even when the signal is green. If someone is crossing or about to cross at a crosswalk, stop beforehand and let them pass.</li>
+        <li>Sidewalk riding is allowed in specific cases, including where signs permit it. Give pedestrians priority and normally ride slowly on the side nearest the roadway. Stop if your passage would obstruct a pedestrian.</li>
+      </ul>
+      <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">Ministry of Land, Infrastructure, Transport and Tourism guide to bicycle travel</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">Tokyo Metropolitan Police cycling rules</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">National Police Agency cycling portal</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">Road Traffic Act Enforcement Order</a></p>
+    </details>
+  </main>
+  <script type="module" src="./src/app.mjs?v=bilingual-20261217"></script>
+  <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
+</body>
+</html>
