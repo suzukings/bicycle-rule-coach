@@ -3,7 +3,7 @@ const minDiameter = 10;
 
 function isSignBlue(red, green, blue, alpha) {
   return alpha >= 240 && blue >= 100 && green >= 30 && blue >= green * 1.18 &&
-    blue >= red * 1.45 && blue - red >= 36 && red < green * 1.35 + 10;
+    red <= blue * 0.42 && blue - red >= 58 && red < green * 1.35 + 10;
 }
 
 function hasRoundBlueEdge(pixels, count, frameWidth, left, top, width, height) {
@@ -21,11 +21,34 @@ function hasRoundBlueEdge(pixels, count, frameWidth, left, top, width, height) {
   }
 
   const area = width * height;
-  return cornerPixels <= area * 0.024 && rimQuadrants.every((pixels) => pixels >= area * 0.055);
+  return cornerPixels <= area * 0.024 && rimQuadrants.every((pixels) => pixels >= area * 0.042);
 }
 
-// Find a color-and-shape cue for review. A disc does not identify the sign's
-// pictogram, the direction it faces, or whether it applies to this sidewalk.
+function contains(outer, inner) {
+  return inner.x >= outer.x && inner.y >= outer.y &&
+    inner.x + inner.width <= outer.x + outer.width && inner.y + inner.height <= outer.y + outer.height;
+}
+
+function hasPaleInterior(data, frameWidth, { x, y, width, height }) {
+  const minimum = Math.max(3, Math.ceil(width * height * 0.012));
+  let count = 0;
+  for (let row = 0; row < height; row += 1) {
+    const v = ((row + 0.5) / height) * 2 - 1;
+    for (let column = 0; column < width; column += 1) {
+      const u = ((column + 0.5) / width) * 2 - 1;
+      if (u * u + v * v > 0.8) continue;
+      const pixel = ((row + y) * frameWidth + column + x) * 4;
+      const low = Math.min(data[pixel], data[pixel + 1], data[pixel + 2]);
+      const high = Math.max(data[pixel], data[pixel + 1], data[pixel + 2]);
+      if (low >= 140 && high - low <= 60 && data[pixel + 3] >= 240) count += 1;
+      if (count >= minimum) return true;
+    }
+  }
+  return false;
+}
+
+// A round blue region with a pale interior detail is a cue for review. It does
+// not identify the pictogram, its direction, or whether the sign applies here.
 export function findBlueSignCandidates(imageData) {
   const { data, width, height } = imageData ?? {};
   if (!Number.isInteger(width) || !Number.isInteger(height) || width < minDiameter || height < minDiameter) {
@@ -84,8 +107,15 @@ export function findBlueSignCandidates(imageData) {
     }
     if (left === 0 || top === 0 || right === width - 1 || bottom === height - 1) continue;
     if (!hasRoundBlueEdge(queue, count, width, left, top, boxWidth, boxHeight)) continue;
-    candidates.push({ x: left, y: top, width: boxWidth, height: boxHeight });
+    const box = { x: left, y: top, width: boxWidth, height: boxHeight };
+    if (hasPaleInterior(data, width, box)) candidates.push(box);
   }
 
-  return candidates.sort((first, second) => second.width * second.height - first.width * first.height).slice(0, 6);
+  const distinct = [];
+  candidates.sort((first, second) => second.width * second.height - first.width * first.height);
+  for (const candidate of candidates) {
+    if (!distinct.some((larger) => contains(larger, candidate))) distinct.push(candidate);
+    if (distinct.length === 6) break;
+  }
+  return distinct;
 }
