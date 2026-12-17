@@ -1,0 +1,54 @@
+{
+  "Bicycle_Rule_Coach_3D.mp4": {
+    "width": 1280,
+    "height": 720,
+    "frames": "1200",
+    "audio": "aac",
+    "video": "h264",
+    "video_s": "60.000000",
+    "audio_s": "60.000000",
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "自転車ルールコーチ  |  Bicycle Rule Coach — 6 scenes in 3D",
+      "artist": "suzukingdom",
+      "author": "suzukingdom",
+      "creator": "suzukingdom",
+      "copyright": "© 2026 suzukingdom",
+      "date": "2026",
+      "comment": "Bicycle Rule Coach · Original 3D animation · Fictional locations in Japan · Educational simulation",
+      "encoder": "Lavf61.7.103"
+    },
+    "faststart": true,
+    "decode_ok": true,
+    "size": 22015116,
+    "sha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb"
+  },
+  "Bicycle_Rule_Coach_3D_Mobile.mp4": {
+    "width": 768,
+    "height": 432,
+    "frames": "1200",
+    "audio": "aac",
+    "video": "h264",
+    "video_s": "60.000000",
+    "audio_s": "60.000000",
+    "tags": {
+      "major_brand": "isom",
+      "minor_version": "512",
+      "compatible_brands": "isomiso2avc1mp41",
+      "title": "自転車ルールコーチ  |  Bicycle Rule Coach — 6 scenes in 3D (Mobile)",
+      "artist": "suzukingdom",
+      "author": "suzukingdom",
+      "creator": "suzukingdom",
+      "copyright": "© 2026 suzukingdom",
+      "date": "2026",
+      "comment": "Bicycle Rule Coach · Original 3D animation · Fictional locations in Japan · Educational simulation",
+      "encoder": "Lavf61.7.103"
+    },
+    "faststart": true,
+    "decode_ok": true,
+    "size": 6206369,
+    "sha256": "abd2e5a251a926aaf1e13076ea4a4c27b67a52918b6e4d89a690ab38f85a619d"
+  }
+}

@@ -1,0 +1,45 @@
+--- a/src/vision.mjs
++++ b/src/vision.mjs
+@@ -242,6 +242,42 @@
+       }
+     }
+
++    // Experimental pass. Select up to two people in the frame. There are
++    // no assumptions about side of the road, camera route or time.
++    if (nearContext && !globalThis.navigator?.connection?.saveData) {
++      const people = predictions.filter(p => p.class === 'person')
++        .sort((a,b) => b.bbox[3] - a.bbox[3]).slice(0, 2);
++      for (const {bbox:[x,y,w,h]} of people) {
++        if (closed) return [];
++        if (performance.now() - start > 650) break;
++        if (w <= 0 || h < 24) continue;
++        const centre = x + w / 2;
++        const side = Math.min(frameWidth, frameHeight, Math.max(72, Math.round(Math.max(2.3 * w, 1.25 * h))));
++        const left = Math.max(0, Math.min(frameWidth - side, Math.round(centre-side/2)));
++        const top = Math.max(0, Math.min(frameHeight - side, Math.round(y + 0.25 * h)));
++        near.width = near.height = side;
++        nearContext.drawImage(frame,left,top,side,side,0,0,side,side);
++        let extra;
++        try {
++          extra = await model.detect(near,15,minimumScores.bicycle);
++        } catch {
++          break;
++        }
++        if (closed) return [];
++        for (const p of extra) {
++          if (p.class !== 'bicycle') continue;
++          const box = cropBounds(p.bbox,near);
++          if (!box) continue;
++          box[0] += left;
++          box[1] += top;
++          const cx = box[0]+box[2]/2, cy = box[1]+box[3]/2;
++          if (Math.abs(cx-centre) > .6*h || cy < y+.3*h || cy > y+1.45*h) continue;
++          if (predictions.some(q => q.class==='bicycle' && overlapWithSmallerBox(q.bbox,box)>=.5)) continue;
++          predictions.push({...p,bbox:box});
++        }
++      }
++    }
++
+     const scaleX = width / frame.width;
+     const scaleY = height / frame.height;
+     const toSourceBox = ([x, y, boxWidth, boxHeight]) => [x * scaleX, y * scaleY, boxWidth * scaleX, boxHeight * scaleY];

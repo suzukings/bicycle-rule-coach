@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122838">
-  <meta name="description" content="自転車、特定小型の電動キックボード、基準に適合する電動車いすのルールを、交差点のデモと手元の映像で確認するウェブアプリ。">
+  <meta name="description" content="前方カメラによるリアルタイム検知と交通ルールの音声案内で、自転車の違反や事故の予防を目指す試作です。実運用・実走テストは未実施です。">
   <title>自転車ルールコーチ</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=review-beta-20261217">
+  <link rel="stylesheet" href="./style.css?v=camera-04">
   <link rel="stylesheet" href="./evidence.css">
 </head>
 <body>
@@ -21,9 +21,18 @@
       <div class="row"><span class="local">端末内処理</span><a id="language-link" href="./en.html" lang="en">English</a></div>
     </div>
   </header>
-  <main class="frame">
-    <p class="safety"><strong>安全な場所に停まって操作。</strong> デモと振り返りは走行前後に使います。</p>
+  <main class="frame" data-view="demo">
+    <section class="live-entry">
+      <a id="live-link" href="./live.html?lang=ja">前方カメラと音声ガイドを試す <span aria-hidden="true">→</span></a>
+      <p>試作版。実運用・実走テスト未実施。安全性や精度は保証しません。公道での走行判断には使わず、安全な場所に停止してお試しください。 <a href="./safety.html#ja">利用上の注意と免責</a></p>
+    </section>
     <p id="language-status" class="sub" role="status"></p>
+    <nav class="row navigation" aria-label="画面を選ぶ">
+      <button type="button" class="selected" aria-pressed="true" data-page="demo">走行デモ</button>
+      <button type="button" aria-pressed="false" data-page="learn">ルールデモ</button>
+      <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
+      <button type="button" aria-pressed="false" data-page="review">振り返り</button>
+    </nav>
     <fieldset class="panel mobility-selector">
       <legend>乗り物のモード</legend>
       <div class="row">
@@ -34,15 +43,29 @@
       <p id="mode-summary" class="sub" hidden></p>
       <p id="mode-sources" class="sub" hidden></p>
     </fieldset>
-    <nav class="row navigation" aria-label="画面を選ぶ">
-      <button type="button" class="selected" aria-pressed="true" data-page="learn">ルールデモ</button>
-      <button type="button" aria-pressed="false" data-page="demo">映像の検知デモ</button>
-      <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
-      <button type="button" aria-pressed="false" data-page="review">振り返り</button>
-    </nav>
     <noscript><p>デモの再生とカメラにはJavaScriptが必要です。下の「信号と歩行者の基本ルール」はそのまま読めます。</p></noscript>
 
-    <section id="learn" aria-label="ルールデモ">
+    <section id="demo" aria-label="走行デモ">
+      <a class="button" id="film-link" href="./training/index.html?lang=ja"><span aria-hidden="true">▶</span> 3D自転車講習を見る　6場面・60秒</a>
+      <div id="ride-demo"></div>
+      <p class="ride-note sub">映像から候補を探す試作です。撮影中の警報や、進んでよいかの判定には使いません。</p>
+      <details id="training-films" class="ride-more">
+        <summary>交通ルールの講習動画を見る（外部サイト）</summary>
+        <p class="sub">視聴用の教材です。これらの動画はアプリで解析していません。</p>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.police.pref.fukuoka.jp/doga/movie_new/movie_t.html">福岡県警｜左折レーンの直進・信号の選び方・歩道</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://jaf.or.jp/common/safety-drive/online-training/risk-prediction/bicycle/scene12">JAF｜歩道で前に歩行者がいるとき</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://jaf.or.jp/common/safety-drive/online-training/risk-prediction/bicycle/scene73">JAF｜信号のない交差点</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/movie.html">警察庁｜自転車の安全教育動画</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.nite.go.jp/jiko/chuikanki/poster/sonota/20260917.html">NITE｜電動車いすの事故例</a>
+      </details>
+      <details id="still-demo" class="ride-more">
+        <summary>静止画の検知と事故場面の教材を見る</summary>
+        <div id="detection-demo"></div>
+        <div id="demo-use-cases"></div>
+      </details>
+    </section>
+
+    <section id="learn" aria-label="ルールデモ" hidden>
       <div class="heading">
         <div><p class="sub">交差点の合成サンプル</p><h2 id="lesson-title">自分が従う信号はどれ？</h2></div>
         <label class="check"><input id="sound" type="checkbox"> 音声を付ける</label>
@@ -96,13 +119,6 @@
         <p id="trial-score" class="sub"></p>
         <p id="trial-sources" class="sub">出典　<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">東京地裁の判決</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">国土交通省の事故調査</a></p>
       </article>
-    </section>
-
-    <section id="demo" aria-label="映像の検知デモ" hidden>
-      <div class="heading"><div><h2>映像を見ながら、何を確かめる？</h2></div></div>
-      <p class="box">道を進むと、信号や標識、人や車の見え方が変わります。映像に出た候補から、次に何を確かめるかを学びます。</p>
-      <div id="detection-demo"></div>
-      <div id="demo-use-cases"></div>
     </section>
 
     <section id="capture" aria-label="カメラ録画" hidden>
@@ -259,7 +275,7 @@
       <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">ソース（MIT）</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">改善の要望（GitHub）</a><a class="button" href="./privacy.html#ja">録画とプライバシー</a></div>
     </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=review-beta-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=camera-04"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>

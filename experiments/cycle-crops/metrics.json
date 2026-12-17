@@ -1,0 +1,671 @@
+{
+  "base": {
+    "film": {
+      "sha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb",
+      "codeSha256": "8de14cdd08586364e508f351330534a0aa986801667df3cb9a4fd42894d82c20",
+      "referenceBoxes": 9,
+      "matchedTimes": [
+        45.5
+      ],
+      "matchedCount": 1,
+      "negativeFrames": 41,
+      "falseAlarmTimes": [],
+      "negativeCredits": 0,
+      "allBicycleCandidates": [
+        [
+          45.5,
+          [
+            381,
+            183,
+            89,
+            106
+          ],
+          0.8048,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 58,
+        "medianMs": 293.1,
+        "p95Ms": 408.9,
+        "maxMs": 490,
+        "under1s": 58
+      },
+      "riderFramesTiming": {
+        "n": 9,
+        "medianMs": 260,
+        "p95Ms": 476.3,
+        "maxMs": 476.3,
+        "under1s": 9
+      },
+      "referenceSummary": {
+        "pedestrian": {
+          "hits": 48,
+          "total": 87
+        },
+        "rider": {
+          "hits": 6,
+          "total": 11
+        },
+        "bicycle": {
+          "hits": 1,
+          "total": 9
+        },
+        "vehicle": {
+          "hits": 9,
+          "total": 42
+        },
+        "red": {
+          "hits": 8,
+          "total": 10
+        },
+        "green": {
+          "hits": 5,
+          "total": 5
+        },
+        "sign": {
+          "hits": 4,
+          "total": 8
+        }
+      }
+    },
+    "real": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4
+      ],
+      "matchedCount": 1,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4,
+          [
+            142,
+            179,
+            23,
+            47
+          ],
+          0.6119,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 295.2,
+        "p95Ms": 384.3,
+        "maxMs": 384.3,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 248.2,
+        "p95Ms": 312.8,
+        "maxMs": 312.8,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 1,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "extra": {
+      "referenceBoxes": 5,
+      "matchedTimes": [],
+      "matchedCount": 0,
+      "walkFrames": 5,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [],
+      "timing": {
+        "n": 17,
+        "medianMs": 304.5,
+        "p95Ms": 593,
+        "maxMs": 593,
+        "under1s": 17
+      },
+      "riderFramesTiming": {
+        "n": 5,
+        "medianMs": 306.3,
+        "p95Ms": 485.1,
+        "maxMs": 485.1,
+        "under1s": 5
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 0,
+        "walker": 4,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "repeat": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4
+      ],
+      "matchedCount": 1,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4,
+          [
+            142,
+            179,
+            23,
+            47
+          ],
+          0.6119,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 276.3,
+        "p95Ms": 467.3,
+        "maxMs": 467.3,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 245.2,
+        "p95Ms": 300.9,
+        "maxMs": 300.9,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 1,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    }
+  },
+  "shoulder": {
+    "film": {
+      "sha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb",
+      "codeSha256": "9ff77057ef4f858df799c5333132c71160ae4985bdd7607007cae3352da0ba48",
+      "referenceBoxes": 9,
+      "matchedTimes": [
+        4,
+        45.5
+      ],
+      "matchedCount": 2,
+      "negativeFrames": 41,
+      "falseAlarmTimes": [],
+      "negativeCredits": 0,
+      "allBicycleCandidates": [
+        [
+          4,
+          [
+            381,
+            176,
+            65,
+            106
+          ],
+          0.9329,
+          true
+        ],
+        [
+          45.5,
+          [
+            381,
+            183,
+            89,
+            106
+          ],
+          0.8048,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 58,
+        "medianMs": 363.6,
+        "p95Ms": 588.8,
+        "maxMs": 637.4,
+        "under1s": 58
+      },
+      "riderFramesTiming": {
+        "n": 9,
+        "medianMs": 398.7,
+        "p95Ms": 580,
+        "maxMs": 580,
+        "under1s": 9
+      },
+      "referenceSummary": {
+        "pedestrian": {
+          "hits": 48,
+          "total": 87
+        },
+        "rider": {
+          "hits": 6,
+          "total": 11
+        },
+        "bicycle": {
+          "hits": 2,
+          "total": 9
+        },
+        "vehicle": {
+          "hits": 9,
+          "total": 42
+        },
+        "red": {
+          "hits": 8,
+          "total": 10
+        },
+        "green": {
+          "hits": 5,
+          "total": 5
+        },
+        "sign": {
+          "hits": 4,
+          "total": 8
+        }
+      }
+    },
+    "real": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4.5
+      ],
+      "matchedCount": 1,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4.5,
+          [
+            106,
+            190,
+            37,
+            80
+          ],
+          0.5715,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 289,
+        "p95Ms": 516,
+        "maxMs": 516,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 319.2,
+        "p95Ms": 484.2,
+        "maxMs": 484.2,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 1,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "extra": {
+      "referenceBoxes": 5,
+      "matchedTimes": [
+        3.75
+      ],
+      "matchedCount": 1,
+      "walkFrames": 5,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          3.75,
+          [
+            153,
+            171,
+            19,
+            43
+          ],
+          0.5864,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 17,
+        "medianMs": 315.9,
+        "p95Ms": 644,
+        "maxMs": 644,
+        "under1s": 17
+      },
+      "riderFramesTiming": {
+        "n": 5,
+        "medianMs": 415,
+        "p95Ms": 644,
+        "maxMs": 644,
+        "under1s": 5
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 1,
+        "walker": 4,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "repeat": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4.5
+      ],
+      "matchedCount": 1,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4.5,
+          [
+            106,
+            190,
+            37,
+            80
+          ],
+          0.5715,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 343.5,
+        "p95Ms": 537.4,
+        "maxMs": 537.4,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 395.5,
+        "p95Ms": 504.5,
+        "maxMs": 504.5,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 1,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    }
+  },
+  "torso": {
+    "film": {
+      "sha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb",
+      "codeSha256": "3afb5409ca1378f2eb8b849c962003d8c5750450399952d94076d64772376f10",
+      "referenceBoxes": 9,
+      "matchedTimes": [
+        3.5,
+        4,
+        45.5
+      ],
+      "matchedCount": 3,
+      "negativeFrames": 41,
+      "falseAlarmTimes": [],
+      "negativeCredits": 0,
+      "allBicycleCandidates": [
+        [
+          3.5,
+          [
+            368,
+            160,
+            31,
+            76
+          ],
+          0.7687,
+          true
+        ],
+        [
+          4,
+          [
+            379,
+            167,
+            71,
+            118
+          ],
+          0.885,
+          true
+        ],
+        [
+          45.5,
+          [
+            381,
+            183,
+            89,
+            106
+          ],
+          0.8048,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 58,
+        "medianMs": 381.4,
+        "p95Ms": 668.9,
+        "maxMs": 682.2,
+        "under1s": 58
+      },
+      "riderFramesTiming": {
+        "n": 9,
+        "medianMs": 377.7,
+        "p95Ms": 616.3,
+        "maxMs": 616.3,
+        "under1s": 9
+      },
+      "referenceSummary": {
+        "pedestrian": {
+          "hits": 48,
+          "total": 87
+        },
+        "rider": {
+          "hits": 6,
+          "total": 11
+        },
+        "bicycle": {
+          "hits": 3,
+          "total": 9
+        },
+        "vehicle": {
+          "hits": 9,
+          "total": 42
+        },
+        "red": {
+          "hits": 8,
+          "total": 10
+        },
+        "green": {
+          "hits": 5,
+          "total": 5
+        },
+        "sign": {
+          "hits": 4,
+          "total": 8
+        }
+      }
+    },
+    "real": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4,
+        4.25
+      ],
+      "matchedCount": 2,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4,
+          [
+            142,
+            179,
+            23,
+            47
+          ],
+          0.6119,
+          true
+        ],
+        [
+          "path",
+          4.25,
+          [
+            126,
+            176,
+            31,
+            67
+          ],
+          0.7848,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 281.6,
+        "p95Ms": 524,
+        "maxMs": 524,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 352.7,
+        "p95Ms": 453.5,
+        "maxMs": 453.5,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 2,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "extra": {
+      "referenceBoxes": 5,
+      "matchedTimes": [
+        3.4166666666666665,
+        3.75
+      ],
+      "matchedCount": 2,
+      "walkFrames": 5,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          3.4166666666666665,
+          [
+            162,
+            158,
+            20,
+            44
+          ],
+          0.567,
+          true
+        ],
+        [
+          "path",
+          3.75,
+          [
+            152,
+            168,
+            22,
+            44
+          ],
+          0.6631,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 17,
+        "medianMs": 322.5,
+        "p95Ms": 716.2,
+        "maxMs": 716.2,
+        "under1s": 17
+      },
+      "riderFramesTiming": {
+        "n": 5,
+        "medianMs": 345.8,
+        "p95Ms": 574.9,
+        "maxMs": 574.9,
+        "under1s": 5
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 2,
+        "walker": 4,
+        "signalCandidatesInClips": 0
+      }
+    },
+    "repeat": {
+      "referenceBoxes": 6,
+      "matchedTimes": [
+        4,
+        4.25
+      ],
+      "matchedCount": 2,
+      "walkFrames": 6,
+      "bicycleDuringWalkTimes": [],
+      "allBicycleCandidates": [
+        [
+          "path",
+          4,
+          [
+            142,
+            179,
+            23,
+            47
+          ],
+          0.6119,
+          true
+        ],
+        [
+          "path",
+          4.25,
+          [
+            126,
+            176,
+            31,
+            67
+          ],
+          0.7848,
+          true
+        ]
+      ],
+      "timing": {
+        "n": 19,
+        "medianMs": 291.8,
+        "p95Ms": 527.4,
+        "maxMs": 527.4,
+        "under1s": 19
+      },
+      "riderFramesTiming": {
+        "n": 6,
+        "medianMs": 310.5,
+        "p95Ms": 399.5,
+        "maxMs": 399.5,
+        "under1s": 6
+      },
+      "otherDetections": {
+        "vehicleFrames": 7,
+        "rider": 4,
+        "bicycle": 2,
+        "walker": 5,
+        "signalCandidatesInClips": 0
+      }
+    }
+  }
+}
