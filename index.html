@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122838">
+  <meta name="description" content="日本の自転車ルールを、交差点のデモと手元の映像で確認するウェブアプリ。">
+  <title>自転車ルールコーチ</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./evidence.css">
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><h1>自転車ルールコーチ</h1><p class="sub">BICYCLE RULE COACH</p></div>
+      </div>
+      <span class="local">端末内処理</span>
+    </div>
+  </header>
+  <main class="frame">
+    <p class="safety"><strong>安全な場所に停まって操作。</strong> デモと振り返りは走行前後に使います。</p>
+    <nav class="row navigation" aria-label="画面を選ぶ">
+      <button type="button" class="selected" aria-pressed="true" data-page="learn">ルールデモ</button>
+      <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
+      <button type="button" aria-pressed="false" data-page="review">振り返り</button>
+    </nav>
+    <noscript><p>デモの再生とカメラにはJavaScriptが必要です。下の「信号と歩行者の基本ルール」はそのまま読めます。</p></noscript>
+
+    <section id="learn" aria-label="ルールデモ">
+      <div class="heading">
+        <div><p class="sub">交差点の合成サンプル</p><h2>自分が従う信号はどれ？</h2></div>
+        <label class="check"><input id="sound" type="checkbox"> 音声を付ける</label>
+      </div>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage">
+            <canvas id="scene" width="768" height="432" role="img" aria-label="車両用信号が赤の交差点"></canvas>
+            <span class="badge" id="scene-badge">車道を直進</span>
+          </div>
+          <div class="player row">
+            <button type="button" id="play">▶ デモ再生</button>
+            <button type="button" id="previous" aria-label="前の場面">‹</button>
+            <button type="button" id="next" aria-label="次の場面">›</button>
+            <span id="step-count" class="count">1 / 6</span>
+          </div>
+        </article>
+        <article class="panel readout">
+          <h3>場面の案内</h3>
+          <div id="message" aria-live="polite">
+            <p class="sub" id="applies">従う信号　対面する車両用信号</p>
+            <div class="lamp"><span id="lamp-dot" class="dot red" aria-hidden="true"></span><p id="lamp-text">赤</p></div>
+            <p class="statement" id="guidance">赤信号です。停止線の手前で止まります。</p>
+            <p id="why" class="box">車道を直進する場面です。この例では対面する車両用信号に従います。</p>
+          </div>
+          <button type="button" id="read" class="primary">この案内を読み上げる</button>
+          <p id="speech-status" class="sub" role="status"></p>
+        </article>
+      </div>
+      <article class="panel strip">
+        <h3>場面を切り替える</h3>
+        <div class="scene-choices" id="scene-choices"></div>
+      </article>
+      <article id="trial" class="panel strip" hidden>
+        <div class="row trial-heading">
+          <h3>事故場面から考える</h3>
+          <button type="button" id="toggle-occlusion" aria-pressed="false">見通しが悪い場面に切り替え</button>
+          <button type="button" id="toggle-guide" aria-pressed="true">案内あり</button>
+        </div>
+        <p id="trial-question"></p>
+        <div id="trial-answers" class="row"></div>
+        <p id="trial-feedback" class="sub" aria-live="polite"></p>
+        <p id="trial-score" class="sub"></p>
+        <p class="sub">出典　<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">東京地裁の判決</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">国土交通省の事故調査</a></p>
+      </article>
+    </section>
+
+    <section id="capture" aria-label="カメラ録画" hidden>
+      <div class="heading"><div><p class="sub">連続録画は最大2分</p><h2>前方カメラを録画</h2></div></div>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage camera-stage">
+            <video id="camera" playsinline muted hidden></video>
+            <p id="camera-placeholder">カメラはオフ</p>
+          </div>
+          <div class="player row">
+            <button type="button" id="start" class="primary">カメラを起動</button>
+            <button type="button" id="stop" hidden>終了</button>
+          </div>
+        </article>
+        <article class="panel readout">
+          <h3>録画の設定</h3>
+          <p id="record-status" role="status">止まった状態でカメラの向きを確認してください。録画中は映像表示と解析を休止します。</p>
+          <p class="box">目標 640×360・15 fps。マイクと位置情報は使いません。録画を終了するか、この画面が隠れるまで前方映像を記録します。</p>
+          <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">停車中に Google マップを開く ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="review" aria-label="振り返り" hidden>
+      <div class="heading"><div><p class="sub">停止中の確認</p><h2>録画を見直す</h2></div></div>
+      <div class="grid">
+        <article class="panel screen">
+          <div class="stage camera-stage">
+            <video id="clip" playsinline muted controls preload="metadata" hidden></video>
+            <p id="clip-placeholder">保存前の録画がここに表示されます</p>
+          </div>
+          <div class="player row"><a id="save" class="button" hidden>映像を保存</a><button type="button" id="clear" hidden>録画を消去</button></div>
+        </article>
+        <article class="panel readout">
+          <h3>映像から確認する候補</h3>
+          <p id="analysis-status" role="status">録画を停止すると解析できます。</p>
+          <div class="row">
+            <button type="button" id="analyze" class="primary" disabled>最大5コマを解析</button>
+            <button type="button" id="cancel-analysis" hidden>中止</button>
+          </div>
+          <p class="box">信号の色、人、車、自転車を候補として表示します。信号の適用、距離、優先関係や違反は実際の場面を見て確認してください。</p>
+        </article>
+      </div>
+      <div id="findings" class="results" aria-label="解析したコマ"></div>
+      <div id="road-evidence"></div>
+    </section>
+
+    <details class="panel guide" id="road-guide">
+      <summary>左折車がいるとき・自転車向けの道に入るとき</summary>
+      <h3>左折車と同じ方向に進む場合</h3>
+      <ul>
+        <li><strong>車道を走っている場合。</strong> 前の車の左折だけでは歩道を通行できる理由になりません。車の左に入り込まず、距離を取って待ち、前方と左右を確認します。</li>
+        <li><strong>通行できる歩道を走っている場合。</strong> 歩行者優先で徐行します。駐車場や脇道に左折する車が進路を横切るときは、車と歩行者の動きを確認できるまで手前で待ちます。</li>
+      </ul>
+      <h3>入口で確認すること</h3>
+      <ul>
+        <li><strong>車道の普通自転車専用通行帯。</strong> 自分の進行方向の左側に指定された通行帯を通ります。逆走せず、交差点や通行帯が途切れる場所では信号・標示と合流車を確認します。</li>
+        <li><strong>縁石などで区切られた自転車道。</strong> 自転車道の中の左側端を通ります。一方通行などの表示があるときは、示された方向に従います。</li>
+        <li><strong>自転車専用道路。</strong> 入口の標識と進行方向を確認し、原則として左側を通ります。道路と交わるところや出入口では減速して、信号・一時停止の指定と横断する人を確認します。</li>
+        <li><strong>自転車と歩行者の共用。</strong> 歩道を通行できる場合でも歩行者を優先します。青い矢羽根だけで専用通行帯とは判断できません。標識の位置、補助標識、規制区間を確認します。</li>
+      </ul>
+      <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">国土交通省 道の相談室</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/pdf/20240625guideline.pdf#page=119">国交省・警察庁 自転車利用環境ガイドライン</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/navimark.html">警視庁 自転車ナビマーク</a></p>
+    </details>
+
+    <details class="panel guide">
+      <summary>自転車の基本ルールと出典</summary>
+      <ul>
+        <li>原則は車道の左側です。普通自転車専用通行帯が指定されている区間では、その通行帯を通ります。</li>
+        <li>車道では原則、対面する車両用信号に従います。「歩行者・自転車専用」の表示がある場合や、横断歩道を通行する場合は、対面する歩行者用信号を確認します。</li>
+        <li>従う信号が赤なら、停止位置を越えません。車両用の黄も原則同じです。黄に変わった時に安全に停止できないほど近い場合は例外です。</li>
+        <li>青でも周囲を確認します。横断歩道で渡っている人や渡ろうとする人がいる場合は、手前で一時停止して通行を妨げないようにします。</li>
+        <li>歩道の通行は、標識で認められるなどの例外に限られます。通行できる場合は歩行者を優先し、原則として車道寄りを徐行します。通行を妨げるときは一時停止します。</li>
+      </ul>
+      <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">国土交通省 自転車は道路のどこを走るか</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">警視庁 自転車の交通ルール</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">警察庁 自転車ポータル</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">道路交通法施行令</a></p>
+    </details>
+  </main>
+  <script type="module" src="./src/app.mjs"></script>
+  <script type="module" src="./src/evidence-ui.mjs"></script>
+</body>
+</html>
