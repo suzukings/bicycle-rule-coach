@@ -2,10 +2,19 @@ import { openCamera, startRecording } from './capture.mjs';
 import { drawScene } from './scene.mjs';
 import { sampleTimes } from './scenarios.mjs';
 import { getProfileStatus, profileReviewPrompts } from './mobility-rules.mjs';
-import { toSpeechText } from './speech-text.mjs';
-import { encounterCases, encounterEvidence, focusedSampleTimes } from './encounters.mjs';
+import { toSpeechText } from './speech-text.mjs?v=bilingual-20261217';
+import { encounterCases, encounterEvidence, focusedSampleTimes } from './encounters.mjs?v=bilingual-20261217';
+import { englishProfile, englishScene } from './english-lessons.mjs';
+import { englishCase, englishReviewPrompts } from './english-evidence.mjs';
 
 const $ = (id) => document.getElementById(id);
+const english = document.documentElement.lang === 'en';
+const pick = (ja, en) => english ? en : ja;
+const localizedProfile = (key, mode) => {
+  const status = getProfileStatus(key, mode);
+  return english ? englishProfile(status, key) : status;
+};
+const localizedCases = (key) => encounterCases(key).map((item) => english ? englishCase(item, key) : item);
 const create = (tag, value) => {
   const element = document.createElement(tag);
   if (value) element.textContent = value;
@@ -15,7 +24,7 @@ const create = (tag, value) => {
 let page = 'learn';
 let profileKey = 'bicycle';
 let lessonContext = 'road';
-let profile = getProfileStatus(profileKey);
+let profile = localizedProfile(profileKey);
 let scenarios = profile.scenarios;
 let current = 0;
 let occluded = false;
@@ -41,16 +50,17 @@ function stopSpeech() {
 function speak(phrase, status) {
   stopSpeech();
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    status.textContent = 'このブラウザでは読み上げを利用できません。';
+    status.textContent = pick('このブラウザでは読み上げを利用できません。', 'Read-aloud is unavailable in this browser.');
     return;
   }
   status.textContent = '';
-  const utterance = new SpeechSynthesisUtterance(toSpeechText(phrase));
+  const utterance = new SpeechSynthesisUtterance(english ? phrase : toSpeechText(phrase));
   speaking = utterance;
-  utterance.lang = 'ja-JP';
+  utterance.lang = pick('ja-JP', 'en-US');
   utterance.rate = 0.9;
-  const japaneseVoices = window.speechSynthesis.getVoices().filter((item) => /^ja([_-]|$)/i.test(item.lang));
-  const voice = japaneseVoices.find((item) => item.localService) || japaneseVoices[0];
+  const languageMatch = english ? /^en([_-]|$)/i : /^ja([_-]|$)/i;
+  const matchingVoices = window.speechSynthesis.getVoices().filter((item) => languageMatch.test(item.lang));
+  const voice = matchingVoices.find((item) => item.localService) || matchingVoices[0];
   if (voice) utterance.voice = voice;
   utterance.onend = () => {
     if (speaking === utterance) speaking = undefined;
@@ -58,7 +68,7 @@ function speak(phrase, status) {
   utterance.onerror = () => {
     if (speaking !== utterance) return;
     speaking = undefined;
-    status.textContent = '読み上げを利用できません。端末の音声設定を確認してください。';
+    status.textContent = pick('読み上げを利用できません。端末の音声設定を確認してください。', 'Check your device’s speech settings to use read-aloud.');
   };
   window.speechSynthesis.speak(utterance);
 }
@@ -89,26 +99,26 @@ function profileAppliesToRecording() {
 }
 
 function renderProfile() {
-  profile = getProfileStatus(profileKey, lessonContext);
-  scenarios = profile.scenarios;
+  profile = localizedProfile(profileKey, lessonContext);
+  scenarios = english ? profile.scenarios.map((scene) => englishScene(scene, profileKey, lessonContext)) : profile.scenarios;
   const bicycle = profileKey === 'bicycle';
   const scooter = profileKey === 'scooter';
-  $('lesson-title').textContent = bicycle ? '自分が従う信号はどれ？' : profile.title;
+  $('lesson-title').textContent = bicycle ? pick('自分が従う信号はどれ？', 'Which signal applies to me?') : profile.title;
   $('mode-summary').hidden = bicycle;
   $('mode-summary').textContent = profile.summary;
   $('lesson-context-wrap').hidden = !scooter;
   $('lesson-context-summary').textContent = profile.context?.summary || '';
   $('mode-sources').hidden = bicycle;
-  const rules = create('a', '警察庁のルール');
+  const rules = create('a', pick('警察庁のルール', 'National Police Agency rules'));
   rules.href = profile.source;
   $('mode-sources').replaceChildren(rules);
   if (profile.modelSource) {
-    const model = create('a', '国土交通省の型式情報');
+    const model = create('a', pick('国土交通省の型式情報', 'Transport ministry vehicle information'));
     model.href = profile.modelSource;
     $('mode-sources').append(' · ', model);
   }
   if (profile.signalSource) {
-    const signals = create('a', '信号の教則');
+    const signals = create('a', pick('信号の教則', 'Traffic-signal guidance'));
     signals.href = profile.signalSource;
     $('mode-sources').append(' · ', signals);
   }
@@ -121,24 +131,28 @@ function renderProfile() {
   $('record-profile').hidden = bicycle;
   $('record-context-wrap').hidden = !scooter;
   $('record-confirm-label').textContent = scooter
-    ? '車両が特定小型原付に該当することを確認した'
-    : '歩行者扱いとなる電動車いすの基準に適合すると確認した';
+    ? pick('車両が特定小型原付に該当することを確認した', 'I verified that this scooter meets the specified small motorized bicycle category.')
+    : pick('歩行者扱いとなる電動車いすの基準に適合すると確認した', 'I verified that this powered wheelchair qualifies for pedestrian rules.');
   for (const id of ['road-guide', 'narrow-guide', 'bicycle-basics']) $(id).hidden = !bicycle;
+  document.querySelectorAll('[data-hand-profile]').forEach((note) => {
+    note.hidden = note.dataset.handProfile !== profileKey;
+  });
+  if ($('hand-speech-status')) $('hand-speech-status').textContent = '';
   renderChoices();
   renderScene();
-  $('encounter-cards').replaceChildren(...encounterCases(profileKey).map(createEncounterCard));
+  $('encounter-cards').replaceChildren(...localizedCases(profileKey).map(createEncounterCard));
 }
 
 function createEncounterCard(item) {
   const article = create('article');
   article.className = 'panel result';
-  const source = create('a', 'ルールの出典');
+  const source = create('a', pick('ルールの出典', 'Official guidance'));
   source.href = item.source;
   const status = create('p');
   status.className = 'sub';
   status.setAttribute('role', 'status');
-  const read = create('button', 'この場面を読み上げる');
-  read.addEventListener('click', () => speak([item.title, item.guide, item.confirmation].join('。'), status));
+  const read = create('button', pick('この場面を読み上げる', 'Read this situation aloud'));
+  read.addEventListener('click', () => speak([item.title, item.guide, item.confirmation].join(pick('。', '. ')), status));
   const actions = create('div');
   actions.className = 'row';
   actions.append(read, source);
@@ -169,6 +183,11 @@ $('lesson-context').addEventListener('change', (event) => {
   renderProfile();
 });
 
+$('read-hand-signals')?.addEventListener('click', () => {
+  const note = document.querySelector(`[data-hand-profile="${profileKey}"]`);
+  speak([$('hand-common').textContent, note?.textContent.trim()].filter(Boolean).join(' '), $('hand-speech-status'));
+});
+
 function currentCue() {
   const scene = scenarios[current];
   return occluded && scene.occluded ? scene.occluded : scene;
@@ -181,13 +200,14 @@ function guidanceVisible() {
 function renderScene() {
   const scene = scenarios[current];
   const cue = currentCue();
-  const status = occluded ? '見通し不良' : scene.status;
+  const status = occluded ? pick('見通し不良', 'Limited visibility') : scene.status;
   drawScene($('scene'), scene, occluded);
   $('scene').setAttribute('aria-label', `${scene.caption}、${status}`);
-  $('scene-badge').textContent = scene.pedestrianFlashing ? `${scene.caption}・点滅の静止図` : scene.caption;
+  $('scene-badge').textContent = scene.pedestrianFlashing
+    ? `${scene.caption}${pick('・点滅の静止図', ' · flashing signal shown as a still')}` : scene.caption;
   $('lamp-text').textContent = status;
   $('lamp-dot').className = `dot ${occluded ? 'neutral' : scene.color}`;
-  $('applies').textContent = `確認するルール　${scene.applies}`;
+  $('applies').textContent = pick(`確認するルール　${scene.applies}`, `Check: ${scene.applies}`);
   $('guidance').textContent = cue.speech;
   $('why').textContent = cue.why;
   $('step-count').textContent = `${current + 1} / ${scenarios.length}`;
@@ -212,9 +232,9 @@ function renderTrial(scene, cue) {
   $('trial-sources').hidden = profileKey !== 'bicycle';
   $('toggle-occlusion').hidden = !scene.occluded;
   $('trial-question').textContent = scene.question;
-  $('toggle-occlusion').textContent = occluded ? '見える場面に戻す' : '見通しが悪い場面に切り替え';
+  $('toggle-occlusion').textContent = occluded ? pick('見える場面に戻す', 'Show clear view') : pick('見通しが悪い場面に切り替え', 'Limit the view');
   $('toggle-occlusion').setAttribute('aria-pressed', String(occluded));
-  $('toggle-guide').textContent = guidanceEnabled ? '案内あり' : '案内なし';
+  $('toggle-guide').textContent = guidanceEnabled ? pick('案内あり', 'Guidance on') : pick('案内なし', 'Guidance off');
   $('toggle-guide').setAttribute('aria-pressed', String(guidanceEnabled));
   answers.replaceChildren();
   const key = `${scoreGroup()}${scene.kind}:${occluded}:${guidanceEnabled}`;
@@ -225,8 +245,8 @@ function renderTrial(scene, cue) {
     button.addEventListener('click', () => {
       answers.querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       if (!firstAnswers.has(key)) firstAnswers.set(key, index === scene.correct);
-      if (guidanceEnabled) feedback.textContent = index === scene.correct ? 'この場面で選びたい行動です。' : cue.why;
-      else feedback.textContent = '回答を記録しました。案内を表示すると理由を確認できます。';
+      if (guidanceEnabled) feedback.textContent = index === scene.correct ? pick('この場面で選びたい行動です。', 'That is the safer action for this situation.') : cue.why;
+      else feedback.textContent = pick('回答を記録しました。案内を表示すると理由を確認できます。', 'Answer recorded. Turn on guidance to see why.');
       renderScores();
     });
     answers.append(button);
@@ -242,9 +262,9 @@ function renderScores() {
   const group = scoreGroup();
   const scores = [false, true].map((mode) => {
     const answers = Array.from(firstAnswers).filter(([key]) => key.startsWith(group) && key.endsWith(`:${mode}`));
-    return answers.length ? `${answers.filter(([, correct]) => correct).length} / ${answers.length}` : '未回答';
+    return answers.length ? `${answers.filter(([, correct]) => correct).length} / ${answers.length}` : pick('未回答', 'none yet');
   });
-  $('trial-score').textContent = `初回の回答で安全な行動を選んだ数　案内なし ${scores[0]} ／ 案内あり ${scores[1]}`;
+  $('trial-score').textContent = pick(`初回の回答で安全な行動を選んだ数　案内なし ${scores[0]} ／ 案内あり ${scores[1]}`, `Safer first answers: without guidance ${scores[0]} / with guidance ${scores[1]}`);
 }
 
 function setScene(index) {
@@ -258,9 +278,37 @@ function setScene(index) {
 function stopDemo() {
   clearTimeout(demoTimer);
   demoTimer = undefined;
-  $('play').textContent = '▶ デモ再生';
+  $('play').textContent = pick('▶ デモ再生', '▶ Play demo');
   stopSpeech();
 }
+
+const cameraMessages = [
+  ['HTTPS', 'Open this page over HTTPS in a browser with camera support.'],
+  ['許可', 'Allow camera access in your browser settings.'],
+  ['見つかり', 'No usable camera was found.'],
+  ['容量上限', 'This recording exceeded the size limit. Try a shorter clip.'],
+  ['ファイル形式', 'This recording format cannot be saved.'],
+  ['録画データ', 'No recording was received. Try again and record for a little longer.'],
+];
+
+function cameraErrorMessage(error) {
+  if (!english) return error.message;
+  return cameraMessages.find(([word]) => error.message?.includes(word))?.[1] ||
+    'Camera or recording failed. Close other camera apps and try again.';
+}
+
+function hasUnsavedCameraWork() {
+  return Boolean(opening || camera || recording || finalizing || clip);
+}
+
+$('language-link')?.addEventListener('click', (event) => {
+  if (!hasUnsavedCameraWork()) return;
+  event.preventDefault();
+  $('language-status').textContent = pick(
+    '切り替える前にカメラを終了し、必要な映像を保存してから一時録画を消去してください。',
+    'To switch languages, turn off the camera, save any clip you need, then clear the temporary clip.',
+  );
+});
 
 function scheduleNext() {
   demoTimer = setTimeout(() => {
@@ -279,7 +327,7 @@ $('play').addEventListener('click', () => {
     return;
   }
   setScene(current === scenarios.length - 1 ? 0 : current);
-  $('play').textContent = '■ 再生を止める';
+  $('play').textContent = pick('■ 再生を止める', '■ Stop demo');
   scheduleNext();
 });
 $('previous').addEventListener('click', () => { stopDemo(); setScene(current - 1); });
@@ -321,15 +369,16 @@ function renderCapture(status) {
   const isRecording = Boolean(recording);
   $('camera').hidden = !camera || isRecording;
   $('camera-placeholder').hidden = Boolean(camera) && !isRecording;
-  $('camera-placeholder').textContent = isRecording ? '● 録画中' : 'カメラはオフ';
+  $('camera-placeholder').textContent = isRecording ? pick('● 録画中', '● Recording') : pick('カメラはオフ', 'Camera is off');
   $('start').hidden = isRecording;
   $('start').disabled = opening || finalizing;
-  $('start').textContent = camera ? '録画を開始' : 'カメラを起動';
+  $('start').textContent = camera ? pick('録画を開始', 'Start recording') : pick('カメラを起動', 'Turn on camera');
   $('stop').hidden = !camera;
-  $('stop').textContent = isRecording ? '録画を終了' : 'カメラを終了';
+  $('stop').textContent = isRecording ? pick('録画を終了', 'Stop recording') : pick('カメラを終了', 'Turn off camera');
   const modeLocked = Boolean(opening || camera || recording || finalizing);
   $('record-profile').disabled = modeLocked;
   document.querySelectorAll('[data-mobility]').forEach((button) => { button.disabled = modeLocked; });
+  if (!hasUnsavedCameraWork() && $('language-status')) $('language-status').textContent = '';
   if (!modeLocked) $('record-context').disabled = !$('record-confirm').checked;
   if (status) $('record-status').textContent = status;
 }
@@ -373,13 +422,14 @@ function renderClip() {
   clipLabel.hidden = !clip;
   if (clip) {
     const { key, context, confirmed } = clip.profile;
-    const recordedProfile = getProfileStatus(key, context);
-    const detail = confirmed ? recordedProfile.context?.label : '区分または通行条件は要確認';
-    clipLabel.textContent = `録画時の選択　${recordedProfile.label}${detail ? ` ／ ${detail}` : ''}`;
+    const recordedProfile = localizedProfile(key, context);
+    const detail = confirmed ? recordedProfile.context?.label : pick('区分または通行条件は要確認', 'Category or route conditions need confirmation');
+    clipLabel.textContent = pick('録画時の選択　', 'Selected when recorded: ') + recordedProfile.label + (detail ? ` / ${detail}` : '');
   }
   if (!clip) {
     $('save').removeAttribute('href');
-    $('analysis-status').textContent = '録画を停止すると解析できます。';
+    $('analysis-status').textContent = pick('録画を停止すると解析できます。', "Stop recording before analyzing a clip.");
+    if (!hasUnsavedCameraWork() && $('language-status')) $('language-status').textContent = '';
   }
 }
 
@@ -391,7 +441,7 @@ function receiveClip(result, recordedProfile) {
   $('clip').src = clip.url;
   $('save').href = clip.url;
   $('save').download = `bicycle-clip.${result.extension}`;
-  $('analysis-status').textContent = '必要なときだけ、映像の一部を端末内で解析できます。初回はモデル取得に約20 MBの通信を使います。';
+  $('analysis-status').textContent = pick('必要なときだけ、映像の一部を端末内で解析できます。初回はモデル取得に約20 MBの通信を使います。', "Analyze selected frames on this device when needed. The first model download uses about 20 MB of data.");
   renderClip();
   if (page === 'capture' && !document.hidden) selectPage('review');
 }
@@ -400,12 +450,12 @@ async function startCapture() {
   if (opening || finalizing) return;
   if (!camera) {
     if (!window.MediaRecorder) {
-      renderCapture('このブラウザでは録画できません。ルールデモは利用できます。');
+      renderCapture(pick('このブラウザでは録画できません。ルールデモは利用できます。', "Recording is unavailable in this browser. You can still use the rule demo."));
       return;
     }
     const request = ++cameraRequest;
     opening = true;
-    renderCapture('カメラの利用を許可すると映像を表示します。');
+    renderCapture(pick('カメラの利用を許可すると映像を表示します。', "Allow camera access to open a preview."));
     $('camera').hidden = false;
     try {
       const opened = await openCamera($('camera'));
@@ -415,18 +465,18 @@ async function startCapture() {
       }
       camera = opened;
       opened.stream.getVideoTracks().forEach((track) => track.addEventListener('ended', () => {
-        if (camera === opened) closeCapture('カメラが切断されました。');
+        if (camera === opened) closeCapture(pick('カメラが切断されました。', "The camera was disconnected."));
       }, { once: true }));
-      renderCapture('カメラの向きを確認し、停車した状態で録画を開始してください。');
+      renderCapture(pick('カメラの向きを確認し、停車した状態で録画を開始してください。', "Check the camera angle and start recording while stopped."));
     } catch (error) {
-      if (request === cameraRequest) renderCapture(error.message);
+      if (request === cameraRequest) renderCapture(cameraErrorMessage(error));
     } finally {
       opening = false;
       renderCapture();
     }
     return;
   }
-  if (clip && !window.confirm('前の一時録画は新しい録画の確定時に置き換わります。続けますか？')) return;
+  if (clip && !window.confirm(pick('前の一時録画は新しい録画の確定時に置き換わります。続けますか？', "The new recording will replace the previous temporary clip. Continue?"))) return;
   const recordedProfile = profileAppliesToRecording();
   try {
     recording = startRecording(camera.stream, {
@@ -434,25 +484,25 @@ async function startCapture() {
         if (state === 'inactive') {
           finalizing = true;
           recording = undefined;
-          closeCapture('録画を終了しました。');
+          closeCapture(pick('録画を終了しました。', "Recording ended."));
         }
       },
       onError(error) {
         finalizing = false;
-        renderCapture(error.message);
+        renderCapture(cameraErrorMessage(error));
       },
       onClip(result) { receiveClip(result, recordedProfile); },
     });
     $('camera').pause();
-    renderCapture('録画中。止まってから操作してください。最大2分で終了します。');
+    renderCapture(pick('録画中。止まってから操作してください。最大2分で終了します。', "Recording. Stop before using the controls. The recording ends after two minutes."));
   } catch (error) {
     closeCapture(error.message);
   }
 }
 
 $('start').addEventListener('click', startCapture);
-$('stop').addEventListener('click', () => closeCapture('カメラを終了しました。'));
-$('map').addEventListener('click', () => closeCapture('地図を開くためカメラを終了しました。'));
+$('stop').addEventListener('click', () => closeCapture(pick('カメラを終了しました。', "The camera is off.")));
+$('map').addEventListener('click', () => closeCapture(pick('地図を開くためカメラを終了しました。', "The camera was turned off before opening the map.")));
 $('clear').addEventListener('click', clearClip);
 $('record-confirm').addEventListener('change', () => renderCapture());
 
@@ -460,14 +510,14 @@ function cancelAnalysis() {
   if (!analysis || analysis.signal.aborted) return;
   analysis.abort();
   renderClip();
-  if (clip) $('analysis-status').textContent = '解析を中止しました。';
+  if (clip) $('analysis-status').textContent = pick('解析を中止しました。', "Analysis canceled.");
 }
 
 function seek(video, time, signal) {
   return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => finish(new Error('映像のコマを読み込めませんでした。')), 5000);
-    const onError = () => finish(new Error('このブラウザでは録画形式を解析できません。'));
-    const onAbort = () => finish(new Error('解析を中止しました。'));
+    const timeout = setTimeout(() => finish(new Error(pick('映像のコマを読み込めませんでした。', "This video frame could not be read."))), 5000);
+    const onError = () => finish(new Error(pick('このブラウザでは録画形式を解析できません。', "This browser cannot analyze the recording format.")));
+    const onAbort = () => finish(new Error(pick('解析を中止しました。', "Analysis canceled.")));
     const onSeek = () => finish();
 
     function finish(error) {
@@ -526,10 +576,10 @@ function evidenceFrame(source, detections, labels) {
     boxes += 1;
   }
   snapshot.setAttribute('role', 'img');
-  snapshot.setAttribute('aria-label', `抽出した録画のコマ。候補の枠は${boxes}件。`);
+  snapshot.setAttribute('aria-label', pick(`抽出した録画のコマ。候補の枠は${boxes}件。`, `Sampled recording frame with ${boxes} candidate boxes.`));
   const figure = create('figure');
   figure.className = 'finding-frame';
-  figure.append(snapshot, create('figcaption', '候補の位置。互いの進路と間隔は映像を見て確認します。'));
+  figure.append(snapshot, create('figcaption', pick('候補の位置。互いの進路と間隔は映像を見て確認します。', "Candidate positions. Review the video to check actual paths and spacing.")));
   return figure;
 }
 
@@ -538,22 +588,28 @@ function addFinding(time, items, recordedProfile, frame) {
   article.className = 'panel result';
   const seconds = time.toFixed(1);
   const key = recordedProfile.confirmed ? recordedProfile.key : '';
-  const { text, prompts } = profileReviewPrompts(key, recordedProfile.context, items);
+  const promptBuilder = english ? englishReviewPrompts : profileReviewPrompts;
+  const { text, prompts } = promptBuilder(key, recordedProfile.context, items);
   const evidence = encounterEvidence(items, frame.width);
-  const labels = { person: '人', vehicle: '車両', bicycle: '自転車', signal: '信号機' };
-  const cameraPosition = evidence.groups.filter(({ centerCount }) => centerCount)
-    .map(({ kind, centerCount }) => `${labels[kind]}の候補${centerCount}件`);
-  article.append(create('h3', `約 ${seconds} 秒`), create('p', text));
+  const labels = english ? { person: 'Person', vehicle: 'Vehicle', bicycle: 'Bicycle', signal: 'Signal' } : { person: '人', vehicle: '車両', bicycle: '自転車', signal: '信号機' };
+  const people = evidence.groups.find(({ kind }) => kind === 'person');
+  const cameraPosition = evidence.groups.filter(({ kind, centerCount }) => kind !== 'person' && centerCount)
+    .map(({ kind, centerCount }) => pick(`${labels[kind]}の候補${centerCount}件`, `${labels[kind]} candidates: ${centerCount}`));
+  article.append(create('h3', pick(`約 ${seconds} 秒`, `About ${seconds} seconds`)), create('p', text));
   const picture = evidenceFrame(frame, items, labels);
   if (picture) article.append(picture);
-  if (cameraPosition.length) {
-    article.append(create('p', `画面中央付近に${cameraPosition.join('、')}。進路との重なりは要確認です。`));
+  const observations = [];
+  if (people) {
+    observations.push(pick(`このコマの人の候補 ${people.count}人（中央付近 ${people.centerCount}人）。`, `Possible people in this frame: ${people.count}. Near the image center: ${people.centerCount}.`));
+    if (people.count >= 2) observations.push(pick('複数の人が写っています。幅に余裕があるか確認し、安全な間隔が取れなければ手前で待ちましょう。', 'Several people may be visible. Check the available space and wait if you cannot pass with enough clearance.'));
   }
+  if (cameraPosition.length) observations.push(pick(`画面中央付近に${cameraPosition.join('、')}。進路との重なりは要確認です。`, `Near the image center: ${cameraPosition.join('; ')}. Check whether your paths actually overlap.`));
+  observations.forEach((observation) => article.append(create('p', observation)));
   prompts.forEach((prompt) => article.append(create('p', prompt)));
-  const cases = key ? encounterCases(key).filter(({ id }) => evidence.recommendedCaseIds.includes(id)) : [];
+  const cases = key ? localizedCases(key).filter(({ id }) => evidence.recommendedCaseIds.includes(id)) : [];
   if (cases.length) {
     const details = create('details');
-    const title = create('summary', 'すれ違い・横断で確認する場面');
+    const title = create('summary', pick('すれ違い・横断で確認する場面', "Passing and crossing situations to check"));
     const cards = create('div');
     cards.className = 'results';
     cards.append(...cases.map(createEncounterCard));
@@ -562,17 +618,17 @@ function addFinding(time, items, recordedProfile, frame) {
   }
   const controls = create('div');
   controls.className = 'row';
-  const show = create('button', 'このコマを見る');
+  const show = create('button', pick('このコマを見る', "Show this frame"));
   show.addEventListener('click', () => {
     $('clip').pause();
     $('clip').currentTime = time;
     $('clip').scrollIntoView({ block: 'nearest' });
   });
-  const read = create('button', '読み上げる');
+  const read = create('button', pick('読み上げる', "Read aloud"));
   const status = create('p');
   status.className = 'sub';
   status.setAttribute('role', 'status');
-  read.addEventListener('click', () => speak([text, ...prompts].join(' '), status));
+  read.addEventListener('click', () => speak([text, ...observations, ...prompts].join(' '), status));
   controls.append(show, read);
   article.append(controls, status);
   $('findings').append(article);
@@ -593,12 +649,12 @@ async function analyzeClip(focused) {
   $('findings').replaceChildren();
   renderClip();
   try {
-    if (!times.length || !context || !video.videoWidth) throw new Error('映像を再生できる状態になってから、もう一度お試しください。');
+    if (!times.length || !context || !video.videoWidth) throw new Error(pick('映像を再生できる状態になってから、もう一度お試しください。', "Wait until the clip is ready to play, then try again."));
     canvas.width = Math.min(384, video.videoWidth);
     canvas.height = Math.max(1, Math.round(canvas.width * video.videoHeight / video.videoWidth));
     video.pause();
     video.controls = false;
-    $('analysis-status').textContent = '物体検出モデルを読み込んでいます。';
+    $('analysis-status').textContent = pick('物体検出モデルを読み込んでいます。', "Loading the object detection model.");
     const { createDetector } = await import('./vision.mjs');
     if (run.signal.aborted) return;
     detector = await createDetector();
@@ -610,10 +666,10 @@ async function analyzeClip(focused) {
       if (run.signal.aborted) return;
       addFinding(time, items, selectedClip.profile, canvas);
       finished += 1;
-      $('analysis-status').textContent = `${finished} / ${times.length} コマを解析しました。`;
+      $('analysis-status').textContent = pick(`${finished} / ${times.length} コマを解析しました。`, `Analyzed ${finished} of ${times.length} frames.`);
     }
   } catch (error) {
-    if (!run.signal.aborted) $('analysis-status').textContent = error.message || 'この端末で解析できませんでした。';
+    if (!run.signal.aborted) $('analysis-status').textContent = english ? 'Analysis could not finish. Check video playback and your connection for the model download.' : (error.message || 'この端末で解析できませんでした。');
   } finally {
     if (detector) detector.dispose();
     if (analysis === run) {
