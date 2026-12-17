@@ -35,7 +35,7 @@ h3 { font-size: 16px; }
 button, .button, .check { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 7px; padding: 8px 13px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; text-decoration: none; }
 button:hover:not(:disabled), .button:hover { border-color: #75969e; }
 button:disabled { opacity: .6; cursor: default; }
-button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #009988; outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #009988; outline-offset: 3px; }
 button.selected { background: var(--mint); border-color: var(--teal); color: var(--teal); }
 button.primary { background: var(--teal); color: white; border-color: var(--teal); }
 .heading { justify-content: space-between; margin-bottom: 13px; }
@@ -97,3 +97,15 @@ button.primary { background: var(--teal); color: white; border-color: var(--teal
 #trial-answers button { justify-content: flex-start; text-align: left; }
 #trial-answers button[aria-pressed="true"] { background: var(--mint); border-color: var(--teal); }
 #trial-feedback:not(:empty) { margin-top: 8px; }
+.mobility-selector { margin: 0 0 13px; padding: 7px 12px 12px; }
+.mobility-selector legend { padding: 0 5px; font-weight: 700; }
+.mobility-selector .sub, .lesson-context p { margin-top: 6px; }
+.mobility-selector .check { text-align: left; justify-content: flex-start; max-width: 100%; }
+.mobility-selector input { flex-shrink: 0; }
+.lesson-context { margin-bottom: 11px; }
+.lesson-context label { display: inline-block; font-weight: 700; margin-right: 7px; }
+.lesson-context select { max-width: 100%; min-height: 44px; padding: 3px 8px; font: inherit; color: var(--ink); background: #fff; border: 1px solid #78919f; border-radius: 7px; }
+#record-context-wrap { margin: 6px 0 0; }
+.finding-frame { margin: 8px 0; }
+.finding-frame canvas { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.finding-frame figcaption { color: var(--sub); font-size: 14px; }

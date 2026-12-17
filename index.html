@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122838">
-  <meta name="description" content="日本の自転車ルールを、交差点のデモと手元の映像で確認するウェブアプリ。">
+  <meta name="description" content="自転車、特定小型の電動キックボード、基準に適合する電動車いすのルールを、交差点のデモと手元の映像で確認するウェブアプリ。">
   <title>自転車ルールコーチ</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./evidence.css">
@@ -21,6 +21,16 @@
   </header>
   <main class="frame">
     <p class="safety"><strong>安全な場所に停まって操作。</strong> デモと振り返りは走行前後に使います。</p>
+    <fieldset class="panel mobility-selector">
+      <legend>乗り物のモード</legend>
+      <div class="row">
+        <button type="button" class="selected" aria-pressed="true" data-mobility="bicycle">自転車</button>
+        <button type="button" aria-pressed="false" data-mobility="scooter">電動キックボード</button>
+        <button type="button" aria-pressed="false" data-mobility="wheelchair">電動車いす</button>
+      </div>
+      <p id="mode-summary" class="sub" hidden></p>
+      <p id="mode-sources" class="sub" hidden></p>
+    </fieldset>
     <nav class="row navigation" aria-label="画面を選ぶ">
       <button type="button" class="selected" aria-pressed="true" data-page="learn">ルールデモ</button>
       <button type="button" aria-pressed="false" data-page="capture">カメラ録画</button>
@@ -30,8 +40,16 @@
 
     <section id="learn" aria-label="ルールデモ">
       <div class="heading">
-        <div><p class="sub">交差点の合成サンプル</p><h2>自分が従う信号はどれ？</h2></div>
+        <div><p class="sub">交差点の合成サンプル</p><h2 id="lesson-title">自分が従う信号はどれ？</h2></div>
         <label class="check"><input id="sound" type="checkbox"> 音声を付ける</label>
+      </div>
+      <div id="lesson-context-wrap" class="box lesson-context" hidden>
+        <label for="lesson-context">学ぶ場面</label>
+        <select id="lesson-context">
+          <option value="road">車道の例</option>
+          <option value="eligibleSidewalk">通行できる歩道の例</option>
+        </select>
+        <p id="lesson-context-summary"></p>
       </div>
       <div class="grid">
         <article class="panel screen">
@@ -72,12 +90,25 @@
         <div id="trial-answers" class="row"></div>
         <p id="trial-feedback" class="sub" aria-live="polite"></p>
         <p id="trial-score" class="sub"></p>
-        <p class="sub">出典　<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">東京地裁の判決</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">国土交通省の事故調査</a></p>
+        <p id="trial-sources" class="sub">出典　<a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91221.pdf">東京地裁の判決</a> · <a href="https://wwwtb.mlit.go.jp/kanto/content/000165046.pdf#page=36">国土交通省の事故調査</a></p>
       </article>
     </section>
 
     <section id="capture" aria-label="カメラ録画" hidden>
       <div class="heading"><div><p class="sub">連続録画は最大2分</p><h2>前方カメラを録画</h2></div></div>
+      <fieldset id="record-profile" class="panel mobility-selector" hidden>
+        <legend>録画時の区分</legend>
+        <label class="check"><input id="record-confirm" type="checkbox"> <span id="record-confirm-label"></span></label>
+        <div id="record-context-wrap" class="lesson-context" hidden>
+          <label for="record-context">録画全体の通行場所</label>
+          <select id="record-context">
+            <option value="">指定しない・条件が混在</option>
+            <option value="road">車道</option>
+            <option value="eligibleSidewalk">特例の車体要件・標識を確認した歩道</option>
+          </select>
+        </div>
+        <p class="sub">区分や条件が確かめられない場合は、振り返りで候補と確認点を表示します。</p>
+      </fieldset>
       <div class="grid">
         <article class="panel screen">
           <div class="stage camera-stage">
@@ -110,9 +141,11 @@
         </article>
         <article class="panel readout">
           <h3>映像から確認する候補</h3>
+          <p id="clip-profile" class="sub" hidden></p>
           <p id="analysis-status" role="status">録画を停止すると解析できます。</p>
           <div class="row">
             <button type="button" id="analyze" class="primary" disabled>最大5コマを解析</button>
+            <button type="button" id="analyze-near" disabled>この時間の前後を解析</button>
             <button type="button" id="cancel-analysis" hidden>中止</button>
           </div>
           <p class="box">信号の色、人、車、自転車を候補として表示します。信号の適用、距離、優先関係や違反は実際の場面を見て確認してください。</p>
@@ -121,6 +154,12 @@
       <div id="findings" class="results" aria-label="解析したコマ"></div>
       <div id="road-evidence"></div>
     </section>
+
+    <details class="panel guide" id="encounter-guide">
+      <summary>車・歩行者・自転車とすれ違う場面</summary>
+      <p>乗り物のモードを選ぶと、場面ごとの対応を確認できます。</p>
+      <div id="encounter-cards" class="results"></div>
+    </details>
 
     <details class="panel guide" id="road-guide">
       <summary>左折車がいるとき・自転車向けの道に入るとき</summary>
@@ -150,7 +189,7 @@
       <p><a href="https://laws.e-gov.go.jp/law/335AC0000000105">道路交通法（第17〜19・57条、第63条の4・5）</a> · <a href="https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=26">警察庁 交通の方法に関する教則</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">警視庁 自転車の交通ルール</a> · <a href="https://www.ktr.mlit.go.jp/edogawa/edogawa00109.html">江戸川の自転車歩行者専用道路</a></p>
     </details>
 
-    <details class="panel guide">
+    <details class="panel guide" id="bicycle-basics">
       <summary>自転車の基本ルールと出典</summary>
       <ul>
         <li>原則は車道の左側です。普通自転車専用通行帯が指定されている区間では、その通行帯を通ります。</li>
