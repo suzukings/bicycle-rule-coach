@@ -26,15 +26,19 @@ No accuracy or safety warranty is provided. The developers and providers disclai
 
 [Start the 3D simulation](live.html?lang=en) · [Safety and liability](safety.html#en) · [Privacy](privacy.html#en)
 
-### 3Dシミュレーション / Interactive simulator · v0.5.1
+### 3Dシミュレーション / Interactive simulator · v0.5.1-r2
 
 [体験の手順](docs/ja/SIMULATOR.md) · [How to use the demo](docs/en/SIMULATOR.md)
+
+WebGLが起動できない場合は、同じ立体データをCPUで描く軽量3Dに切り替わります。Chrome for TestingとWebKitで確認しました。Safari・Android実機、Edgeでの動作は未確認です。
+
+If WebGL cannot start, Lite 3D renders the same models on the CPU. Tested with Chrome for Testing and WebKit. Device testing on iPhone and Android, Safari and Edge testing remain open.
 
 6つの架空の場所を3種類の視点で体験できます。3Dマップの描画を解析し、直近の検出コマで枠を表示・非表示にできます。場所ごとに移動経路は固定です。
 
 Try six virtual streets from three viewpoints. The app analyses the rendered pixels. Compare the same frame with and without detection boxes. Travel follows a short fixed route at each location.
 
-### v0.5.1
+### v0.5.1-r2
 
 - 最初のシーンは自動で進み、次のシーンで停止します。スペースで前進・停止、左右キーで視点変更。上部の選択欄からシーンを変更できます。
 - Start moves automatically. The next scene waits for Space or Move. Use the arrows to look left and right. The street selector stays available.

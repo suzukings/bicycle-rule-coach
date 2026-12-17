@@ -270,9 +270,10 @@ async function analyze(s) {
   if (document.hidden) return stop(s);
   const start = performance.now();
   const source=s.sim ? $('world') : feed;
-  const stamp=s.sim ? s.world.frame : s.stepping?s.presented:feed.requestVideoFrameCallback ? s.lastFrame : feed.currentTime;
+  const stamp=s.sim?s.world.frame:s.stepping?s.presented:
+    s.sample||!feed.requestVideoFrameCallback?feed.currentTime:s.lastFrame;
   if ((!s.sim && ((!s.stepping&&feed.paused) || feed.seeking || feed.readyState<2 || !feed.videoWidth || !feed.videoHeight ||
-      stamp==null || (!s.stepping && start-s.frameTime>1000))) || stamp===s.analyzed) {
+      stamp==null || (!s.sample && start-s.frameTime>1000))) || stamp===s.analyzed) {
     if (!s.sim && start-s.lastGood>8000) return stop(s,tr('映像が途切れました。安全な場所で再開してください。','Video interrupted. Restart while stopped.'));
     s.timer=setTimeout(()=>analyze(s),150);
     return;
@@ -347,10 +348,6 @@ async function begin(sample,sim=false) {
       await mediaPack();
       if(active!==s)return;
       s.url=localFile('clip-clean-v041.mp4','video/mp4');
-      feed.src=s.url;
-      feed.muted=true;
-      feed.preload='auto';
-      feed.load();
     } else if(!sample) {
       s.camera=await openCamera(feed,{signal:s.abort.signal});
       if (active !== s) return s.camera.close();
@@ -375,12 +372,31 @@ async function begin(sample,sim=false) {
       clearTimeout(s.loadTimer);
       return loadStreet(s,true);
     }
-    if(sample){s.playedAt=performance.now();feed.playbackRate=1;await feed.play();}
+    if(sample){
+      // Serialize decoder setup with local inference and speech initialization.
+      // A failed support-clip decoder may be reloaded once, never the camera.
+      for(let attempt=0;attempt<2;attempt++){
+        if(active!==s)return;
+        feed.muted=true;
+        feed.preload='auto';
+        feed.src=s.url;
+        feed.playbackRate=1;
+        s.playedAt=performance.now();
+        try{await feed.play();break;}
+        catch(e){
+          if(active!==s)return;
+          if(attempt||e?.name==='NotAllowedError')
+            return stop(s,tr('補助映像を再生できません。上の「3Dデモを開始」をお試しください。','Clip unavailable. Try Start 3D simulation instead.'));
+          feed.removeAttribute('src');feed.load();
+          await new Promise(resolve=>setTimeout(resolve,250));
+        }
+      }
+    }
     if (active !== s) return;
     clearTimeout(s.loadTimer);
     notice(s,s.label);
     s.lastGood=performance.now();
-    if(!sim)watch(s);
+    if(!sample)watch(s);
     await analyze(s);
   } catch(error) {
     if (active !== s) return;
@@ -515,7 +531,7 @@ async function loadStreet(s,auto){
   if(s.pending)try{await s.pending;}catch{}
   if(!current())return;
   let canvas=$('world');
-  if(canvas.dataset.quality!==String(s.eco)||canvas.getContext('webgl')?.isContextLost()){
+  if(canvas.dataset.renderer==='cpu'||canvas.dataset.quality!==String(s.eco)||canvas.getContext('webgl')?.isContextLost()){
     const fresh=document.createElement('canvas');
     fresh.id='world';fresh.dataset.quality=String(s.eco);
     canvas.replaceWith(fresh);canvas=fresh;
@@ -548,6 +564,7 @@ async function loadStreet(s,auto){
     });
     if(!current())return world.dispose();
     s.world=world;s.changing=false;
+    if(world.software)$('guidance').textContent+=tr(' · 軽量3D',' · Lite 3D');
     $('street').disabled=false;
     for(const b of $('drive').children)b.disabled=false;
     world.start();
@@ -634,8 +651,13 @@ feed.addEventListener('ended',()=>{
   if(feed.duration>10 && performance.now()-s.playedAt<2500 && !s.lastMatch){
     s.stepping=true;s.analyzed=null;s.presented=null;s.lastGood=performance.now();
     s.generation++;s.rules.reset(false);clearTimeout(s.timer);clearTimeout(s.expire);
-    feed.pause();feed.currentTime=.05;s.lastGood=s.seekAt=performance.now();
-    stepClip(s);s.timer=setTimeout(()=>analyze(s),180);
+    feed.pause();
+    // Seek only after the decoder has left its ended callback.
+    s.seekTimer=setTimeout(()=>{
+      if(active!==s||s.held)return;
+      feed.currentTime=.05;s.lastGood=s.seekAt=performance.now();
+      stepClip(s);s.timer=setTimeout(()=>analyze(s),180);
+    },0);
     return;
   }
   stop(s,tr('3D映像が終了しました。','3D clip complete.'));
@@ -646,24 +668,43 @@ window.addEventListener('pagehide',()=>{finishPreview();stop(active);});
 let stored='loading';
 function storageLabel(){
   $('storage').textContent=stored==='ok'?tr('オフライン用データを保存済み','Offline data saved'):
+    stored==='unsupported'?tr('このブラウザでは保存できません。オンラインで開くか、PCの単体版を使ってください。','Offline installation is unavailable. Open online or use the standalone file on a computer.'):
     stored==='loading'?tr('初回データを保存中…','Saving the offline files…'):
     tr('オフライン保存を確認できません。空き容量とブラウザ設定を確認してください。','Offline storage unconfirmed. Check free space and browser settings.');
 }
 async function install(){
   if(file)return;
+  if(!('serviceWorker' in navigator)||!window.isSecureContext){
+    stored='unsupported';storageLabel();return;
+  }
   try{
-    if(!('serviceWorker' in navigator)||!window.isSecureContext)throw Error('No worker');
     const registration=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
-    if(!registration)throw Error('Install unavailable');
+    if(!registration){stored='unsupported';storageLabel();return;}
+    // Once an earlier version controls the page, ready can point to the
+    // previous snapshot until the new worker has finished installation.
+    const candidate=registration.installing||registration.waiting;
+    if(candidate)await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>finish(false),90000);
+      function finish(ok){
+        candidate.removeEventListener('statechange',check);
+        clearTimeout(timer);
+        if(ok)resolve();else reject(Error('Incomplete snapshot'));
+      }
+      function check(){
+        if(candidate.state==='activated')finish(true);
+        if(candidate.state==='redundant')finish(false);
+      }
+      candidate.addEventListener('statechange',check);check();
+    });
     const reg=await navigator.serviceWorker.ready;
     const ok=await new Promise(resolve=>{
       const channel=new MessageChannel();
       const t=setTimeout(()=>resolve(false),6000);
-      channel.port1.onmessage=e=>{clearTimeout(t);resolve(e.data==='051');};
+      channel.port1.onmessage=e=>{clearTimeout(t);resolve(e.data==='051r2');};
       reg.active.postMessage('offline-version',[channel.port2]);
     });
     stored=ok?'ok':'unconfirmed';
-  }catch{stored='unconfirmed';}
+  }catch(e){stored=e?.name==='SecurityError'?'unsupported':'unconfirmed';}
   storageLabel();
 }
 $('language').addEventListener('click',e=>{
