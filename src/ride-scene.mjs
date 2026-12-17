@@ -1,11 +1,15 @@
 import bicycle from './ride-photo-bicycle.mjs';
 import scooter from './ride-photo-scooter.mjs';
 import wheelchair from './ride-photo-wheelchair.mjs';
+import sidewalk from './ride-photo-sidewalk.mjs';
 
 const scenes = {
   bicycle: { image: bicycle, centerX: .45, centerY: .30, zoom: .20 },
   scooter: { image: scooter, centerX: .46, centerY: .46, zoom: .25 },
   wheelchair: { image: wheelchair, centerX: .49, centerY: .41, zoom: .22 },
+  sidewalk: { image: sidewalk, centerX: .52, centerY: .39, zoom: .20 },
+  'intersection-red': { image: bicycle, centerX: .45, centerY: .29, zoom: .10 },
+  'intersection-green': { image: bicycle, centerX: .45, centerY: .29, zoom: .10 },
 };
 
 function loadImage(src) {
@@ -108,6 +112,9 @@ function renderWorld(image, mode) {
   context.drawImage(image, 0, 0, world.width, world.height);
   if (mode === 'bicycle') drawBicycleFixtures(context);
   if (mode === 'wheelchair') drawStationFixture(context);
+  if (mode === 'intersection-red' || mode === 'intersection-green') {
+    drawSignal(context, 312, 31, 24, mode === 'intersection-red' ? 2 : 0);
+  }
   return world;
 }
 

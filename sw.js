@@ -1,14 +1,21 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-17-ride-demo-beta-2`;
+const cacheName = `${cachePrefix}2026-12-18-camera-04`;
 
 // One complete version for offline study. Camera media and the optional
 // detection model are outside this snapshot.
 const shellPaths = [
   'index.html',
+  'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs',
   'en.html',
   'privacy.html',
   'ride-footage.html',
+  'training/index.html',
+  'training/training.css',
+  'training/player.mjs',
+  'training/frame.mjs',
+  'training/poster.jpg',
+  'training/cues.json',
   'style.css',
   'evidence.css',
   'manifest.webmanifest',
@@ -25,6 +32,9 @@ const shellPaths = [
   'src/mobility-rules.mjs',
   'src/recording-light.mjs',
   'src/ride-demo.mjs',
+  'src/ride-guidance.mjs',
+  'src/ride-path.mjs',
+  'src/ride-photo-sidewalk.mjs',
   'src/ride-detection.mjs',
   'src/ride-photo-bicycle.mjs',
   'src/ride-photo-scooter.mjs',
@@ -45,6 +55,7 @@ const shellPaths = [
 const snapshotUrls = shellPaths.map((path) => new URL(path, scope));
 const routes = new Map(snapshotUrls.map((url) => [url.pathname, url.href]));
 routes.set(scope.pathname, new URL('index.html', scope).href);
+routes.set(new URL('training/', scope).pathname, new URL('training/index.html', scope).href);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

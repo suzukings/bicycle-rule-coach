@@ -1,0 +1,4 @@
+numpy
+Pillow
+scipy
+pyopenjtalk-plus==0.4.1.post11

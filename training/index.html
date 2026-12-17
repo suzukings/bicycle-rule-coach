@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122838">
+  <title>3D自転車講習 · 自転車ルールコーチ</title>
+  <link rel="icon" href="../icons/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./training.css">
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a id="back" class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span data-en="Bicycle Rule Coach">自転車ルールコーチ</span>
+      </a>
+      <button id="language" type="button" lang="en">English</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <div>
+        <p class="eyebrow" data-en="3D CYCLING LESSON   /   60 SEC">3D自転車講習　/　60秒</p>
+        <h1 data-en="Six streets from a cyclist’s view">自転車の目線で学ぶ、6つの道</h1>
+      </div>
+      <p class="sub" data-en="A simulated town in Japan. Watch while stopped somewhere safe.">日本の架空の街を再現しました。安全な場所に停まってご覧ください。</p>
+    </div>
+    <div class="lesson">
+      <section class="viewer" aria-labelledby="scene">
+        <div class="panel screen">
+          <div id="stage">
+            <video controls playsinline preload="none" poster="./poster.jpg" src="./Bicycle_Rule_Coach_3D.mp4" width="1280" height="720" aria-label="3D自転車講習"></video>
+            <canvas id="boxes" width="640" height="360" hidden aria-hidden="true"></canvas>
+          </div>
+          <div class="controls">
+            <button type="button" id="play" class="primary">再生</button>
+            <button type="button" id="review" disabled aria-describedby="info">止めて解析</button>
+          </div>
+        </div>
+        <div class="lesson-readout">
+          <h2 id="scene">川の土手</h2>
+          <p class="sub" id="status" role="status" aria-live="polite"></p>
+          <ol id="findings"></ol>
+          <p class="sub" id="caution" hidden data-en="Possible matches only. A score reflects the model's confidence in the object category. It can miss or misidentify objects.">枠は検知した候補です。スコアは物体の種類に対するモデルの確信度です。見落としや誤検知があります。</p>
+          <p class="sub" id="info" data-en="Choose “Pause &amp; analyze” to download the detector on first use. Only the paused image is checked, on your device. The processing time excludes model loading.">「止めて解析」を選ぶと、初回に検知モデルを取得します。停止中の1コマを端末内で調べ、モデルの読み込みを除く処理時間を表示します。</p>
+        </div>
+      </section>
+      <nav class="panel chapters" aria-labelledby="jump">
+        <h2 id="jump" data-en="Play from a scene">場面を選んで再生</h2>
+        <div id="chapters"></div>
+        <p class="sub" data-en="Japanese audio · Japanese and English captions">日本語音声・日英字幕付き</p>
+        <a id="mobile" href="./Bicycle_Rule_Coach_3D_Mobile.mp4" data-en="Watch the smaller MP4">軽量版を見る（MP4）</a>
+      </nav>
+    </div>
+    <details id="transcript" class="panel">
+      <summary data-en="Read the lesson transcript">講習の台本を読む</summary>
+      <p class="sub" data-en="These are the film’s scripted captions, separate from detection results. Select a line to play it.">この文章は講習用の字幕です。アプリの検知結果とは別です。行を選ぶと、その場面から再生します。</p>
+      <div id="lines"></div>
+    </details>
+    <aside class="notes">
+      <p data-en="The captions are scripted. Detection can miss objects or mark the wrong ones. It cannot tell you which signal applies, where riding is allowed or when to go.">字幕は講習用の台本です。解析には見落としや誤検知があります。従う信号や通行の可否、発進のタイミングは判定できません。</p>
+      <div class="links">
+        <a href="./Bicycle_Rule_Coach_3D.mp4" download data-en="Download MP4">動画を保存（MP4）</a>
+        <a href="./Bicycle_Rule_Coach_3D.blend" download data-en="Blender scene">3Dデータ（Blender）</a>
+        <a id="privacy" href="../privacy.html#ja" data-en="Privacy">プライバシー</a>
+      </div>
+    </aside>
+    <noscript>解析と場面選択にはJavaScriptが必要です。 / Enable JavaScript for frame analysis and chapter controls.</noscript>
+  </main>
+  <script type="module" src="./player.mjs"></script>
+</body>
+</html>

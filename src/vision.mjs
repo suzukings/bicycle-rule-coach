@@ -17,6 +17,27 @@ const scripts = [
 ];
 
 const modelUrl = 'https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json';
+const wasmPath = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/';
+
+// On CPU-only devices the JS kernels can block the player for several seconds.
+// Keep the existing GPU path and fall back to JS if WASM cannot initialize.
+async function accelerateCPU() {
+  const tf = globalThis.tf;
+  if (tf.getBackend() !== 'cpu' || typeof WebAssembly === 'undefined') return;
+  try {
+    await loadScript({
+      global: 'tf',
+      ready: library => typeof library?.wasm?.setWasmPaths === 'function',
+      url: wasmPath + 'tf-backend-wasm.min.js',
+      integrity: 'sha384-8zJmraBl5B7v26aoZux6x4HhlWKyW2wD1RVC4LUkQxHS99ATPEvmsTL6D44t0Acv',
+    });
+    tf.wasm.setWasmPaths(wasmPath);
+    if (await tf.setBackend('wasm')) return;
+  } catch {
+    // The optional binary can be blocked by network policy or an old browser.
+  }
+  await tf.setBackend('cpu');
+}
 const minimumScores = { person: 0.55, bicycle: 0.55, vehicle: 0.55, signal: 0.65 };
 const kinds = new Map([
   ['person', 'person'], ['bicycle', 'bicycle'], ['car', 'vehicle'], ['truck', 'vehicle'],
@@ -57,6 +78,7 @@ function loadLibraries() {
   if (!libraryLoad) {
     libraryLoad = loadScript(scripts[0])
       .then(() => globalThis.tf.ready())
+      .then(accelerateCPU)
       .then(() => loadScript(scripts[1]))
       .catch((error) => {
         libraryLoad = null;
@@ -160,6 +182,8 @@ export async function createDetector() {
   const context = frame.getContext('2d', { willReadFrequently: true });
   if (!context) throw new Error('画像の解析を開始できませんでした');
   const model = await globalThis.cocoSsd.load({ base: 'lite_mobilenet_v2', modelUrl });
+  const near = document.createElement('canvas');
+  const nearContext = near.getContext('2d');
   let activeAnalysis;
   let closed = false;
 
@@ -175,8 +199,48 @@ export async function createDetector() {
     if (frame.height !== frameHeight) frame.height = frameHeight;
     context.drawImage(source, 0, 0, frame.width, frame.height);
 
+    const start = performance.now();
     const predictions = await model.detect(frame, 30, minimumScores.person);
     if (closed) return [];
+
+    // Check the entire view first. With spare compute, look for smaller
+    // people and cycles on the near left and around the left third of the
+    // view. Skip these optional passes on slow / data-saving devices.
+    if (nearContext && frameWidth >= 360 && frameWidth > frameHeight &&
+        !globalThis.navigator?.connection?.saveData) {
+      const half = Math.round(frameWidth / 2);
+      const side = Math.min(Math.round(frameWidth / 3), frameHeight);
+      const regions = [
+        [0, half, Math.min(frameHeight, Math.round(half * 5 / 6))],
+        [Math.round(frameWidth / 3 - side / 2), side, side],
+      ];
+      for (const [left, w, h] of regions) {
+        const nearby = predictions.some(p => ['person', 'bicycle'].includes(p.class)
+          && p.bbox[0] < frameWidth / 2 && p.bbox[3] >= frameHeight / 5);
+        if (nearby || performance.now() - start >= 380) break;
+        const top = frameHeight - h;
+        near.width = w;
+        near.height = h;
+        nearContext.drawImage(frame, left, top, w, h, 0, 0, w, h);
+        let closer;
+        try {
+          closer = await model.detect(near, 15, minimumScores.person);
+        } catch {
+          // Keep the full-frame result if an optional crop cannot run.
+          break;
+        }
+        if (closed) return [];
+        for (const {bbox, score, class: name} of closer) {
+          if (!['person', 'bicycle'].includes(name)) continue;
+          const clipped = cropBounds(bbox, near);
+          if (!clipped) continue;
+          clipped[0] += left;
+          clipped[1] += top;
+          if (predictions.some(p => p.class === name && overlapWithSmallerBox(p.bbox, clipped) >= 0.5)) continue;
+          predictions.push({class: name, score, bbox: clipped});
+        }
+      }
+    }
 
     const scaleX = width / frame.width;
     const scaleY = height / frame.height;

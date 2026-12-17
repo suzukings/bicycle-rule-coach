@@ -2,6 +2,8 @@ import { createRideDetection, inspectRideSignals } from './ride-detection.mjs';
 import { createRideScene } from './ride-scene.mjs';
 import { openRideVideo } from './ride-video.mjs';
 
+import { intersectionActions, intersectionGuide, sidewalkAdvice } from './ride-guidance.mjs';
+
 const checkpoints = [0, 0.21, 0.42, 0.65, 0.84, 1];
 const destinations = {
   bicycle: ['住宅街の交差点', 'Residential crossing'],
@@ -52,6 +54,7 @@ function drawCandidates(canvas, detections, label) {
   context.font = 'bold 15px system-ui, sans-serif';
   context.textBaseline = 'middle';
   context.lineWidth = 2.5;
+  const labels = [];
 
   for (const detection of detections) {
     const color = objectColors[detection.kind];
@@ -59,7 +62,13 @@ function drawCandidates(canvas, detections, label) {
     const title = label(detection);
     const titleWidth = context.measureText(title).width + 11;
     const left = Math.min(Math.max(0, x), canvas.width - titleWidth);
-    const top = y < 25 ? Math.min(canvas.height - 22, y + height + 3) : y - 23;
+    const above = Math.round(y - 23);
+    const below = Math.round(y + height + 3);
+    const alternatives = [above, below, above - 23, below + 23, above - 46, below + 46];
+    const top = alternatives.find(row => row >= 0 && row + 21 <= canvas.height &&
+      labels.every(other => left + titleWidth < other.left || left > other.right || Math.abs(row - other.top) > 21))
+      ?? Math.max(0, Math.min(canvas.height - 21, above));
+    labels.push({left, right:left + titleWidth, top});
     context.strokeStyle = color;
     context.strokeRect(x, y, width, height);
     context.fillStyle = color;
@@ -100,6 +109,19 @@ export function mountRideDemo(root, english) {
   useSample.textContent = say('実写で試す', 'Try real footage');
   tray.append(start, useSample, next);
 
+  const chooser = element('label', { className: 'ride-chooser', text: say('場面', 'Scene') });
+  const course = element('select', { id: 'ride-course' });
+  chooser.htmlFor = course.id;
+  const options = {
+    city: ['合成 · 信号が複数ある交差点', 'Simulation · Multiple lights'],
+    street: ['実写 · 長久手の一般道', 'Film · Nagakute street'],
+    path: ['実写 · 対向自転車と歩行者', 'Film · Rider and walker'],
+    sidewalk: ['合成 · 歩道ですれ違う', 'Simulation · On a sidewalk'],
+    ...Object.fromEntries(Object.entries(intersectionActions).map(([key, [ja, en]]) =>
+      [key, ['合成 · 車道の信号で' + ja, 'Simulation · ' + en + ' at lights']])),
+  };
+  for (const [key, pair] of Object.entries(options)) course.add(new Option(say(...pair), key));
+  chooser.append(course);
   const status = element('p', { id: 'ride-status', className: 'ride-status' });
   status.setAttribute('role', 'status');
   const progress = element('progress', { id: 'ride-progress' });
@@ -110,7 +132,7 @@ export function mountRideDemo(root, english) {
   const sceneType = element('span');
   stageTop.append(sceneLabel, sceneType);
   const screen = element('div', { className: 'panel screen ride-screen' });
-  screen.append(tray, stageTop, stage, progress, status);
+  screen.append(chooser, tray, stageTop, stage, progress, status);
 
   const time = element('output', { id: 'ride-elapsed' });
   time.textContent = '—';
@@ -120,12 +142,27 @@ export function mountRideDemo(root, english) {
   const list = element('ul', { id: 'ride-detections' });
   const result = element('p', { id: 'ride-result' });
   const advice = element('p', { id: 'ride-advice', className: 'sub' });
+  const inspected = element('figure', { id: 'ride-inspected' });
+  const inspectedCaption = element('figcaption');
+  const inspectedFrame = element('canvas');
+  const inspectedOverlay = element('canvas');
+  const inspectedImage = element('div', { className: 'ride-inspected-image' });
+  for (const canvas of [inspectedFrame, inspectedOverlay]) {
+    canvas.width = frame.width;
+    canvas.height = frame.height;
+  }
+  inspectedFrame.dataset.rideInspected = '';
+  inspectedFrame.setAttribute('aria-hidden', 'true');
+  inspectedOverlay.setAttribute('aria-hidden', 'true');
+  inspected.hidden = true;
+  inspectedImage.append(inspectedFrame, inspectedOverlay);
+  inspected.append(inspectedImage, inspectedCaption);
   const readout = element('div', { className: 'panel ride-readout' });
   const reading = element('div', { className: 'ride-reading' });
   reading.append(element('h3', { text: say('前方の検知候補', 'Candidate detections ahead') }), result, list, advice);
   const clock = element('div', { className: 'ride-clock' });
   clock.append(element('h3', { text: say('コマの解析時間', 'Frame analysis time') }), time, clockNote, signalTime);
-  readout.append(reading, clock);
+  readout.append(reading, clock, inspected);
   const fileInput = element('input', { id: 'ride-local-file' });
   fileInput.type = 'file';
   fileInput.accept = 'video/*,.mp4,.webm,.mov';
@@ -139,7 +176,19 @@ export function mountRideDemo(root, english) {
   const credits = element('a', { text: say('実写の出典とライセンス', 'Footage credit and license') });
   credits.href = './ride-footage.html';
   videoControls.append(useVideo, fileInput, restoreDemo, credits);
-  root.replaceChildren(screen, readout, videoControls);
+  const seekBar = element('div', { className: 'ride-seek' });
+  const seekLabel = element('label', {text: say('映像の秒数', 'Time in seconds')});
+  const seekTime = element('input', { id: 'ride-seconds' });
+  seekLabel.htmlFor = seekTime.id;
+  seekTime.type = 'number';
+  seekTime.min = '0';
+  seekTime.step = 'any';
+  seekTime.inputMode = 'decimal';
+  seekTime.required = true;
+  const inspectTime = button('ride-check-time');
+  inspectTime.textContent = say('このコマを解析', 'Check this frame');
+  seekBar.append(seekLabel, seekTime, inspectTime);
+  root.replaceChildren(screen, readout, seekBar, videoControls);
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let model = createRideDetection();
@@ -150,6 +199,10 @@ export function mountRideDemo(root, english) {
   let phase = 'idle';
   let token = 0;
   let position = 0;
+  let action;
+  let sidewalk = false;
+  let singleFrame = false;
+  const sequence = () => action ? (action === 'stop' ? [0] : [0, 1]) : checkpoints;
   let checkpoint = 0;
   let timer;
   let video;
@@ -166,18 +219,32 @@ export function mountRideDemo(root, english) {
       failed: ['もう一度試す', 'Try again'],
     };
     start.textContent = say(...names[phase]);
-    next.hidden = !modelReady || phase !== 'paused';
-    useSample.hidden = Boolean(video) || phase === 'preparing' || phase === 'playing';
+    next.hidden = !modelReady || phase !== 'paused' || Boolean(action);
+    if (action && phase === 'paused' && checkpoint === 1) {
+      start.textContent = say('次の信号を確認', 'Check the next light');
+    }
+    if (video) video.video.hidden = singleFrame;
+    seekBar.hidden = !video || !modelReady || !['paused','finished'].includes(phase);
+    if (!seekBar.hidden) {
+      seekTime.max = String(video.duration);
+      seekTime.value = Math.min(video.duration, video.video.currentTime).toFixed(2);
+    }
+    chooser.hidden = mode !== 'bicycle' || (video && course.value === '');
+    useSample.hidden = Boolean(video) || phase === 'preparing' || phase === 'playing' || Boolean(action) || sidewalk;
   }
 
   function showPosition(point) {
     position = point;
-    if (!video) renderer?.draw(frame, { mode, progress: point });
+    if (!video) {
+      const world = action ? (point ? 'intersection-green' : 'intersection-red') : sidewalk ? 'sidewalk' : mode;
+      renderer?.draw(frame, { mode: world, progress: action ? 0 : point });
+    }
     progress.value = Math.round(point * 100);
   }
 
   function resetReadout() {
     drawCandidates(overlay, [], label);
+    inspected.hidden = true;
     time.textContent = '—';
     delete time.dataset.elapsedMs;
     clockNote.textContent = say('目標 1秒以内', 'Target: within 1 second');
@@ -198,9 +265,9 @@ export function mountRideDemo(root, english) {
     renderer = await sceneRequest;
   }
 
-  function showFindings(detections, elapsedMs, withinTarget) {
+  function showFindings(detections, elapsedMs, withinTarget, boxes = overlay) {
     const findings = detections.filter(knownObject);
-    drawCandidates(overlay, findings, label);
+    drawCandidates(boxes, findings, label);
     time.dataset.elapsedMs = String(elapsedMs);
     time.textContent = `${(elapsedMs / 1000).toFixed(3)} ${say('秒', 's')}`;
     clockNote.textContent = withinTarget
@@ -218,6 +285,27 @@ export function mountRideDemo(root, english) {
       ? say(`${findings.length}件の候補`, `${findings.length} candidate${findings.length === 1 ? '' : 's'}`)
       : say('このコマでは候補を確認できませんでした。', 'No candidates were confirmed in this frame.');
     const kinds = new Set(findings.map(({ kind }) => kind));
+    if (action) {
+      advice.textContent = say(...intersectionGuide(findings, action));
+      return;
+    }
+    if (sidewalk) {
+      advice.textContent = say(...sidewalkAdvice(findings));
+      return;
+    }
+    const signals = findings.filter(d => d.kind === 'signal');
+    if (signals.length && mode === 'bicycle' && !video) {
+      advice.textContent = say(...intersectionGuide(findings));
+      if (kinds.has('person')) advice.textContent += say('歩行者を優先します。', ' Yield to pedestrians.');
+      return;
+    }
+    if (kinds.has('bicycle')) {
+      advice.textContent = say(
+        '自転車との間隔と進路を確認。歩行者の通行を妨げないようにします。',
+        'Check the bicycle’s path and leave room. Keep clear of pedestrians.'
+      );
+      return;
+    }
     advice.textContent = kinds.has('person')
       ? say('歩行者の動きと進路を確認。通行を妨げそうなときは待ちます。', 'Check where people are moving. Wait if you would get in their way.')
       : kinds.has('signal')
@@ -241,7 +329,7 @@ export function mountRideDemo(root, english) {
         return true;
       });
     }
-    if (origin === target || reduceMotion.matches) {
+    if (action || origin === target || reduceMotion.matches) {
       showPosition(target);
       return Promise.resolve(true);
     }
@@ -262,6 +350,7 @@ export function mountRideDemo(root, english) {
   function stop() {
     ++token;
     clearTimeout(timer);
+    video?.video.pause();
     model.cancel();
   }
 
@@ -273,7 +362,8 @@ export function mountRideDemo(root, english) {
   }
 
   function sourceLabel() {
-    const caption = video ? videoName : say(...destinations[mode]);
+    const caption = video ? videoName : action ? say('車道での' + intersectionActions[action][0], intersectionActions[action][1] + ' on the road')
+      : sidewalk ? say('普通自転車が通行できる歩道', 'Sidewalk allowing bicycles') : say(...destinations[mode]);
     sceneLabel.textContent = caption;
     frame.setAttribute('aria-label', caption);
     sceneType.textContent = video ? say('実写動画', 'Real footage') : say('合成の一人称映像', 'Simulated first-person view');
@@ -286,6 +376,7 @@ export function mountRideDemo(root, english) {
     video?.dispose();
     video = undefined;
     videoName = undefined;
+    singleFrame = false;
   }
 
   function startOver() {
@@ -312,21 +403,80 @@ export function mountRideDemo(root, english) {
     updateControls();
   }
 
+  function reportSignalScan(quick) {
+    signalTime.dataset.elapsedMs = String(quick.elapsedMs);
+    signalTime.textContent = say(
+      `信号候補 ${quick.signals.length}件 · ${(quick.elapsedMs / 1000).toFixed(3)}秒`,
+      `Signal scan: ${quick.signals.length} · ${(quick.elapsedMs / 1000).toFixed(3)} s`,
+    );
+  }
+
+  async function replayVideo(run) {
+    const source = video;
+    resetReadout();
+    result.textContent = say('このコマを解析しています。', 'Analyzing this frame.');
+    list.replaceChildren();
+    advice.textContent = '';
+    const sample = document.createElement('canvas');
+    sample.width = frame.width;
+    sample.height = frame.height;
+    const sampleContext = sample.getContext('2d');
+    const previewContext = inspectedFrame.getContext('2d');
+    let pending;
+    let lastSample = -1;
+    let error;
+    drawCandidates(overlay, [], label);
+    status.textContent = say('実写を再生しながら解析中', 'Analyzing as real footage plays');
+
+    function inspectFrame({ progress: point, seconds }) {
+      if (run !== token || error) return;
+      showPosition(point);
+      if (pending || seconds - lastSample < 0.55) return;
+      lastSample = seconds;
+      sampleContext.drawImage(frame, 0, 0);
+      const quick = inspectRideSignals(sample);
+      pending = model.detect(sample).then((review) => {
+        if (run !== token || review.status !== 'done') return;
+        previewContext.drawImage(sample, 0, 0);
+        inspectedCaption.textContent = say(`解析したコマ · 映像の ${seconds.toFixed(2)} 秒地点`, `Analyzed frame · at ${seconds.toFixed(2)} s in the clip`);
+        inspected.hidden = false;
+        reportSignalScan(quick);
+        showFindings(review.detections, review.elapsedMs, review.withinTarget, inspectedOverlay);
+      }).catch((reason) => { error = reason; }).finally(() => { pending = undefined; });
+    }
+
+    const complete = await source.replay(frame, {
+      progress: position,
+      shouldContinue: () => run === token && !error,
+      onFrame: inspectFrame,
+    });
+    if (run !== token) return;
+    if (pending) {
+      status.textContent = say('最後に取り出したコマを解析中', 'Analyzing the last sampled frame');
+      await pending;
+    }
+    if (run !== token) return;
+    if (error) throw error;
+    if (!complete) {
+      pause();
+      return;
+    }
+    phase = 'finished';
+    status.textContent = say('実写デモが終了しました。', 'Real-footage demo complete.');
+    updateControls();
+  }
+
   async function analyzeNext(run, singleStep) {
     if (run !== token) return;
     try {
-      drawCandidates(overlay, [], label);
-      list.replaceChildren();
+      resetReadout();
       result.textContent = say('次のコマを確認しています。', 'Checking the next frame.');
       advice.textContent = '';
       status.textContent = say('前方を確認中', 'Scanning ahead');
-      if (!await animateTo(checkpoints[checkpoint], run) || run !== token) return;
+      const steps = sequence();
+      if (!await animateTo(steps[checkpoint], run) || run !== token) return;
       const quick = inspectRideSignals(frame);
-      signalTime.dataset.elapsedMs = String(quick.elapsedMs);
-      signalTime.textContent = say(
-        `信号候補 ${quick.signals.length}件 · ${(quick.elapsedMs / 1000).toFixed(3)}秒`,
-        `Signal scan: ${quick.signals.length} · ${(quick.elapsedMs / 1000).toFixed(3)} s`,
-      );
+      reportSignalScan(quick);
       if (quick.signals.length) {
         drawCandidates(overlay, quick.signals, label);
         result.textContent = say('信号の候補を表示中。人や車は解析中です。', 'Showing signal candidates while looking for people and vehicles.');
@@ -345,7 +495,10 @@ export function mountRideDemo(root, english) {
       showFindings(review.detections, review.elapsedMs, review.withinTarget);
       checkpoint += 1;
 
-      if (checkpoint === checkpoints.length) {
+      if (action && checkpoint < steps.length) {
+        phase = 'paused';
+        status.textContent = say('停止中。次の場面でも、同じ位置から信号を確認します。', 'Stopped. Check the next light from the same position.');
+      } else if (checkpoint === steps.length) {
         phase = 'finished';
         status.textContent = say('走行デモが終了しました。乗り物を変えて試せます。', 'Ride complete. Choose another mode to try it.');
       } else if (singleStep) {
@@ -363,6 +516,7 @@ export function mountRideDemo(root, english) {
 
   async function run(singleStep = false) {
     if (phase === 'finished') startOver();
+    singleFrame = singleStep;
     const current = ++token;
     phase = modelReady ? 'playing' : 'preparing';
     updateControls();
@@ -378,7 +532,15 @@ export function mountRideDemo(root, english) {
       if (current !== token) return;
       phase = 'playing';
       updateControls();
-      void analyzeNext(current, singleStep);
+      if (video && !singleStep) await replayVideo(current);
+      else {
+        if (video) {
+          inspected.hidden = true;
+          const upcoming = checkpoints.findIndex((point) => point > position + 0.005);
+          checkpoint = upcoming < 0 ? checkpoints.length - 1 : upcoming;
+        }
+        void analyzeNext(current, singleStep);
+      }
     } catch {
       if (current === token) failed();
     }
@@ -390,23 +552,66 @@ export function mountRideDemo(root, english) {
   });
   next.addEventListener('click', () => void run(true));
 
-  async function chooseVideo(load, name, play) {
+  inspectTime.addEventListener('click', async () => {
+    if (!video || !modelReady || seekBar.hidden || !seekTime.reportValidity()) return;
+    const seconds = seekTime.valueAsNumber;
+    const source = video;
+    stop();
+    const current = token;
+    phase = 'playing';
+    singleFrame = true;
+    resetReadout();
+    updateControls();
+    status.textContent = say('指定したコマを解析中', 'Checking the selected frame');
+    result.textContent = say('解析中です。', 'Checking…');
+    try {
+      const point = Math.min(1, seconds / source.drawableDuration);
+      await source.draw(frame, { progress: point });
+      if (current !== token) return;
+      showPosition(point);
+      const quick = inspectRideSignals(frame);
+      let review = await model.detect(frame);
+      while (review.status === 'busy' && current === token) {
+        await new Promise(resolve => setTimeout(resolve, 80));
+        if (current !== token) return;
+        review = await model.detect(frame);
+      }
+      if (current !== token) return;
+      if (review.status !== 'done') throw new Error('Frame could not be inspected');
+      reportSignalScan(quick);
+      showFindings(review.detections, review.elapsedMs, review.withinTarget);
+      phase = point >= 1 ? 'finished' : 'paused';
+      const at = source.video.currentTime.toFixed(2);
+      status.textContent = say('映像の ' + at + ' 秒地点を解析しました。', 'Checked the frame at ' + at + ' s.');
+      updateControls();
+    } catch {
+      if (current === token) failed();
+    }
+  });
+
+  async function chooseVideo(load, name, play, key = '') {
+    action = undefined;
+    sidewalk = false;
+    course.value = key;
     stop();
     clearVideo();
     const request = new AbortController();
     videoRequest = request;
     phase = 'idle';
+    resetReadout();
     updateControls();
     start.disabled = true;
     useSample.disabled = true;
     status.textContent = say('動画を端末内で開いています。', 'Opening the video on your device.');
     let source;
     try {
-      source = await openRideVideo(await load(), { signal: request.signal, end: 8 });
+      source = await openRideVideo(await load(), { signal: request.signal, end: key ? undefined : 8 });
       if (request.signal.aborted) { source.dispose(); return; }
       await source.draw(frame, { progress: 0 });
       if (request.signal.aborted) { source.dispose(); return; }
       video = source;
+      video.video.setAttribute('aria-label', name);
+      stage.insertBefore(video.video, overlay);
       videoName = name;
       sourceLabel();
       startOver();
@@ -414,6 +619,7 @@ export function mountRideDemo(root, english) {
     } catch {
       source?.dispose();
       if (request.signal.aborted) return;
+      course.value = 'city';
       sourceLabel();
       startOver();
       status.textContent = say('動画を読み込めませんでした。別のMP4動画などで試せます。', 'Could not read this video. Try a supported file, such as an MP4.');
@@ -432,17 +638,32 @@ export function mountRideDemo(root, english) {
     fileInput.value = '';
     if (file) void chooseVideo(() => file, say('手元の動画・冒頭8秒まで', 'Your road video · first 8 seconds'), false);
   });
-  useSample.addEventListener('click', () => void chooseVideo(async () => {
+  const street = () => chooseVideo(async () => {
     const parts = await Promise.all([import('./ride-sample-1.mjs'), import('./ride-sample-2.mjs'), import('./ride-sample-3.mjs')]);
     const bytes = atob(parts.map(({ default: chunk }) => chunk).join(''));
     return new Blob([Uint8Array.from(bytes, (character) => character.charCodeAt(0))], { type: 'video/mp4' });
-  }, say('愛知県長久手市・自転車からの実写', 'Nagakute, Aichi · Bicycle POV'), true));
+  }, say('愛知県長久手市・自転車からの実写', 'Nagakute, Aichi · Bicycle POV'), true, 'street');
+  useSample.addEventListener('click', () => void street());
+  course.addEventListener('change', () => {
+    const selected = course.value;
+    if (selected === 'street') return void street();
+    if (selected === 'path') {
+      return void chooseVideo(async () => {
+        const data = (await import('./ride-path.mjs')).default;
+        return new Blob([Uint8Array.from(atob(data), c => c.charCodeAt(0))], { type: 'video/mp4' });
+      }, say('長久手・道ですれ違う2場面', 'Nagakute · Two encounters'), true, 'path');
+    }
+    setMode(mode, selected);
+  });
   restoreDemo.addEventListener('click', () => setMode(mode));
 
-  function setMode(value) {
+  function setMode(value, selected = 'city') {
     if (!Object.prototype.hasOwnProperty.call(destinations, value)) return;
     mode = value;
     clearVideo();
+    course.value = selected;
+    action = Object.prototype.hasOwnProperty.call(intersectionActions, selected) ? selected : undefined;
+    sidewalk = selected === 'sidewalk';
     start.disabled = false;
     useSample.disabled = false;
     sourceLabel();
@@ -457,11 +678,15 @@ export function mountRideDemo(root, english) {
   return {
     setMode,
     suspend() {
-      if (phase === 'preparing' || phase === 'playing') pause();
+      if (videoRequest) setMode(mode);
+      else if (phase === 'preparing' || phase === 'playing') pause();
     },
     close() {
       stop();
       clearVideo();
+      action = undefined;
+      sidewalk = false;
+      course.value = 'city';
       start.disabled = false;
       useSample.disabled = false;
       sourceLabel();

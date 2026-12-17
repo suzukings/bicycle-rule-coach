@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122838">
-  <meta name="description" content="Learn Japan's traffic rules for bicycles, qualifying electric kick scooters, and qualifying powered wheelchairs. Explore simulated intersections and review footage on your device.">
+  <meta name="description" content="A cycling safety prototype for Japan. Live camera detection and spoken traffic rules aim to help prevent violations and crashes. No field testing or deployment.">
   <title>Bicycle Rule Coach</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=ride-demo-20261217">
+  <link rel="stylesheet" href="./style.css?v=camera-04">
   <link rel="stylesheet" href="./evidence.css">
 </head>
 <body>
@@ -28,7 +28,10 @@
     </div>
   </header>
   <main class="frame" data-view="demo">
-    <p class="safety"><strong>Stop somewhere safe before using the app.</strong> Use the demos and review tools before or after your trip.</p>
+    <section class="live-entry">
+      <a id="live-link" href="./live.html?lang=en">Try camera and voice guidance <span aria-hidden="true">→</span></a>
+      <p>Prototype. No operational use or on-road testing. Safety and accuracy are not guaranteed. Try while stopped. Do not rely on it on public roads. <a href="./safety.html#en">Safety and liability</a></p>
+    </section>
     <nav class="row navigation" aria-label="App views">
       <button type="button" class="selected" aria-pressed="true" data-page="demo">Ride demo</button>
       <button type="button" aria-pressed="false" data-page="learn">Rule demos</button>
@@ -49,8 +52,18 @@
     <noscript><p>Enable JavaScript to play the demos and use the camera. You can still read the traffic rules below.</p></noscript>
 
     <section id="demo" aria-label="Ride demo">
+      <a class="button" id="film-link" href="./training/index.html?lang=en"><span aria-hidden="true">▶</span> 3D cycling lesson · 6 scenes in 60 seconds</a>
       <div id="ride-demo"></div>
       <p class="ride-note sub">This prototype identifies candidates in footage. Use the demo for practice in a safe place, away from moving traffic.</p>
+      <details id="training-films" class="ride-more">
+        <summary>Watch safety lessons (external sites in Japanese)</summary>
+        <p class="sub">These links open separate lessons. The app does not analyze these videos.</p>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.police.pref.fukuoka.jp/doga/movie_new/movie_t.html">Fukuoka Police · Turn lanes, signals and sidewalks</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://jaf.or.jp/common/safety-drive/online-training/risk-prediction/bicycle/scene12">JAF · Someone walking ahead on the sidewalk</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://jaf.or.jp/common/safety-drive/online-training/risk-prediction/bicycle/scene73">JAF · Intersection without lights</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/movie.html">National Police Agency · Bicycle safety videos</a>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.nite.go.jp/jiko/chuikanki/poster/sonota/20260917.html">NITE · Powered wheelchair incidents</a>
+      </details>
       <details id="still-demo" class="ride-more">
         <summary>Explore still-frame detection and traffic scenarios</summary>
         <div id="detection-demo"></div>
@@ -268,7 +281,7 @@
       <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">Source (MIT)</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">Suggest an improvement on GitHub</a><a class="button" href="./privacy.html#en">Recording and privacy</a></div>
     </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=ride-demo-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=camera-04"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>

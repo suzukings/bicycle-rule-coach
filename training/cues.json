@@ -1,0 +1,86 @@
+[
+  [
+    0,
+    4,
+    "前に歩行者がいます。速度を落としましょう。",
+    "Someone is walking ahead. Slow down."
+  ],
+  [
+    4,
+    9,
+    "向こうから自転車です。追い越さずに待ちましょう。",
+    "A cyclist is coming. Wait behind the pedestrian."
+  ],
+  [
+    9,
+    13.7,
+    "赤信号です。停止線の手前で止まりましょう。",
+    "Red light. Stop before the line."
+  ],
+  [
+    13.7,
+    19.75,
+    "横断歩道に人がいます。渡り終わるまで待ちます。",
+    "Someone is crossing. Wait until they are across."
+  ],
+  [
+    19.75,
+    24,
+    "青信号でも、左右と周りの安全を確かめます。",
+    "Even on green, look both ways and check around you."
+  ],
+  [
+    24,
+    28,
+    "駅前の商店街は、人でいっぱいです。",
+    "The shopping street by the station is busy."
+  ],
+  [
+    28,
+    33,
+    "混んでいるときは、自転車を降りて押して歩きます。",
+    "In a crowd, get off and walk your bike."
+  ],
+  [
+    33,
+    36.8,
+    "歩道の中央から車道寄りを徐行します。",
+    "On this sidewalk, ride slowly on the half by the road."
+  ],
+  [
+    36.8,
+    41,
+    "歩行者の通行を妨げるときは、一時停止です。",
+    "Stop if you would get in a pedestrian’s way."
+  ],
+  [
+    41,
+    43.7,
+    "前から、自転車が来ます。",
+    "A cyclist is coming toward you."
+  ],
+  [
+    43.7,
+    48,
+    "すれ違うときは、十分に間を空けましょう。",
+    "Give each other plenty of space as you pass."
+  ],
+  [
+    48,
+    52,
+    "狭い道の先に、ふたりの歩行者がいます。",
+    "Two people are walking ahead on this narrow path."
+  ],
+  [
+    52,
+    57,
+    "十分な幅がないときは、手前で止まって待ちます。",
+    "If there is too little room, stop and wait well back."
+  ],
+  [
+    57,
+    60,
+    "誰もが安心して、道を使える社会へ。",
+    "Safer streets for everyone."
+  ]
+]

@@ -1,0 +1,3817 @@
+{
+  "chromium": "138.0.7204.0",
+  "backend": "wasm",
+  "setupMs": 1186.2,
+  "width": 1280,
+  "height": 720,
+  "duration": 60,
+  "frames": [
+    {
+      "seconds": 0.5,
+      "elapsedMs": 457.7,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6723,
+          "bbox": [
+            318,
+            132,
+            17,
+            31
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6052,
+          "bbox": [
+            450,
+            141,
+            26,
+            15
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            309,
+            125,
+            24,
+            73
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            339,
+            132,
+            10,
+            25
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "seconds": 1.5,
+      "elapsedMs": 261.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6503,
+          "bbox": [
+            305,
+            127,
+            15,
+            85
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            306,
+            124,
+            32,
+            92
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            342,
+            130,
+            14,
+            35
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "bike",
+          "bbox": [
+            342,
+            145,
+            14,
+            24
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 2.5,
+      "elapsedMs": 153,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7425,
+          "bbox": [
+            286,
+            121,
+            52,
+            127
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.641,
+          "bbox": [
+            345,
+            140,
+            20,
+            46
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            291,
+            116,
+            45,
+            135
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8206
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            346,
+            127,
+            22,
+            51
+          ],
+          "matchedIndex": 1,
+          "iou": 0.547
+        },
+        {
+          "label": "bike",
+          "bbox": [
+            347,
+            150,
+            22,
+            39
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 3.5,
+      "elapsedMs": 250.9,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8965,
+          "bbox": [
+            357,
+            124,
+            47,
+            107
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6759,
+          "bbox": [
+            546,
+            140,
+            33,
+            20
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6879,
+          "bbox": [
+            275,
+            111,
+            44,
+            165
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            276,
+            110,
+            54,
+            166
+          ],
+          "matchedIndex": 2,
+          "iou": 0.7772
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            362,
+            119,
+            41,
+            98
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7285
+        },
+        {
+          "label": "bike",
+          "bbox": [
+            364,
+            162,
+            40,
+            71
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        1
+      ]
+    },
+    {
+      "seconds": 4,
+      "elapsedMs": 163.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8545,
+          "bbox": [
+            377,
+            109,
+            72,
+            130
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6288,
+          "bbox": [
+            265,
+            114,
+            62,
+            137
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            269,
+            110,
+            53,
+            159
+          ],
+          "matchedIndex": 1,
+          "iou": 0.7517
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            381,
+            109,
+            64,
+            145
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8062
+        },
+        {
+          "label": "bike",
+          "bbox": [
+            381,
+            174,
+            68,
+            107
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 4.5,
+      "elapsedMs": 326.7,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9715,
+          "bbox": [
+            452,
+            91,
+            142,
+            208
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6896,
+          "bbox": [
+            541,
+            130,
+            33,
+            24
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6202,
+          "bbox": [
+            259,
+            117,
+            53,
+            126
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            261,
+            109,
+            50,
+            145
+          ],
+          "matchedIndex": 2,
+          "iou": 0.8259
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            459,
+            89,
+            123,
+            211
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8555
+        },
+        {
+          "label": "bike",
+          "bbox": [
+            431,
+            208,
+            182,
+            92
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        1
+      ]
+    },
+    {
+      "seconds": 4.9,
+      "elapsedMs": 312,
+      "detections": [],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            280,
+            108,
+            46,
+            137
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 5.25,
+      "elapsedMs": 381.9,
+      "detections": [],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            292,
+            112,
+            42,
+            127
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 6.5,
+      "elapsedMs": 369.4,
+      "detections": [],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            308,
+            121,
+            33,
+            102
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 8.5,
+      "elapsedMs": 376.2,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6388,
+          "bbox": [
+            312,
+            132,
+            26,
+            62
+          ]
+        }
+      ],
+      "scene": "river",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            312,
+            125,
+            25,
+            74
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8107
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 9.5,
+      "elapsedMs": 337.5,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.5915,
+          "bbox": [
+            335,
+            132,
+            31,
+            13
+          ]
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            213,
+            117,
+            17,
+            44
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "van",
+          "bbox": [
+            328,
+            120,
+            28,
+            24
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            304,
+            70,
+            6,
+            5
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 10.5,
+      "elapsedMs": 323.3,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.7672,
+          "bbox": [
+            337,
+            133,
+            37,
+            17
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6719,
+          "bbox": [
+            182,
+            117,
+            24,
+            55
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            284.5976,
+            55.4569,
+            33.1898,
+            14.0805
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            186,
+            114,
+            24,
+            68
+          ],
+          "matchedIndex": 1,
+          "iou": 0.594
+        },
+        {
+          "label": "van",
+          "bbox": [
+            334,
+            120,
+            34,
+            27
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            308,
+            60,
+            7,
+            7
+          ],
+          "matchedIndex": 2
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 11.5,
+      "elapsedMs": 353.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6822,
+          "bbox": [
+            137,
+            105,
+            41,
+            105
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            287.6234,
+            42.8981,
+            35.6482,
+            15.1235
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            140,
+            108,
+            38,
+            98
+          ],
+          "matchedIndex": 0,
+          "iou": 0.865
+        },
+        {
+          "label": "van",
+          "bbox": [
+            341,
+            117,
+            39,
+            31
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            313,
+            48,
+            7,
+            7
+          ],
+          "matchedIndex": 1
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 12.5,
+      "elapsedMs": 210.9,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9028,
+          "bbox": [
+            132,
+            93,
+            79,
+            130
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            285.3,
+            10.7,
+            42.9,
+            19.5
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            132,
+            83,
+            85,
+            138
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8506
+        },
+        {
+          "label": "crosscar",
+          "bbox": [
+            0,
+            104,
+            79,
+            51
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "van",
+          "bbox": [
+            346,
+            98,
+            43,
+            34
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            316,
+            18,
+            8,
+            8
+          ],
+          "matchedIndex": 1
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 13.5,
+      "elapsedMs": 347.3,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.5895,
+          "bbox": [
+            131,
+            92,
+            114,
+            56
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8242,
+          "bbox": [
+            245,
+            93,
+            56,
+            137
+          ]
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            239,
+            72,
+            61,
+            156
+          ],
+          "matchedIndex": 1,
+          "iou": 0.7605
+        },
+        {
+          "label": "crosscar",
+          "bbox": [
+            129,
+            93,
+            119,
+            53
+          ],
+          "matchedIndex": 0,
+          "iou": 0.9087
+        },
+        {
+          "label": "van",
+          "bbox": [
+            348,
+            86,
+            46,
+            36
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            318,
+            1,
+            8,
+            9
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 14.5,
+      "elapsedMs": 573.6,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7213,
+          "bbox": [
+            345,
+            98,
+            61,
+            143
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            285.4377,
+            22.7347,
+            41.7945,
+            18.9975
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            341,
+            97,
+            65,
+            153
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8771
+        },
+        {
+          "label": "crosscar",
+          "bbox": [
+            346,
+            118,
+            135,
+            49
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "van",
+          "bbox": [
+            346,
+            112,
+            28,
+            27
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            315,
+            29,
+            8,
+            9
+          ],
+          "matchedIndex": 1
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 15.5,
+      "elapsedMs": 545.8,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9769,
+          "bbox": [
+            419,
+            106,
+            81,
+            139
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.7725,
+          "bbox": [
+            504,
+            124,
+            121,
+            49
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6954,
+          "bbox": [
+            323,
+            127,
+            48,
+            29
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            257.2396,
+            28.7891,
+            45.4658,
+            20.6663
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            416,
+            102,
+            88,
+            146
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8763
+        },
+        {
+          "label": "crosscar",
+          "bbox": [
+            496,
+            125,
+            135,
+            45
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8302
+        },
+        {
+          "label": "van",
+          "bbox": [
+            321,
+            118,
+            45,
+            35
+          ],
+          "matchedIndex": 2,
+          "iou": 0.6047
+        },
+        {
+          "label": "red",
+          "bbox": [
+            290,
+            36,
+            8,
+            9
+          ],
+          "matchedIndex": 3
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 16.5,
+      "elapsedMs": 532.6,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.687,
+          "bbox": [
+            452,
+            110,
+            54,
+            122
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6674,
+          "bbox": [
+            377,
+            132,
+            39,
+            21
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.5891,
+          "bbox": [
+            265,
+            125,
+            48,
+            30
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            190.5269,
+            26.5794,
+            48.2212,
+            21.9188
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            458,
+            108,
+            50,
+            125
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8387
+        },
+        {
+          "label": "crosscar",
+          "bbox": [
+            556,
+            125,
+            84,
+            37
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "van",
+          "bbox": [
+            260,
+            119,
+            45,
+            35
+          ],
+          "matchedIndex": 2,
+          "iou": 0.6253
+        },
+        {
+          "label": "red",
+          "bbox": [
+            225,
+            35,
+            9,
+            9
+          ],
+          "matchedIndex": 3
+        }
+      ],
+      "unmatchedIndices": [
+        1
+      ]
+    },
+    {
+      "seconds": 18.5,
+      "elapsedMs": 416.4,
+      "detections": [
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            256.846,
+            47.394,
+            44.088,
+            20.04
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            319,
+            135,
+            45,
+            35
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            288,
+            55,
+            9,
+            8
+          ],
+          "matchedIndex": 0
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 19.7,
+      "elapsedMs": 527.5,
+      "detections": [
+        {
+          "kind": "signal",
+          "color": "red",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            289.3991,
+            75.4346,
+            38.1067,
+            17.3213
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            346,
+            160,
+            46,
+            35
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "red",
+          "bbox": [
+            316,
+            81,
+            8,
+            9
+          ],
+          "matchedIndex": 0
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 19.75,
+      "elapsedMs": 406.7,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.6274,
+          "bbox": [
+            351,
+            167,
+            52,
+            29
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            289.002,
+            75.81,
+            39.336,
+            16.688
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            347,
+            160,
+            45,
+            35
+          ],
+          "matchedIndex": 0,
+          "iou": 0.5933
+        },
+        {
+          "label": "green",
+          "bbox": [
+            293,
+            81,
+            8,
+            8
+          ],
+          "matchedIndex": 1
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 20.5,
+      "elapsedMs": 435,
+      "detections": [
+        {
+          "kind": "signal",
+          "score": 0.7767,
+          "bbox": [
+            303,
+            61,
+            28,
+            23
+          ],
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.7124,
+          "bbox": [
+            278,
+            159,
+            88,
+            34
+          ]
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            360,
+            148,
+            46,
+            35
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "green",
+          "bbox": [
+            306,
+            69,
+            8,
+            8
+          ],
+          "matchedIndex": 0
+        }
+      ],
+      "unmatchedIndices": [
+        1
+      ]
+    },
+    {
+      "seconds": 21.5,
+      "elapsedMs": 419.5,
+      "detections": [
+        {
+          "kind": "signal",
+          "score": 0.7635,
+          "bbox": [
+            398,
+            33,
+            33,
+            22
+          ],
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            462,
+            125,
+            53,
+            38
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "green",
+          "bbox": [
+            407,
+            42,
+            8,
+            9
+          ],
+          "matchedIndex": 0
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 22.8,
+      "elapsedMs": 297.6,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.6656,
+          "bbox": [
+            521,
+            124,
+            93,
+            36
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.5636,
+          "bbox": [
+            235,
+            126,
+            48,
+            29
+          ]
+        },
+        {
+          "kind": "signal",
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            159.0208,
+            25.7708,
+            46.8559,
+            18.4584
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "crosscar",
+          "bbox": [
+            525,
+            125,
+            93,
+            35
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8931
+        },
+        {
+          "label": "van",
+          "bbox": [
+            228,
+            119,
+            47,
+            35
+          ],
+          "matchedIndex": 1,
+          "iou": 0.5842
+        },
+        {
+          "label": "green",
+          "bbox": [
+            164,
+            31,
+            9,
+            9
+          ],
+          "matchedIndex": 2
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 23.5,
+      "elapsedMs": 283.7,
+      "detections": [
+        {
+          "kind": "signal",
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "bbox": [
+            243.5256,
+            30.7756,
+            43.0238,
+            16.9487
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
+        }
+      ],
+      "scene": "junction",
+      "reference": [
+        {
+          "label": "van",
+          "bbox": [
+            305,
+            118,
+            45,
+            36
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "green",
+          "bbox": [
+            248,
+            35,
+            9,
+            9
+          ],
+          "matchedIndex": 0
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 24.5,
+      "elapsedMs": 114.6,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7746,
+          "bbox": [
+            352,
+            180,
+            15,
+            33
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7573,
+          "bbox": [
+            378,
+            172,
+            22,
+            64
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6975,
+          "bbox": [
+            268,
+            163,
+            44,
+            136
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            267,
+            164,
+            44,
+            136
+          ],
+          "matchedIndex": 2,
+          "iou": 0.9419
+        },
+        {
+          "label": "shopper1",
+          "bbox": [
+            368,
+            168,
+            21,
+            71
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper2",
+          "bbox": [
+            407,
+            177,
+            21,
+            65
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper3",
+          "bbox": [
+            260,
+            174,
+            16,
+            48
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            358,
+            175,
+            12,
+            45
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "seconds": 25.5,
+      "elapsedMs": 104.6,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7387,
+          "bbox": [
+            381,
+            155,
+            25,
+            72
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6126,
+          "bbox": [
+            271,
+            157,
+            45,
+            112
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            273,
+            152,
+            42,
+            122
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8615
+        },
+        {
+          "label": "shopper1",
+          "bbox": [
+            386,
+            150,
+            29,
+            89
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper2",
+          "bbox": [
+            439,
+            163,
+            28,
+            81
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper3",
+          "bbox": [
+            249,
+            158,
+            20,
+            55
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            368,
+            159,
+            17,
+            51
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 26.5,
+      "elapsedMs": 108.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9615,
+          "bbox": [
+            451,
+            140,
+            56,
+            125
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.9306,
+          "bbox": [
+            382,
+            123,
+            60,
+            138
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8354,
+          "bbox": [
+            351,
+            140,
+            22,
+            54
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7277,
+          "bbox": [
+            247,
+            132,
+            40,
+            109
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6739,
+          "bbox": [
+            204,
+            140,
+            22,
+            60
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6586,
+          "bbox": [
+            328,
+            150,
+            11,
+            18
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            247,
+            132,
+            39,
+            114
+          ],
+          "matchedIndex": 3,
+          "iou": 0.9333
+        },
+        {
+          "label": "shopper1",
+          "bbox": [
+            388,
+            123,
+            49,
+            142
+          ],
+          "matchedIndex": 1,
+          "iou": 0.7978
+        },
+        {
+          "label": "shopper2",
+          "bbox": [
+            462,
+            143,
+            46,
+            125
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7562
+        },
+        {
+          "label": "shopper3",
+          "bbox": [
+            196,
+            137,
+            25,
+            75
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            350,
+            139,
+            23,
+            65
+          ],
+          "matchedIndex": 2,
+          "iou": 0.7946
+        }
+      ],
+      "unmatchedIndices": [
+        4,
+        5
+      ]
+    },
+    {
+      "seconds": 27.5,
+      "elapsedMs": 143.1,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9818,
+          "bbox": [
+            477,
+            93,
+            158,
+            206
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.806,
+          "bbox": [
+            237,
+            141,
+            40,
+            109
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7511,
+          "bbox": [
+            140,
+            136,
+            43,
+            110
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5609,
+          "bbox": [
+            318,
+            158,
+            13,
+            17
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            238,
+            135,
+            38,
+            124
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8402
+        },
+        {
+          "label": "shopper1",
+          "bbox": [
+            481,
+            95,
+            146,
+            205
+          ],
+          "matchedIndex": 0,
+          "iou": 0.911
+        },
+        {
+          "label": "shopper2",
+          "bbox": [
+            611,
+            192,
+            29,
+            101
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "shopper3",
+          "bbox": [
+            140,
+            137,
+            39,
+            117
+          ],
+          "matchedIndex": 2,
+          "iou": 0.8431
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            360,
+            140,
+            33,
+            95
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        3
+      ]
+    },
+    {
+      "seconds": 28.5,
+      "elapsedMs": 176.7,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9194,
+          "bbox": [
+            428,
+            142,
+            57,
+            132
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6351,
+          "bbox": [
+            52,
+            135,
+            91,
+            167
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6104,
+          "bbox": [
+            264,
+            142,
+            42,
+            100
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            266,
+            138,
+            36,
+            112
+          ],
+          "matchedIndex": 2,
+          "iou": 0.7772
+        },
+        {
+          "label": "shopper3",
+          "bbox": [
+            63,
+            133,
+            71,
+            167
+          ],
+          "matchedIndex": 1,
+          "iou": 0.7637
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            432,
+            138,
+            54,
+            142
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8536
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 29.5,
+      "elapsedMs": 139.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6677,
+          "bbox": [
+            360,
+            150,
+            13,
+            21
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6401,
+          "bbox": [
+            287,
+            132,
+            34,
+            94
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            286,
+            131,
+            34,
+            98
+          ],
+          "matchedIndex": 1,
+          "iou": 0.9054
+        },
+        {
+          "label": "shopper4",
+          "bbox": [
+            582,
+            120,
+            58,
+            176
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 30.5,
+      "elapsedMs": 191.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9248,
+          "bbox": [
+            271,
+            139,
+            30,
+            85
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            270,
+            138,
+            30,
+            91
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8757
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 31.5,
+      "elapsedMs": 179.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7475,
+          "bbox": [
+            255,
+            142,
+            26,
+            72
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            254,
+            142,
+            26,
+            74
+          ],
+          "matchedIndex": 0,
+          "iou": 0.9018
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 32.5,
+      "elapsedMs": 313.2,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.582,
+          "bbox": [
+            278,
+            139,
+            20,
+            49
+          ]
+        }
+      ],
+      "scene": "station",
+      "reference": [
+        {
+          "label": "shopper0",
+          "bbox": [
+            276,
+            135,
+            21,
+            62
+          ],
+          "matchedIndex": 0,
+          "iou": 0.6891
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 33.5,
+      "elapsedMs": 354.9,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6616,
+          "bbox": [
+            253,
+            146,
+            11,
+            31
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7235,
+          "bbox": [
+            294,
+            139,
+            10,
+            30
+          ]
+        },
+        {
+          "kind": "sign",
+          "cue": "round-blue",
+          "bbox": [
+            348,
+            71,
+            38,
+            39
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            294,
+            138,
+            11,
+            32
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8523
+        },
+        {
+          "label": "far",
+          "bbox": [
+            249,
+            135,
+            14,
+            45
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car2",
+          "bbox": [
+            341,
+            141,
+            17,
+            13
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car4",
+          "bbox": [
+            366,
+            134,
+            91,
+            64
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            347,
+            70,
+            39,
+            40
+          ],
+          "matchedIndex": 2,
+          "iou": 0.95
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 34.5,
+      "elapsedMs": 468.7,
+      "detections": [
+        {
+          "kind": "vehicle",
+          "score": 0.7766,
+          "bbox": [
+            420,
+            142,
+            75,
+            36
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.7086,
+          "bbox": [
+            493,
+            117,
+            146,
+            181
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7055,
+          "bbox": [
+            305,
+            136,
+            12,
+            38
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6231,
+          "bbox": [
+            258,
+            140,
+            13,
+            42
+          ]
+        },
+        {
+          "kind": "sign",
+          "cue": "round-blue",
+          "bbox": [
+            386,
+            37,
+            56,
+            58
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            305,
+            137,
+            13,
+            38
+          ],
+          "matchedIndex": 2,
+          "iou": 0.8775
+        },
+        {
+          "label": "far",
+          "bbox": [
+            258,
+            136,
+            15,
+            45
+          ],
+          "matchedIndex": 3,
+          "iou": 0.7747
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            494,
+            117,
+            146,
+            183
+          ],
+          "matchedIndex": 1,
+          "iou": 0.9757
+        },
+        {
+          "label": "car1",
+          "bbox": [
+            423,
+            144,
+            67,
+            33
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8189
+        },
+        {
+          "label": "car4",
+          "bbox": [
+            354,
+            137,
+            52,
+            41
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            385,
+            36,
+            57,
+            59
+          ],
+          "matchedIndex": 4,
+          "iou": 0.9658
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 35.5,
+      "elapsedMs": 290.6,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8412,
+          "bbox": [
+            345,
+            143,
+            16,
+            39
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.8008,
+          "bbox": [
+            427,
+            62,
+            188,
+            162
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7665,
+          "bbox": [
+            287,
+            143,
+            14,
+            38
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5531,
+          "bbox": [
+            327,
+            147,
+            11,
+            30
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            341,
+            136,
+            16,
+            47
+          ],
+          "matchedIndex": 0,
+          "iou": 0.5154
+        },
+        {
+          "label": "far",
+          "bbox": [
+            292,
+            136,
+            16,
+            45
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            431,
+            131,
+            144,
+            88
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car1",
+          "bbox": [
+            566,
+            146,
+            74,
+            59
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car2",
+          "bbox": [
+            417,
+            139,
+            25,
+            22
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car4",
+          "bbox": [
+            380,
+            138,
+            39,
+            31
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            493,
+            0,
+            80,
+            50
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "seconds": 36.5,
+      "elapsedMs": 430.1,
+      "detections": [],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            358,
+            128,
+            20,
+            63
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "far",
+          "bbox": [
+            309,
+            129,
+            16,
+            49
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            416,
+            131,
+            68,
+            49
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car2",
+          "bbox": [
+            479,
+            133,
+            28,
+            32
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car4",
+          "bbox": [
+            395,
+            134,
+            25,
+            25
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 37.5,
+      "elapsedMs": 318.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7748,
+          "bbox": [
+            314,
+            115,
+            28,
+            72
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6302,
+          "bbox": [
+            275,
+            124,
+            16,
+            39
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            317,
+            114,
+            25,
+            76
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8507
+        },
+        {
+          "label": "far",
+          "bbox": [
+            271,
+            117,
+            16,
+            47
+          ],
+          "matchedIndex": 1,
+          "iou": 0.5154
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            359,
+            120,
+            39,
+            32
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car2",
+          "bbox": [
+            457,
+            119,
+            89,
+            47
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car4",
+          "bbox": [
+            345,
+            122,
+            19,
+            20
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 38.5,
+      "elapsedMs": 130.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.5871,
+          "bbox": [
+            294,
+            114,
+            39,
+            94
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            294,
+            111,
+            31,
+            97
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7752
+        },
+        {
+          "label": "far",
+          "bbox": [
+            252,
+            117,
+            15,
+            43
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            335,
+            121,
+            20,
+            23
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car2",
+          "bbox": [
+            530,
+            113,
+            110,
+            72
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car3",
+          "bbox": [
+            526,
+            163,
+            114,
+            137
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 39.5,
+      "elapsedMs": 128.9,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8579,
+          "bbox": [
+            285,
+            120,
+            49,
+            121
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            291,
+            118,
+            40,
+            131
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7647
+        },
+        {
+          "label": "far",
+          "bbox": [
+            253,
+            130,
+            13,
+            40
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car0",
+          "bbox": [
+            320,
+            134,
+            19,
+            18
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car3",
+          "bbox": [
+            376,
+            140,
+            112,
+            61
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 40.5,
+      "elapsedMs": 214.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7501,
+          "bbox": [
+            288,
+            118,
+            58,
+            160
+          ]
+        }
+      ],
+      "scene": "avenue",
+      "reference": [
+        {
+          "label": "walker",
+          "bbox": [
+            291,
+            120,
+            54,
+            171
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8547
+        },
+        {
+          "label": "far",
+          "bbox": [
+            256,
+            136,
+            12,
+            37
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "car3",
+          "bbox": [
+            342,
+            144,
+            52,
+            32
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 41.5,
+      "elapsedMs": 386.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6626,
+          "bbox": [
+            262,
+            147,
+            16,
+            32
+          ]
+        }
+      ],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "rider",
+          "bbox": [
+            319,
+            131,
+            10,
+            24
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "jogger",
+          "bbox": [
+            263,
+            131,
+            16,
+            47
+          ],
+          "matchedIndex": 0,
+          "iou": 0.582
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            158,
+            63,
+            45,
+            43
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 42.5,
+      "elapsedMs": 349.2,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.6871,
+          "bbox": [
+            252,
+            136,
+            18,
+            45
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5562,
+          "bbox": [
+            323,
+            133,
+            16,
+            33
+          ]
+        }
+      ],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "bike",
+          "bbox": [
+            324,
+            144,
+            13,
+            24
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            324,
+            130,
+            13,
+            34
+          ],
+          "matchedIndex": 1,
+          "iou": 0.7108
+        },
+        {
+          "label": "jogger",
+          "bbox": [
+            259,
+            130,
+            18,
+            55
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            30,
+            42,
+            87,
+            38
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 43.5,
+      "elapsedMs": 276.5,
+      "detections": [],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "bike",
+          "bbox": [
+            336,
+            149,
+            19,
+            34
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            335,
+            128,
+            20,
+            46
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "jogger",
+          "bbox": [
+            258,
+            130,
+            20,
+            60
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 44.5,
+      "elapsedMs": 298.8,
+      "detections": [],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "bike",
+          "bbox": [
+            356,
+            157,
+            31,
+            56
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            354,
+            124,
+            33,
+            77
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "jogger",
+          "bbox": [
+            246,
+            130,
+            21,
+            61
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 45.5,
+      "elapsedMs": 305.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9509,
+          "bbox": [
+            395,
+            118,
+            72,
+            135
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.8048,
+          "bbox": [
+            381,
+            183,
+            89,
+            106
+          ]
+        }
+      ],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "bike",
+          "bbox": [
+            388,
+            181,
+            89,
+            119
+          ],
+          "matchedIndex": 1,
+          "iou": 0.767
+        },
+        {
+          "label": "rider",
+          "bbox": [
+            399,
+            113,
+            68,
+            150
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8547
+        },
+        {
+          "label": "jogger",
+          "bbox": [
+            214,
+            129,
+            21,
+            63
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 46.5,
+      "elapsedMs": 316.8,
+      "detections": [],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "jogger",
+          "bbox": [
+            236,
+            130,
+            18,
+            55
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 47.5,
+      "elapsedMs": 272.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.556,
+          "bbox": [
+            271,
+            135,
+            16,
+            39
+          ]
+        }
+      ],
+      "scene": "greenway",
+      "reference": [
+        {
+          "label": "jogger",
+          "bbox": [
+            269,
+            131,
+            16,
+            47
+          ],
+          "matchedIndex": 0,
+          "iou": 0.6578
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 48.5,
+      "elapsedMs": 372.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7303,
+          "bbox": [
+            312,
+            131,
+            12,
+            30
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8102,
+          "bbox": [
+            307,
+            129,
+            10,
+            29
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5807,
+          "bbox": [
+            297,
+            133,
+            8,
+            25
+          ]
+        },
+        {
+          "kind": "sign",
+          "cue": "round-blue",
+          "bbox": [
+            393,
+            64,
+            37,
+            38
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            315,
+            127,
+            10,
+            33
+          ],
+          "matchedIndex": 0,
+          "iou": 0.6084
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            301,
+            129,
+            10,
+            32
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            393,
+            63,
+            38,
+            40
+          ],
+          "matchedIndex": 3,
+          "iou": 0.925
+        }
+      ],
+      "unmatchedIndices": [
+        1,
+        2
+      ]
+    },
+    {
+      "seconds": 49.5,
+      "elapsedMs": 362.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.5795,
+          "bbox": [
+            313,
+            132,
+            14,
+            34
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6957,
+          "bbox": [
+            303,
+            130,
+            12,
+            33
+          ]
+        },
+        {
+          "kind": "sign",
+          "cue": "round-blue",
+          "bbox": [
+            439,
+            33,
+            54,
+            56
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            317,
+            127,
+            13,
+            37
+          ],
+          "matchedIndex": 0,
+          "iou": 0.5024
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            301,
+            129,
+            12,
+            37
+          ],
+          "matchedIndex": 1,
+          "iou": 0.6471
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            438,
+            32,
+            55,
+            58
+          ],
+          "matchedIndex": 2,
+          "iou": 0.948
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 50.5,
+      "elapsedMs": 470.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.5793,
+          "bbox": [
+            317,
+            133,
+            14,
+            41
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7165,
+          "bbox": [
+            300,
+            131,
+            17,
+            45
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            322,
+            127,
+            15,
+            46
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            302,
+            130,
+            15,
+            45
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8462
+        },
+        {
+          "label": "blue",
+          "bbox": [
+            551,
+            43,
+            71,
+            19
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 51.5,
+      "elapsedMs": 265.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8442,
+          "bbox": [
+            314,
+            129,
+            19,
+            53
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            326,
+            124,
+            19,
+            58
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            301,
+            128,
+            19,
+            58
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0
+      ]
+    },
+    {
+      "seconds": 52.5,
+      "elapsedMs": 324.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8448,
+          "bbox": [
+            309,
+            129,
+            22,
+            60
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6182,
+          "bbox": [
+            346,
+            135,
+            15,
+            47
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            328,
+            123,
+            23,
+            67
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            300,
+            127,
+            22,
+            67
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0,
+        1
+      ]
+    },
+    {
+      "seconds": 53.5,
+      "elapsedMs": 134.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.866,
+          "bbox": [
+            284,
+            131,
+            22,
+            67
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8585,
+          "bbox": [
+            309,
+            128,
+            25,
+            73
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8412,
+          "bbox": [
+            336,
+            129,
+            23,
+            68
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            326,
+            123,
+            25,
+            77
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            292,
+            128,
+            25,
+            76
+          ],
+          "matchedIndex": null
+        }
+      ],
+      "unmatchedIndices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "seconds": 54.5,
+      "elapsedMs": 168.7,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.979,
+          "bbox": [
+            274,
+            125,
+            36,
+            90
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            318,
+            119,
+            29,
+            97
+          ],
+          "matchedIndex": null
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            277,
+            125,
+            31,
+            97
+          ],
+          "matchedIndex": 0,
+          "iou": 0.8071
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 55.5,
+      "elapsedMs": 114.1,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.9493,
+          "bbox": [
+            271,
+            125,
+            47,
+            113
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6031,
+          "bbox": [
+            330,
+            124,
+            39,
+            109
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            325,
+            117,
+            36,
+            119
+          ],
+          "matchedIndex": 1,
+          "iou": 0.6554
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            274,
+            124,
+            38,
+            120
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7699
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 56.5,
+      "elapsedMs": 95.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8585,
+          "bbox": [
+            278,
+            127,
+            65,
+            138
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6335,
+          "bbox": [
+            349,
+            120,
+            55,
+            138
+          ]
+        }
+      ],
+      "scene": "alley",
+      "reference": [
+        {
+          "label": "neighbourA",
+          "bbox": [
+            349,
+            115,
+            49,
+            151
+          ],
+          "matchedIndex": 1,
+          "iou": 0.8219
+        },
+        {
+          "label": "neighbourB",
+          "bbox": [
+            283,
+            124,
+            49,
+            152
+          ],
+          "matchedIndex": 0,
+          "iou": 0.7003
+        }
+      ],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 57.5,
+      "elapsedMs": 330,
+      "detections": [],
+      "scene": "credits",
+      "reference": [],
+      "unmatchedIndices": []
+    },
+    {
+      "seconds": 59.5,
+      "elapsedMs": 304.3,
+      "detections": [],
+      "scene": "credits",
+      "reference": [],
+      "unmatchedIndices": []
+    }
+  ],
+  "videoStream": {
+    "r_frame_rate": "20/1",
+    "duration": "60.000000",
+    "nb_frames": "1200"
+  },
+  "analysisSize": [
+    640,
+    360
+  ],
+  "timingMs": {
+    "n": 58,
+    "within1000ms": 58,
+    "min": 95.4,
+    "median": 312.6,
+    "p95": 532.6,
+    "max": 573.6
+  },
+  "videoSha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb",
+  "codeSha256": {
+    "training/frame.mjs": "ca82f7b859bf89c81f441adfeee061f45a99a275a3e50066094d1210c296b2ae",
+    "src/ride-detection.mjs": "85f6ced680f9f5f555daa16d6c377bd5705889651591c76df465784541a6092a",
+    "src/vision.mjs": "8de14cdd08586364e508f351330534a0aa986801667df3cb9a4fd42894d82c20",
+    "src/road-evidence.mjs": "abcc93fa1a532d96456a28d6c4a3f3e27f6501d966610aa81d7004f91ae45b69",
+    "src/signal-review-adapter.mjs": "9f0998bab37724921f79d8a10aa5c1c52ed8b88036672ff81c0a47bc45275d17",
+    "src/ride-video.mjs": "35f8dd963bc6e6941debba60c2291c1abde3a44bcc63db00e0a6641247f9daad"
+  },
+  "summary": {
+    "overall": {
+      "pedestrian": {
+        "hits": 48,
+        "total": 87
+      },
+      "rider": {
+        "hits": 6,
+        "total": 11
+      },
+      "bicycle": {
+        "hits": 1,
+        "total": 9
+      },
+      "vehicle": {
+        "hits": 9,
+        "total": 42
+      },
+      "red": {
+        "hits": 8,
+        "total": 10
+      },
+      "green": {
+        "hits": 5,
+        "total": 5
+      },
+      "sign": {
+        "hits": 4,
+        "total": 8
+      }
+    },
+    "byScene": {
+      "river": {
+        "frames": 10,
+        "matched": {
+          "pedestrian": {
+            "hits": 5,
+            "total": 10
+          },
+          "rider": {
+            "hits": 4,
+            "total": 6
+          },
+          "bicycle": {
+            "hits": 0,
+            "total": 5
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 5,
+          "rider": 4
+        },
+        "framesWithAll": {
+          "pedestrian": 5,
+          "rider": 4
+        }
+      },
+      "junction": {
+        "frames": 15,
+        "matched": {
+          "pedestrian": {
+            "hits": 7,
+            "total": 8
+          },
+          "vehicle": {
+            "hits": 7,
+            "total": 21
+          },
+          "red": {
+            "hits": 8,
+            "total": 10
+          },
+          "green": {
+            "hits": 5,
+            "total": 5
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 7,
+          "red": 8,
+          "vehicle": 5,
+          "green": 5
+        },
+        "framesWithAll": {
+          "pedestrian": 7,
+          "red": 8,
+          "vehicle": 3,
+          "green": 5
+        }
+      },
+      "station": {
+        "frames": 9,
+        "matched": {
+          "pedestrian": {
+            "hits": 16,
+            "total": 28
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 9
+        },
+        "framesWithAll": {
+          "pedestrian": 4
+        }
+      },
+      "avenue": {
+        "frames": 8,
+        "matched": {
+          "pedestrian": {
+            "hits": 9,
+            "total": 16
+          },
+          "vehicle": {
+            "hits": 2,
+            "total": 21
+          },
+          "sign": {
+            "hits": 2,
+            "total": 3
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 7,
+          "sign": 2,
+          "vehicle": 1
+        },
+        "framesWithAll": {
+          "sign": 2,
+          "pedestrian": 2
+        }
+      },
+      "greenway": {
+        "frames": 7,
+        "matched": {
+          "rider": {
+            "hits": 2,
+            "total": 5
+          },
+          "pedestrian": {
+            "hits": 2,
+            "total": 7
+          },
+          "sign": {
+            "hits": 0,
+            "total": 2
+          },
+          "bicycle": {
+            "hits": 1,
+            "total": 4
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 2,
+          "rider": 2,
+          "bicycle": 1
+        },
+        "framesWithAll": {
+          "pedestrian": 2,
+          "rider": 2,
+          "bicycle": 1
+        }
+      },
+      "alley": {
+        "frames": 9,
+        "matched": {
+          "pedestrian": {
+            "hits": 9,
+            "total": 18
+          },
+          "sign": {
+            "hits": 2,
+            "total": 3
+          }
+        },
+        "framesWithAny": {
+          "pedestrian": 6,
+          "sign": 2
+        },
+        "framesWithAll": {
+          "sign": 2,
+          "pedestrian": 3
+        }
+      },
+      "credits": {
+        "frames": 2,
+        "matched": {},
+        "framesWithAny": {},
+        "framesWithAll": {}
+      }
+    }
+  }
+}

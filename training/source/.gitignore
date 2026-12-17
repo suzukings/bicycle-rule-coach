@@ -1,0 +1,13 @@
+build/
+original/
+__pycache__/
+render
+*.bin
+clips.txt
+*.wav
+*.mp4
+*.blend*
+chapters.json
+cues.json
+ids
+.venv/

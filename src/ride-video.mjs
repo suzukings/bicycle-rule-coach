@@ -51,7 +51,7 @@ function timelineEnd(video) {
   return Number.isFinite(end) ? end : 0;
 }
 
-function playThrough(video, target, draw, shouldContinue, signal) {
+function playThrough(video, target, draw, shouldContinue, signal, requirePlayback = false) {
   return new Promise((resolve, reject) => {
     if (!shouldContinue() || signal.aborted || document.hidden) {
       resolve(false);
@@ -101,8 +101,10 @@ function playThrough(video, target, draw, shouldContinue, signal) {
     document.addEventListener('visibilitychange', check);
     signal.addEventListener('abort', check);
     try {
-      Promise.resolve(video.play()).catch((error) => finish(error?.name === 'NotAllowedError',
-        error?.name === 'NotAllowedError' ? null : error));
+      Promise.resolve(video.play()).catch((error) => {
+        if (error?.name === 'NotAllowedError' && !requirePlayback) finish(true);
+        else finish(false, error);
+      });
       animation = requestAnimationFrame(frame);
     } catch (error) {
       finish(false, error);
@@ -228,7 +230,32 @@ export async function openRideVideo(fileOrUrl, { signal, start = 0, end } = {}) 
         return true;
       });
     }
-    return { advance, draw, dispose, duration };
+    function replay(canvas, { progress = 0, shouldContinue = () => true, onFrame = () => {} } = {}) {
+      return queue(async () => {
+        if (!shouldContinue()) return false;
+        const paint = painter(canvas);
+        function emit() {
+          paint();
+          const seconds = video.currentTime;
+          const normalized = Math.min(1, Math.max(0, (seconds - first) / (drawableEnd - first)));
+          onFrame({ progress: normalized, seconds });
+        }
+        await seek(position(progress));
+        if (!shouldContinue()) return false;
+        emit();
+        if (video.currentTime >= drawableEnd) return true;
+        if (!await playThrough(video, drawableEnd, emit, shouldContinue, lifetime.signal, true)) return false;
+        if (!shouldContinue()) return false;
+        await seek(drawableEnd);
+        if (!shouldContinue()) return false;
+        emit();
+        return true;
+      }).catch((error) => {
+        if (error?.name === 'AbortError' && lifetime.signal.aborted) return false;
+        throw error;
+      });
+    }
+    return { advance, draw, replay, dispose, duration, drawableDuration: drawableEnd - first, video };
   } catch (error) {
     dispose();
     throw error;

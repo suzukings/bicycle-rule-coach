@@ -10,7 +10,7 @@ import { recordingLightSupported, setRecordingLight, hasLowLight } from './recor
 import { canCompressClip, compressClip } from './clip-compression.mjs';
 import { mountDetectionDemo } from './detection-demo.mjs';
 import { mountUseCases } from './demo-use-cases.mjs';
-import { mountRideDemo } from './ride-demo.mjs?v=ride-demo-20261217';
+import { mountRideDemo } from './ride-demo.mjs?v=ride-demo-20261217-r3';
 
 const $ = (id) => document.getElementById(id);
 const english = document.documentElement.lang === 'en';
@@ -118,6 +118,8 @@ function profileAppliesToRecording() {
 }
 
 function renderProfile() {
+  const live = $('live-link');
+  if (live) live.href = './live.html?lang=' + (english ? 'en' : 'ja') + '&mode=' + profileKey;
   profile = localizedProfile(profileKey, lessonContext);
   scenarios = english ? profile.scenarios.map((scene) => englishScene(scene, profileKey, lessonContext)) : profile.scenarios;
   const bicycle = profileKey === 'bicycle';
@@ -961,6 +963,8 @@ window.addEventListener('pagehide', pausePage);
 renderProfile();
 renderCapture();
 renderClip();
+
+if (location.hash === '#capture') selectPage('capture');
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => {
