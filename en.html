@@ -130,6 +130,8 @@
         </article>
         <article class="panel readout">
           <h3>Recording settings</h3>
+          <label class="check"><input type="checkbox" id="phone-light"> <span>Use the phone light while recording</span></label>
+          <p class="sub" id="phone-light-status" role="status">On supported devices, the light turns on when recording starts. Set this while stopped and use the vehicle’s headlight at night.</p>
           <p id="record-status" role="status">Check the camera angle while stopped. The preview and analysis pause during recording.</p>
           <p class="box">Target: 640 × 360 at 15 fps. The app records forward video until you stop recording or leave this view. It records video without audio or location data.</p>
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">Open Google Maps while stopped ↗</a>
@@ -227,7 +229,7 @@
       <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">Ministry of Land, Infrastructure, Transport and Tourism guide to bicycle travel</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">Tokyo Metropolitan Police cycling rules</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">National Police Agency cycling portal</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">Road Traffic Act Enforcement Order</a></p>
     </details>
   </main>
-  <script type="module" src="./src/app.mjs?v=bilingual-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=night-crossing-20261217"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>
