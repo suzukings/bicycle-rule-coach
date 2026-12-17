@@ -245,3 +245,37 @@ body.sim #stage {grid-template-areas:"tools" "view" "drive" "guide";grid-templat
  body.sim #drive {padding-block:5px}
  body.sim #drive button {font-size:15px}
 }
+
+/* Keep the controls outside the safety demo. The camera shield is opaque. */
+#boot {position:fixed;inset:auto 0 0;padding:14px;background:#102a36;color:white;text-align:center;z-index:5}
+#street {min-width:0;margin:0;min-height:44px;color:white;background:#183c49;border-color:#648290;flex:1;max-width:270px;font-size:16px}
+#street option {background:#102a36}
+#risk:not(:empty) {color:#a4f0e7;font-size:clamp(15px,1.45vw,19px);font-weight:700;margin:0 auto 5px}
+#risk[data-level=warning] {color:#ffdc86}
+#risk[data-level=alert] {color:#ffb6aa}
+#risk[data-level=alert] + p {color:#fff5f2}
+#install {margin-bottom:14px}
+#install p {margin:10px 0}
+#storage {font-weight:680;color:#00665d}
+.confirm {display:flex;align-items:center;gap:9px;margin:16px 0;cursor:pointer}
+.confirm input {width:24px;height:24px;accent-color:var(--teal);flex-shrink:0}
+#shield {position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:15px;background:#030b10;color:#b3c1c4}
+#shield strong {font-size:clamp(18px,3vw,28px);margin-bottom:6px}
+body.shielded .guidance {display:none}
+body.shielded #stage {grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "view"}
+body.shielded .view :is(#feed,#boxes) {opacity:0}
+body.shielded #status {color:#b3c1c4}
+body.sim #guidance {flex:0 1 auto;font-weight:650}
+@media(max-width:470px),(max-height:520px){
+ body.sim .tools {gap:5px}
+ body.sim #guidance {max-width:29%;font-size:13px}
+ body.sim #street {font-size:16px;padding:5px}
+ body.sim #risk:not(:empty){font-size:14px;margin-bottom:2px}
+ body.demo #advice {min-height:0}
+ body.sim .guidance {overflow-y:auto}
+}
+@media(max-width:370px) and (min-height:481px){
+ body.sim #stage {grid-template-rows:auto min(56.25vw,33vh) auto minmax(0,auto)}
+ body.sim #status {font-size:12px}
+ body.sim .details {min-height:0}
+}
