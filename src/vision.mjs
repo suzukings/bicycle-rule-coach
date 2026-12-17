@@ -1,92 +1,8 @@
 import { findBlueSignCandidates } from './road-evidence.mjs';
 import { reviewSignalCandidates, reviewSignalCrop, reviewSignalFrame } from './signal-review-adapter.mjs';
 
-const scripts = [
-  {
-    global: 'tf',
-    ready: (library) => typeof library?.ready === 'function',
-    url: 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js',
-    integrity: 'sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre',
-  },
-  {
-    global: 'cocoSsd',
-    ready: (library) => typeof library?.load === 'function',
-    url: 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js',
-    integrity: 'sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl',
-  },
-];
-
-const modelUrl = 'https://storage.googleapis.com/tfjs-models/savedmodel/ssdlite_mobilenet_v2/model.json';
-const wasmPath = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/';
-
-// On CPU-only devices the JS kernels can block the player for several seconds.
-// Keep the existing GPU path and fall back to JS if WASM cannot initialize.
-async function accelerateCPU() {
-  const tf = globalThis.tf;
-  if (tf.getBackend() !== 'cpu' || typeof WebAssembly === 'undefined') return;
-  try {
-    await loadScript({
-      global: 'tf',
-      ready: library => typeof library?.wasm?.setWasmPaths === 'function',
-      url: wasmPath + 'tf-backend-wasm.min.js',
-      integrity: 'sha384-8zJmraBl5B7v26aoZux6x4HhlWKyW2wD1RVC4LUkQxHS99ATPEvmsTL6D44t0Acv',
-    });
-    tf.wasm.setWasmPaths(wasmPath);
-    if (await tf.setBackend('wasm')) return;
-  } catch {
-    // The optional binary can be blocked by network policy or an old browser.
-  }
-  await tf.setBackend('cpu');
-}
-const minimumScores = { person: 0.55, bicycle: 0.55, vehicle: 0.55, signal: 0.65 };
-const kinds = new Map([
-  ['person', 'person'], ['bicycle', 'bicycle'], ['car', 'vehicle'], ['truck', 'vehicle'],
-  ['bus', 'vehicle'], ['motorcycle', 'vehicle'], ['traffic light', 'signal'],
-]);
-const colors = ['unknown', 'red', 'yellow', 'green'];
-let libraryLoad;
-
-function loadScript({ global, ready, url, integrity }) {
-  if (ready(globalThis[global])) return Promise.resolve();
-
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    const timer = setTimeout(() => finish(false), 20000);
-
-    function finish(loaded) {
-      clearTimeout(timer);
-      script.onload = null;
-      script.onerror = null;
-      if (loaded && ready(globalThis[global])) {
-        resolve();
-      } else {
-        script.remove();
-        reject(new Error(`${global} の読み込みに失敗しました`));
-      }
-    }
-
-    script.crossOrigin = 'anonymous';
-    script.integrity = integrity;
-    script.onload = () => finish(true);
-    script.onerror = () => finish(false);
-    script.src = url;
-    document.head.append(script);
-  });
-}
-
-function loadLibraries() {
-  if (!libraryLoad) {
-    libraryLoad = loadScript(scripts[0])
-      .then(() => globalThis.tf.ready())
-      .then(accelerateCPU)
-      .then(() => loadScript(scripts[1]))
-      .catch((error) => {
-        libraryLoad = null;
-        throw error;
-      });
-  }
-  return libraryLoad;
-}
+import {openObjects} from './objects.mjs';
+const colors = ['unknown','red','yellow','green'];
 
 function lampPixel(red, green, blue, alpha) {
   if (alpha < 240) return 0;
@@ -176,14 +92,11 @@ function overlapWithSmallerBox(first, second) {
   return width * height / Math.min(aw * ah, bw * bh);
 }
 
-export async function createDetector() {
-  await loadLibraries();
-  const frame = document.createElement('canvas');
-  const context = frame.getContext('2d', { willReadFrequently: true });
-  if (!context) throw new Error('画像の解析を開始できませんでした');
-  const model = await globalThis.cocoSsd.load({ base: 'lite_mobilenet_v2', modelUrl });
-  const near = document.createElement('canvas');
-  const nearContext = near.getContext('2d');
+export async function createDetector({eco=true}={}) {
+  const scratch = document.createElement('canvas');
+  const scratchCtx = scratch.getContext('2d', { willReadFrequently: true });
+  if (!scratchCtx) throw new Error('画像の解析を開始できませんでした');
+  const model = await openObjects(eco);
   let activeAnalysis;
   let closed = false;
 
@@ -195,52 +108,22 @@ export async function createDetector() {
     const scale = Math.min(1, 640 / Math.max(width, height));
     const frameWidth = Math.max(1, Math.round(width * scale));
     const frameHeight = Math.max(1, Math.round(height * scale));
-    if (frame.width !== frameWidth) frame.width = frameWidth;
-    if (frame.height !== frameHeight) frame.height = frameHeight;
-    context.drawImage(source, 0, 0, frame.width, frame.height);
-
-    const start = performance.now();
-    const predictions = await model.detect(frame, 30, minimumScores.person);
-    if (closed) return [];
-
-    // Check the entire view first. With spare compute, look for smaller
-    // people and cycles on the near left and around the left third of the
-    // view. Skip these optional passes on slow / data-saving devices.
-    if (nearContext && frameWidth >= 360 && frameWidth > frameHeight &&
-        !globalThis.navigator?.connection?.saveData) {
-      const half = Math.round(frameWidth / 2);
-      const side = Math.min(Math.round(frameWidth / 3), frameHeight);
-      const regions = [
-        [0, half, Math.min(frameHeight, Math.round(half * 5 / 6))],
-        [Math.round(frameWidth / 3 - side / 2), side, side],
-      ];
-      for (const [left, w, h] of regions) {
-        const nearby = predictions.some(p => ['person', 'bicycle'].includes(p.class)
-          && p.bbox[0] < frameWidth / 2 && p.bbox[3] >= frameHeight / 5);
-        if (nearby || performance.now() - start >= 380) break;
-        const top = frameHeight - h;
-        near.width = w;
-        near.height = h;
-        nearContext.drawImage(frame, left, top, w, h, 0, 0, w, h);
-        let closer;
-        try {
-          closer = await model.detect(near, 15, minimumScores.person);
-        } catch {
-          // Keep the full-frame result if an optional crop cannot run.
-          break;
-        }
-        if (closed) return [];
-        for (const {bbox, score, class: name} of closer) {
-          if (!['person', 'bicycle'].includes(name)) continue;
-          const clipped = cropBounds(bbox, near);
-          if (!clipped) continue;
-          clipped[0] += left;
-          clipped[1] += top;
-          if (predictions.some(p => p.class === name && overlapWithSmallerBox(p.bbox, clipped) >= 0.5)) continue;
-          predictions.push({class: name, score, bbox: clipped});
-        }
-      }
+    // A caller-owned frozen analysis canvas is already at model resolution.
+    // Video and WebGL sources still get an immutable 2D copy.
+    const direct=width===frameWidth && height===frameHeight && source.getContext?.('2d');
+    const context=direct||scratchCtx, frame=direct?source:scratch;
+    if(!direct){
+      if(frame.width!==frameWidth)frame.width=frameWidth;
+      if(frame.height!==frameHeight)frame.height=frameHeight;
+      context.drawImage(source,0,0,frame.width,frame.height);
     }
+    const inference=model.detect(frame);
+    // Run the independent sign and light scanners while the worker is busy.
+    const imageData=context.getImageData(0,0,frame.width,frame.height);
+    const observedSignals=reviewSignalFrame(imageData);
+    const signBoxes=findBlueSignCandidates(imageData);
+    const predictions=await inference;
+    if(closed)return [];
 
     const scaleX = width / frame.width;
     const scaleY = height / frame.height;
@@ -248,8 +131,7 @@ export async function createDetector() {
     const detections = [];
     const signalHeads = [];
     for (const prediction of predictions) {
-      const kind = kinds.get(prediction.class);
-      if (!kind || prediction.score < minimumScores[kind]) continue;
+      const kind = prediction.kind;
       const box = cropBounds(prediction.bbox, frame);
       if (!box) continue;
 
@@ -264,8 +146,7 @@ export async function createDetector() {
       detections.push(result);
     }
 
-    const imageData = context.getImageData(0, 0, frame.width, frame.height);
-    for (const observed of reviewSignalFrame(imageData)) {
+    for (const observed of observedSignals) {
       const box = cropBounds(observed.bbox, frame);
       if (!box) continue;
       const bbox = toSourceBox(box);
@@ -297,7 +178,7 @@ export async function createDetector() {
       for (const signal of signalHeads) signal.signalContext = signalContext;
     }
 
-    const signBoxes = findBlueSignCandidates(imageData);
+
     for (const { x, y, width: boxWidth, height: boxHeight } of signBoxes) {
       detections.push({ kind: 'sign', cue: 'round-blue', bbox: toSourceBox([x, y, boxWidth, boxHeight]) });
     }
@@ -305,6 +186,7 @@ export async function createDetector() {
   }
 
   return {
+    backend:model.backend,
     async detect(source) {
       if (closed) return [];
       if (activeAnalysis) return activeAnalysis;
@@ -318,11 +200,7 @@ export async function createDetector() {
     dispose() {
       if (closed) return;
       closed = true;
-      if (activeAnalysis) {
-        void activeAnalysis.then(() => model.dispose(), () => model.dispose());
-      } else {
-        model.dispose();
-      }
+      model.dispose();
     },
   };
 }

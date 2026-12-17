@@ -91,5 +91,5 @@ export function createRideDetection({ createDetector = loadRideDetector, now = (
     }
   }
 
-  return { prepare, detect, cancel, dispose };
+  return { prepare, detect, cancel, dispose, get backend(){return detector?.backend;} };
 }

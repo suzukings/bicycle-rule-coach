@@ -79,8 +79,13 @@ function speak(phrase, status) {
   utterance.rate = 0.9;
   const languageMatch = english ? /^en([_-]|$)/i : /^ja([_-]|$)/i;
   const matchingVoices = window.speechSynthesis.getVoices().filter((item) => languageMatch.test(item.lang));
-  const voice = matchingVoices.find((item) => item.localService) || matchingVoices[0];
-  if (voice) utterance.voice = voice;
+  const voice = matchingVoices.find((item) => item.localService);
+  if (!voice) {
+    speaking=undefined;
+    status.textContent=pick('端末内で使える音声がありません。','No offline voice available.');
+    return;
+  }
+  utterance.voice=voice;
   utterance.onend = () => {
     if (speaking === utterance) speaking = undefined;
   };
