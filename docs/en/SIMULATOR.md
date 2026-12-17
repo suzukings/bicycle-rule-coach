@@ -1,4 +1,4 @@
-# Interactive traffic support demo · v0.5.1
+# Interactive traffic support demo · v0.5.1-r2
 
 [Open the simulator](../../live.html?lang=en) · [日本語](../ja/SIMULATOR.md)
 
@@ -11,7 +11,7 @@ Compare pedestrians and bikes on the riverbank and greenway, signals and crossin
 
 ## What the detector sees
 
-WebGL renders an original virtual town. The camera moves along a short path and stops at the end. You control motion and viewing direction. Characters and vehicles have their own finite motion tracks. These locations do not provide real-world navigation or free steering. Each mode changes eye level, pace and the visible controls.
+WebGL renders an original virtual town. If WebGL cannot start, Lite 3D draws the same geometry on the CPU with a lower frame rate and simplified lighting. The same controls and detector apply. Rendering differences can affect the predictions. The prerecorded sample in Help is a separate option. The camera moves along a short path and stops at the end. You control motion and viewing direction. Characters and vehicles have their own finite motion tracks. These locations do not provide real-world navigation or free steering. Each mode changes eye level, pace and the visible controls.
 
 The detector processes pixels using the camera analysis path. It receives no object names, world positions or timed answers from the map. The timing measures a single analysis. Objects can move while a frame is processed. The comparison freezes the exact image used for detection. Speech requires repeated observations. Analyses over one second old are discarded.
 
@@ -28,3 +28,18 @@ Stay parked. Secure the rear camera facing forward and confirm you are stopped. 
 Help contains the original 60-second film and a 57-second analysis clip. All guidance is prerecorded locally. The hosted version contacts its host for installation and updates. Browser and OS update checks are outside the app’s control. No camera feed or recognition result is uploaded.
 
 The prototype cannot establish permission to ride, safety or effectiveness. [Limitations](DETECTION.md) · [Disclaimer](../../safety.html#en)
+
+
+## Browser checks
+
+Chrome for Testing 159 ran the three travel modes across all six streets with and without WebGL. WebKit 26.5 on Linux ran three combinations in each configuration, covering the riverbank, intersection and station. These tests check scene rendering and inference. They do not establish recall or accuracy. Physical iPhones and Android devices, Safari, Edge and actual traffic remain untested.
+
+Allow about 75 MB for initial setup. If you still see an earlier version, close and reopen online and check for v0.5.1-r2. If site storage is blocked, offline startup cannot be assured. On desktop, the standalone HTML file can also be opened locally.
+
+```sh
+node --test test/*.test.mjs
+ALL_MAPS=1 SMOKE_ONLY=1 TEST_LANG=ja node qa/map-check.cjs
+NO_WEBGL=1 ALL_MAPS=1 SMOKE_ONLY=1 TEST_LANG=en node qa/map-check.cjs
+WEBKIT=1 TEST_LANG=ja node qa/map-check.cjs
+WEBKIT=1 NO_WEBGL=1 TEST_LANG=en node qa/map-check.cjs
+```
