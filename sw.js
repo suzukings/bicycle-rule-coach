@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-18-local-051`;
+const cacheName = `${cachePrefix}2026-12-18-local-051r2`;
 
 // Atomic application snapshot. Only bundled assets enter this cache.
 const shellPaths = [
@@ -9,7 +9,7 @@ const shellPaths = [
   'runtime/weights0-051.js','runtime/weights1-051.js',
   'src/action-guide.mjs','src/clip-voice-ja.mjs','src/objects.mjs',
   'index.html',
-  'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs', 'src/clip-voice-en.mjs', 'src/clip-audio.mjs', 'src/simulator.mjs', 'training/maps/bicycle.jpg', 'training/maps/scooter.jpg', 'training/maps/wheelchair.jpg',
+  'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs', 'src/clip-voice-en.mjs', 'src/clip-audio.mjs', 'src/simulator.mjs', 'src/software-map.mjs', 'training/maps/bicycle.jpg', 'training/maps/scooter.jpg', 'training/maps/wheelchair.jpg',
   'en.html',
   'privacy.html',
   'ride-footage.html',
@@ -95,6 +95,6 @@ self.addEventListener('message',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(cacheName);
     const saved=new Set((await cache.keys()).map(r=>r.url));
-    event.ports[0].postMessage(snapshotUrls.every(url=>saved.has(url.href))?'051':'incomplete');
+    event.ports[0].postMessage(snapshotUrls.every(url=>saved.has(url.href))?'051r2':'incomplete');
   })());
 });
