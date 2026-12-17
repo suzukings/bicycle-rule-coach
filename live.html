@@ -2,12 +2,17 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src blob:; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./icons/traffic-192.png">
+  <link rel="manifest" href="./live.webmanifest">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#102a36">
   <meta name="referrer" content="no-referrer">
   <title>自転車・電動キックボード・電動車いすの交通サポートアプリ</title>
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./live.css?v=050">
+  <link rel="stylesheet" href="./live.css?v=051">
 </head>
 <body>
   <main id="setup">
@@ -25,7 +30,7 @@
         <h1><span data-en="Bicycles, e-scooters and powered wheelchairs">自転車・電動キックボード・電動車いすの</span><b data-en="Traffic support app">交通サポートアプリ</b></h1>
         <p class="summary" data-en="Explore a virtual street. The app scans the view with the same detector it uses for your camera. Look for boxes and listen for safety reminders.">仮想の街で、カメラと同じ検出機能を試せます。人や車などに付く枠を見て、どんな音声案内が出るか聞いてみましょう。</p>
         <figure>
-          <img id="view-example" src="./training/maps/bicycle.jpg" width="640" height="360" alt="" />
+          <img id="view-example" width="640" height="360" alt="" />
           <figcaption id="view-title" data-en="Simulation · Bicycle">シミュレーション・自転車</figcaption>
         </figure>
       </section>
@@ -46,17 +51,23 @@
           <option value="park" data-en="Greenway · Oncoming bike">緑道　対向自転車</option>
           <option value="lane" data-en="Narrow lane · Two pedestrians">住宅街の細い道　歩行者のすれ違い</option>
         </select>
-        <button type="button" id="simulate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg><span data-en="Start 3D simulation">3Dで体験する</span></button>
-        <p class="how" data-en="You move forward automatically. Stop, look left or right, then choose “Compare” to inspect the latest detection.">自動で進みます。「止まる」で停止し、左右を見てみましょう。枠が出たら「見比べる」で元の画面と比較できます。</p>
+        <button type="button" id="simulate" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg><span data-en="Start 3D simulation">3Dデモを開始</span></button>
+        <p class="how" data-en="The first street starts moving. Space toggles movement. ← and → turn the view. Choose another street at any time. Each new street waits for Space or Move.">最初のシーンは自動走行。スペースで前進・停止、← → で左右を確認。途中で場所を変えられます。次のシーンは「進む」かスペースで出発します。</p>
         <div class="options">
           <label><input type="checkbox" id="voice" checked><span data-en="Voice">音声案内</span></label>
           <label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
         </div>
-        <button id="preview" type="button" hidden>Preview English voice</button>
+        <button id="preview" disabled type="button" data-en="Preview voice">案内の声を聞く</button>
         <span id="preview-note" role="status"></span>
-        <p class="small" data-en="Simulated views do not establish where riding is permitted. The detector can make mistakes. First use downloads about 20 MB for detection and 1–4 MB per map.">仮想の街での試作です。通行の可否を示すものではありません。見落としや誤検出があります。初回に検出モデル約20 MB、各マップ約1〜4 MBを読み込みます。</p>
+        <p class="small" data-en="Prototype. Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">試作版です。見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
       </section>
     </div>
+    <details class="tutorial" id="install">
+      <summary data-en="Add to Home Screen · offline use">ホーム画面に保存してオフラインで使う</summary>
+      <p id="storage" role="status"></p>
+      <p data-en="Android · In Chrome, open ⋮, Add to Home screen, then Install. On iPhone, open Share in Safari and choose Add to Home Screen.">Android は Chrome の︙から「ホーム画面に追加」→「インストール」。iPhone は Safari の共有から「ホーム画面に追加」を選びます。</p>
+      <p class="small" data-en="Open the new icon online once and wait for the saved message. Check offline at a standstill in airplane mode. If storage is cleared, save again.">初回だけ回線につないで追加したアイコンを開き、「保存済み」を確認。安全な場所に停まって機内モードで起動を確認してください。保存領域の消去後は再取得が必要です。</p>
+    </details>
     <div id="recap" role="status" hidden></div>
     <details id="help" class="tutorial">
       <summary data-en="Help · Try the original 3D footage">ヘルプ・使い方　軽量3D映像で試す</summary>
@@ -65,7 +76,7 @@
         <li data-en="The voice is triggered by repeated detections. Boxes can differ each time. The caption shows the app’s guidance.">同じ候補が続けて見つかると、アプリが音声で注意を促します。枠や案内は毎回変わることがあります。</li>
         <li data-en="Use “Compare” and “Hide boxes” to check the exact same image. Choose “Resume” to continue.">「見比べる」→「枠を隠す」で検出前の画面を確認し、「続ける」で戻ります。</li>
       </ol>
-        <button type="button" id="sample">
+        <button type="button" id="sample" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 20 12 8 20Z"/></svg>
           <span data-en="Try the 3D clip">軽量3D映像で試す</span>
         </button>
@@ -75,8 +86,9 @@
     <div class="workspace secondary">
       <section class="settings" aria-labelledby="ready">
         <h2 id="ready" data-en="Try the camera while stopped">安全な場所で停まってカメラを試す</h2>
-        <p data-en="Use the same detector on your rear camera. Camera permission is required.">背面カメラでも同じ検出機能を試せます。カメラの使用許可が必要です。</p>
-        <button type="button" id="start">
+        <p data-en="Mount your phone facing forward. Test only when parked. The preview will dim automatically. Keep your eyes off the screen while moving.">端末を固定し、背面カメラを前に向けます。停車中のテスト専用です。映像は自動で隠れます。移動中は画面を見たり、操作したりしないでください。</p>
+        <label class="confirm"><input type="checkbox" id="parked"><span data-en="I am stopped in a safe place.">安全な場所に停まっています</span></label>
+        <button type="button" id="start" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
           <span data-en="Start camera">カメラで開始</span>
         </button>
@@ -103,8 +115,9 @@
     <noscript>カメラと映像の解析には JavaScript が必要です。 / Enable JavaScript to analyze video.</noscript>
   </main>
 
-  <section id="stage" hidden aria-labelledby="guidance">
+  <section tabindex="-1" id="stage" hidden aria-labelledby="guidance">
     <div class="view">
+      <div id="shield" hidden><strong data-en="Keep your eyes on the road">移動中は画面を見ない</strong><p data-en="For stationary tests only. Stop safely before any operation.">停車テスト専用<br>操作は安全な場所に停まってから</p></div>
       <canvas id="world" width="800" height="450" hidden aria-hidden="true"></canvas>
       <video id="feed" muted playsinline></video>
       <canvas id="snapshot" hidden aria-hidden="true"></canvas>
@@ -112,6 +125,7 @@
     </div>
     <div class="tools">
       <div id="guidance"><span data-en="Test only · Check ahead yourself">試作中・目視で確認</span></div>
+      <select id="street" aria-label="シーンを選ぶ" hidden></select>
       <button type="button" id="stop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
         <span data-en="Stop">終了</span>
@@ -125,6 +139,7 @@
     </div>
     <div class="guidance">
       <div id="source-label" hidden></div>
+      <div id="risk"></div>
       <p id="advice" aria-live="polite" aria-atomic="true"></p>
       <div class="details"><span id="observed"></span><span id="latency"></span></div>
       <div id="compare" hidden>
@@ -134,24 +149,11 @@
     </div>
   </section>
   <p id="status" role="status" aria-atomic="true"></p>
-  <script>
-    if (new URLSearchParams(location.search).get('lang') === 'en') {
-      document.documentElement.lang = 'en';
-      document.title = 'Traffic Support for Bikes, E-scooters and Power Wheelchairs';
-      document.querySelectorAll('[data-en]').forEach(function (element) {
-        element.textContent = element.dataset.en;
-      });
-      const language = document.getElementById('language');
-      language.textContent = '日本語';
-      language.lang = language.hreflang = 'ja';
-      language.href = './live.html?lang=ja';
-      document.getElementById('home').href = './en.html';
-      document.getElementById('record').href = './en.html#capture';
-      document.getElementById('lesson').href = './training/index.html?lang=en';
-      document.getElementById('privacy').href = './privacy.html#en';
-      document.getElementById('disclaimer').href = './safety.html#en';
-    }
-  </script>
-  <script type="module" src="./src/live.mjs?v=050"></script>
+  <p id="boot" role="status">3Dと音声を準備中… / Preparing offline data…</p>
+  <script src="./runtime/engine-051.js" defer></script>
+  <script src="./runtime/maps-051.js" defer></script>
+  <script src="./runtime/voice-051.js" defer></script>
+  <!-- offline-packs -->
+  <script type="module" src="./src/live.mjs?v=051"></script>
 </body>
 </html>

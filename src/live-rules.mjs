@@ -5,179 +5,132 @@
 // https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html
 // https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html
 // https://www.npa.go.jp/bureau/traffic/anzen/e_wheelchair.html
-import { toSpeechText } from './speech-text.mjs';
+import {messages} from './action-guide.mjs';
 
-// Prototype timing guards in ms. They are not stopping distances or validated
-// travel-safety thresholds. Use a monotonic clock shared by capture and update.
-const MAX_AGE = 1000;
-const MAX_GAP = 2500;
-const CONFIRM_MS = 100;
-const VOICE_GAP = 4500;
-const REPEAT_GAP = 15000;
+const MAX_AGE=1000, MAX_GAP=1900, CONFIRM=100, VOICE_GAP=5500, REPEAT_GAP=15000;
+export const severity = priority => priority>=90?'alert':priority>=50?'warning':priority>0?'check':'';
 
-function messages(mode, english) {
-  const chair = mode === 'wheelchair';
-  const scooter = mode === 'scooter';
-  const cue = (priority, ja, en, spokenJa = ja, spokenEn = en) => ({
-    priority, text: english ? en : ja,
-    voice: english ? spokenEn : toSpeechText(spokenJa),
-  });
-  return {
-    idle: cue(0, '見落としがあります。周囲を直接確認してください。', 'Hazards may be missed. Look around you.', '', ''),
-    pending: cue(0, '周囲を自分の目で確認してください。', 'Check your surroundings directly.', '', ''),
-    stale: cue(0, '解析結果は使えません。周囲を直接確認してください。', 'No fresh result. Check your surroundings directly.', '', ''),
-    dark: chair
-      ? cue(90, '暗くて見落とすおそれ。段差や人に注意。', 'Low light. Watch for people and uneven surfaces.')
-      : cue(90, '暗くて見落とすおそれ。ライトの確認は安全な場所で。', 'Low light. Check your lights when safely stopped.',
-          '暗くて見えにくいかもしれません。', 'Low light. Hazards may be missed.'),
-    ambiguous: chair
-      ? cue(94, '信号を特定できません。歩行者の信号を直接確認。', 'Signal unclear. Check the signal for pedestrians.')
-      : cue(94, '信号を特定できません。自分に向いた信号を直接確認。', 'Signal unclear. Check which light applies to you.',
-          '信号を自分の目で確認してください。', 'Check which light applies to you.'),
-    red: chair
-      ? cue(100, '赤信号の可能性。歩行者の信号が赤なら横断を始めません。', 'Possible red light. Do not start crossing on a pedestrian red.',
-          '赤信号かもしれません。歩行者の信号を確認。', 'Possible red. Check the pedestrian signal.')
-      : cue(100, '赤信号の可能性。従う信号が赤の点灯なら停止位置を越えません。', 'Possible red light. If steady red applies, stop before the line.',
-          '赤信号かもしれません。従う信号を確認。', 'Possible red. Check which light applies.'),
-    yellow: chair
-      ? cue(96, '黄信号の可能性。横断前に歩行者の信号を確認。', 'Possible yellow light. Check the pedestrian signal before crossing.',
-          '黄信号かもしれません。歩行者の信号を確認。', 'Possible yellow. Check the pedestrian signal.')
-      : cue(96, '黄信号の可能性。黄の点灯は原則停止。近すぎて安全に止まれない場合は例外です。',
-          'Possible yellow. On steady yellow, stop unless already too close to stop safely.',
-          '黄信号かもしれません。安全に止まれるか確認。', 'Possible yellow. Check if you can stop safely.'),
-    green: chair
-      ? cue(36, '青に見えても、歩行者の信号と曲がる車を確認。', 'Even on green, check the pedestrian signal and turning traffic.')
-      : cue(36, '青に見えても、従う信号と前後左右を確認。', 'Even on green, check your signal and look all around.',
-          '青信号でも、前後左右を確認。', 'Even on green, look all around.'),
-    crowd: chair
-      ? cue(88, '複数の人の可能性。通れる幅がなければ手前で待ちます。', 'Possible crowd. Wait back if space is tight.',
-          '人が多いかもしれません。道幅を確認。', 'Possible crowd. Check the available space.')
-      : cue(88, '複数の人の可能性。間をすり抜けず、余裕がなければ手前で待ちます。', 'Possible crowd. Avoid weaving through. Wait if space is tight.',
-          '人が多いかもしれません。すり抜けに注意。', 'Possible crowd. Avoid weaving through.'),
-    person: chair
-      ? cue(83, '人がいるかもしれません。間隔と足元の段差を確認。', 'Someone may be ahead. Check clearance and uneven ground.')
-      : cue(83, '人がいるかもしれません。歩道で歩行者を妨げるときは一時停止。', 'Possible person. On a sidewalk, stop if you would obstruct pedestrians.',
-          '人がいるかもしれません。歩行者に注意。', 'Someone may be ahead. Watch for pedestrians.'),
-    bicycle: chair
-      ? cue(80, '自転車の可能性。急に向きを変えず、間隔と段差を確認。', 'Possible bicycle. Check clearance and uneven ground.',
-          '自転車かもしれません。間隔を確認。', 'Possible bicycle. Check your clearance.')
-      : cue(80, '自転車の可能性。人との間隔も確認し、狭ければ手前で待ちます。', 'Possible bicycle. Leave room for people and wait if space is tight.',
-          '自転車かもしれません。間隔を確認。', 'Possible bicycle. Leave enough space.'),
-    vehicle: chair
-      ? cue(75, '車の可能性。横断前に左右と曲がる車を確認。', 'Possible vehicle. Look both ways for turning traffic before crossing.',
-          '車かもしれません。横断前に左右を確認。', 'Possible vehicle. Look both ways before crossing.')
-      : cue(75, '車の可能性。曲がる車の横に入らず、間隔を確認。', 'Possible vehicle. Stay clear of turning traffic.',
-          '車かもしれません。巻き込みに注意。', 'Possible vehicle. Watch for turning traffic.'),
-    sign: chair
-      ? cue(25, '青い丸標識の可能性。歩行者の通行条件を直接確認。', 'Possible blue sign. Check the rules for pedestrians.',
-          '標識と通れる幅を確認。', 'Check the sign and path width.')
-      : scooter
-        ? cue(25, '青い丸標識の可能性。歩道は車両の区分・走行モード・標識を確認。', 'Possible blue sign. Check scooter eligibility, mode and sidewalk signs.',
-            '歩道に入る前に、車両の条件と標識を確認。', 'Check scooter rules and signs before a sidewalk.')
-        : cue(25, '青い丸標識の可能性。自転車の通行条件を直接確認。', 'Possible blue sign. Check the cycling restrictions.',
-            '自転車の通行条件を確認。', 'Check the cycling restrictions.'),
-  };
+function box(item,w,h) {
+  const b=item?.bbox;
+  if (!Array.isArray(b)||b.length!==4||!b.every(Number.isFinite)) return null;
+  const [x,y,a,d]=b, l=Math.max(x/w,0), r=Math.min((x+a)/w,1);
+  const top=Math.max(0,y/h),bottom=Math.min(1,(y+d)/h);
+  if(!(l<r&&top<bottom))return null;
+  return {item,l,r,top,bottom,x:(l+r)/2,size:bottom-top,area:(r-l)*(bottom-top)};
 }
-
-function visible(item, width, height) {
-  const box = item.bbox;
-  if (!Array.isArray(box) || box.length !== 4 || !box.every(Number.isFinite)) return false;
-  const [x,y,w,h] = box;
-  return w > 0 && h > 0 && x < width && y < height && x+w > 0 && y+h > 0;
+function overlap(a,b) {
+  return Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*
+    Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top))/Math.min(a.area,b.area);
 }
-
-function distinctPeople(people) {
-  // The detector can return the same person from two crops. Avoid reporting
-  // exact headcounts or mistaking an overlapping pair of boxes for a crowd.
-  if (people.length < 2) return false;
-  const [x,y,w,h] = people[0].bbox;
-  return people.slice(1).some(({bbox:[a,b,c,d]}) => {
-    const overlap = Math.max(0, Math.min(x+w,a+c)-Math.max(x,a)) *
-      Math.max(0, Math.min(y+h,b+d)-Math.max(y,b));
-    return overlap < 0.5 * Math.min(w*h,c*d);
-  });
+function dedup(list) {
+  const distinct=[];
+  for (const p of list.sort((a,b)=>b.area-a.area))
+    if(!distinct.some(other=>overlap(other,p)>=.5))distinct.push(p);
+  return distinct;
 }
-
-function choose(items, width, height) {
-  const signals = items.filter(item => item?.kind === 'signal');
-  const signal = signals[0];
-  if (signal) {
-    // Never choose between heads by size, colour, or distance from centre.
-    if (signals.length !== 1 || signal.multipleHeads || signal.multipleColors ||
-        (signal.signalContext !== undefined && signal.signalContext !== 'single') ||
-        !visible(signal,width,height) ||
-        !['red','yellow','green'].includes(signal.color)) return 'ambiguous';
-    if (signal.color !== 'green') return signal.color;
+// Three consistent screen positions, never a speed, depth or right-of-way estimate.
+// Pans, occlusion or multiple subjects can make optical motion ambiguous.
+function lateral(history,p,at) {
+  const prev=history[history.length-1];
+  if(prev&&(at-prev.at>1150||Math.abs(p.x-prev.x)>.2||
+    Math.abs(p.bottom-prev.bottom)>.14||p.size/prev.size<.64||p.size/prev.size>1.56)) history.length=0;
+  history.push({...p,at});
+  if(history.length>3)history.shift();
+  if(history.length!==3||p.x<.24||p.x>.76)return;
+  const [a,b,c]=history;
+  const u=b.x-a.x,v=c.x-b.x;
+  if(c.at-a.at<190||u*v<=0||Math.min(Math.abs(u),Math.abs(v))<.018||Math.abs(c.x-a.x)<.072)return;
+  if(a.x<.39&&u>0)return 'crossingLeft';
+  if(a.x>.61&&u<0)return 'crossingRight';
+}
+function classify(items,w,h,history,at) {
+  const signals=items.filter(i=>i?.kind==='signal'),light=signals[0];
+  if(light) {
+    const ambiguous=signals.length!==1||light.multipleHeads||light.multipleColors||
+      (light.signalContext!==undefined&&light.signalContext!=='single')||!box(light,w,h)||
+      !['red','yellow','green'].includes(light.color);
+    if(ambiguous||light.color!=='green'){
+      history.length=0;
+      return ambiguous?'ambiguous':light.color;
+    }
   }
-  const seen = items.filter(item => item && visible(item,width,height));
-  const people = seen.filter(item => item.kind === 'person');
-  if (distinctPeople(people)) return 'crowd';
-  // A rider can produce both a bicycle and a person box.
-  const bikes = seen.filter(item => item.kind === 'bicycle');
-  if (people.length) {
-    const [x,y,w,h] = people[0].bbox;
-    const possibleRider = bikes.some(({bbox:[a,b,c,d]}) =>
-      a < x+w && a+c > x && b < y+h && b+d > y);
-    if (!possibleRider) return 'person';
+  const seen=items.map(i=>box(i,w,h)).filter(Boolean);
+  const kind=k=>seen.filter(o=>o.item.kind===k);
+  const bikes=kind('bicycle'),cars=kind('vehicle');
+  // Do not count a possible rider as a separate pedestrian.
+  const people=dedup(kind('person')).filter(p=>!bikes.some(b=>overlap(p,b)>.18&&b.bottom>p.top+.4*p.size));
+  const n=people.length,p=people[0];
+  if(n!==1||light||bikes.length)history.length=0;
+  if(n && light)return 'greenPeople';
+  if(n && bikes.length)return 'personBike';
+  if(n>=2){
+    const left=Math.min(...people.map(v=>v.x)),right=Math.max(...people.map(v=>v.x));
+    if(right<.32||left>.68)return 'groupSide';
+    if(n>=4)return 'dense';
+    if(left<.48&&right>.52&&right-left>=.16)return 'spread';
+    return 'pair';
   }
-  if (bikes.length) return 'bicycle';
-  if (seen.some(item => item.kind === 'vehicle')) return 'vehicle';
-  if (signal) return 'green';
-  if (seen.some(item => item.kind === 'sign' && item.cue === 'round-blue')) return 'sign';
+  if(n===1){
+    const side=lateral(history,p,at);
+    if(side)return side;
+    if(p.x>=.32&&p.x<=.68&&p.size>=.44&&p.bottom>=.7)return 'larger';
+    if(cars.some(c=>c.size>.12&&Math.abs(c.x-p.x)<.42))return 'personVehicle';
+    return p.x<.32?'left':p.x>.68?'right':'person';
+  }
+  if(bikes.length)return 'bicycle';
+  if(cars.length)return 'vehicle';
+  if(light)return 'green';
+  if(kind('sign').some(b=>b.item.cue==='round-blue'))return 'sign';
   return 'idle';
 }
 
-export function createLiveRules({mode = 'bicycle', english = false} = {}) {
-  const cues = messages(mode, english);
-  const spoken = new Map();
-  let previous, lastCapture, lastNow, lastSpeech;
-
-  function reset() {
-    previous = lastCapture = lastNow = lastSpeech = undefined;
-    spoken.clear();
+// Keep the original public categories while making advice and cooldowns
+// specific to the image. Audio can be busy, and prompts are never queued.
+const types={pair:'crowd',spread:'crowd',dense:'crowd',groupSide:'crowd',
+  crossingLeft:'person',crossingRight:'person',larger:'person',left:'person',
+  right:'person',personBike:'person',personVehicle:'person'};
+export function createLiveRules({mode='bicycle',english=false}={}){
+  const cues=messages(mode,english),spoken=new Map(),history=[];
+  let previous,lastCapture,lastNow,lastSpeech;
+  function reset(clearSpeech=true){
+    history.length=0;previous=lastCapture=lastNow=undefined;
+    if(clearSpeech){lastSpeech=undefined;spoken.clear();}
   }
-
-  function output(key, say = '') {
-    const {text,priority} = cues[key];
+  function output(id,say='',count=0){
+    const {text,priority}=cues[id];
+    const key=id==='greenPeople'?(count>=2?'crowd':'person'):(types[id]||id);
     return {key,text,say,priority};
   }
-
-  function update(frame) {
-    const {items,width,height,now,latency,dark} = frame ?? {};
-    const capture = Number.isFinite(now) && Number.isFinite(latency) ? now - latency : NaN;
-    if (!Number.isFinite(capture) || now < 0 || latency < 0 ||
-        latency > MAX_AGE || (lastNow !== undefined && now <= lastNow) ||
-        (lastCapture !== undefined && capture <= lastCapture) ||
-        !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0 ||
-        !Array.isArray(items)) {
-      previous = undefined;
-      return output('stale');
+  function update(frame){
+    const {items,width,height,now,latency,dark,speaking=false}=frame??{};
+    const capture=Number.isFinite(now)&&Number.isFinite(latency)?now-latency:NaN;
+    if(!Number.isFinite(capture)||now<0||latency<0||latency>MAX_AGE||
+      (lastNow!==undefined&&now<=lastNow)||(lastCapture!==undefined&&capture<=lastCapture)||
+      !Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0||!Array.isArray(items)){
+      previous=undefined;history.length=0;return output('stale');
     }
-    lastCapture = capture;
-    lastNow = now;
-    const key = dark ? 'dark' : choose(items,width,height);
-    if (key === 'idle') {
-      previous = undefined;
-      return output('idle');
-    }
-    if (previous?.key !== key || capture - previous.at > MAX_GAP) {
-      previous = {key, first:capture, at:capture};
-    }
-    previous.at = capture;
-    const {voice,priority} = cues[key];
-    // Potential stop signals, ambiguity and darkness appear immediately.
-    // Audio always needs fresh, consecutive observations of the same kind.
-    if (capture - previous.first < CONFIRM_MS) return output(priority >= 90 ? key : 'pending');
-    const group = key === 'crowd' ? 'person' : key;
-    const sinceVoice = now - (lastSpeech?.at ?? -Infinity);
-    const preempt = priority >= 94 && priority > (lastSpeech?.priority ?? 0);
-    if (now - (spoken.get(group) ?? -Infinity) < REPEAT_GAP ||
-        sinceVoice < (preempt ? 750 : VOICE_GAP)) return output(key);
-
-    spoken.set(group,now);
-    lastSpeech = {at:now,priority};
-    return output(key,voice);
+    lastCapture=capture;lastNow=now;
+    if(dark||frame.looking)history.length=0;
+    const id=dark?'dark':classify(items,width,height,history,capture);
+    if(id==='idle'){previous=undefined;return output(id);}
+    const n=id==='greenPeople'?dedup(items.filter(x=>x?.kind==='person').map(i=>box(i,width,height)).filter(Boolean)).length:0;
+    const {voice,priority}=cues[id];
+    const family=types[id]||id;
+    // A change within the same family may show immediately. It must
+    // reconfirm its own spoken action before it can be read aloud.
+    const same=previous?.family===family&&capture-previous.at<=MAX_GAP;
+    if(previous?.id!==id||!same)previous={id,family,first:capture,at:capture};
+    previous.at=capture;
+    if(capture-previous.first<CONFIRM&&!id.startsWith('crossing'))
+      return output(priority>=90||same?id:'pending','',n);
+    const elapsed=now-(lastSpeech?.at??-Infinity);
+    const escalate=priority>=90&&priority>(lastSpeech?.priority??0);
+    const urgent=priority>=94&&escalate;
+    const recent=now-(spoken.get(id)??-Infinity)<REPEAT_GAP;
+    // Only a newly confirmed stop/uncertain signal may interrupt a phrase.
+    if(recent||(speaking&&!urgent)||elapsed<(urgent?900:escalate?2500:VOICE_GAP))return output(id,'',n);
+    spoken.set(id,now);lastSpeech={at:now,priority};
+    return output(id,voice,n);
   }
-
   return {update,reset};
 }

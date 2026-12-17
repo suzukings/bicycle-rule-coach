@@ -1,7 +1,9 @@
-# English prompts for the simulation and the help clip
+# Offline voice prompts · v0.5.1
 
-guide-en-v041.mp3 contains 22 short English alerts, including the introductory cue. Hibari TTS 0.2.1, voice af_heart, was used offline to synthesize the phrases. The audio has been timed, filtered, normalized and encoded as mono MP3 at 24 kHz. The browser downloads the audio only when the English preview or an enabled English demo starts. The on-device synthesizer remains a fallback. The voice model and its runtime are not included.
+The 3D simulation, camera test and help clip play local audio. The banks contain 39 Japanese and 41 English segments including preview / introduction assets. The live guide chooses a phrase based on the observed image. No utterance is triggered by the scene time. Clips use mono MP3 at 24 kHz and play at their original speed. There is no cloud synthesizer or remote voice fallback. The pre-0.5.1 English bank remains for historical builds.
 
-Source tool · https://pypi.org/project/hibari-tts/0.2.1/ (Apache-2.0)
+Japanese prompts use the same HTS Voice “Mei” as the film, by the MMDAgent Project Team, © 2009–2013 Nagoya Institute of Technology, Department of Computer Science, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Synthesized with pyopenjtalk-plus 0.4.1.post11, normalized, padded and encoded. English prompts were rendered locally with Hibari TTS 0.2.1 (af_heart), filtered, normalized and encoded. No voice model is redistributed.
 
-The array in src/clip-voice-en.mjs maps spoken strings to offsets and durations in this audio bank. No alert is scheduled against a movie or map timeline. The cue originates from the same live rules used by the camera. Use the generator in training/source to regenerate the bank when the English prompts change.
+See training/source/build-japanese.py and training/source/build-english.py for generation, then build-runtime.py for packaging. The source offset tables in src/clip-voice-ja.mjs and src/clip-voice-en.mjs must match the audio banks exactly.
+
+Voice resources · https://www.mmdagent.jp/ · https://pypi.org/project/hibari-tts/0.2.1/

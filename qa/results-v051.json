@@ -1,0 +1,1262 @@
+{
+  "coco128": {
+    "v0.5": {
+      "n": 128,
+      "backend": "wasm",
+      "leak": 0,
+      "median": 296.69999999925494,
+      "p90": 460.19999999925494,
+      "slow": 0,
+      "person": {
+        "tp": 90,
+        "fp": 29,
+        "fn": 164,
+        "precision": 0.7563025210084033,
+        "recall": 0.3543307086614173
+      },
+      "bicycle": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1,
+        "recall": 0.16666666666666666
+      },
+      "vehicle": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 60,
+        "precision": 1,
+        "recall": 0.14285714285714285
+      }
+    },
+    "eco": {
+      "n": 128,
+      "backend": "YOLOX Nano · WASM SIMD",
+      "leak": null,
+      "median": 100.39999999850988,
+      "p90": 199.40000000223517,
+      "slow": 0,
+      "person": {
+        "tp": 126,
+        "fp": 21,
+        "fn": 128,
+        "precision": 0.8571428571428571,
+        "recall": 0.49606299212598426
+      },
+      "bicycle": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333
+      },
+      "vehicle": {
+        "tp": 21,
+        "fp": 1,
+        "fn": 49,
+        "precision": 0.9545454545454546,
+        "recall": 0.3
+      }
+    },
+    "detail": {
+      "n": 128,
+      "backend": "YOLOX Tiny · WASM SIMD",
+      "leak": null,
+      "median": 383.5,
+      "p90": 632.5,
+      "slow": 1,
+      "person": {
+        "tp": 146,
+        "fp": 23,
+        "fn": 108,
+        "precision": 0.863905325443787,
+        "recall": 0.5748031496062992
+      },
+      "bicycle": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333
+      },
+      "vehicle": {
+        "tp": 21,
+        "fp": 3,
+        "fn": 49,
+        "precision": 0.875,
+        "recall": 0.3
+      }
+    }
+  },
+  "val2017_bicycle": {
+    "v0.5": {
+      "n": 36,
+      "backend": "wasm",
+      "leak": 0,
+      "median": 186.5,
+      "p90": 469.8999999985099,
+      "slow": 0,
+      "person": {
+        "tp": 60,
+        "fp": 39,
+        "fn": 155,
+        "precision": 0.6060606060606061,
+        "recall": 0.27906976744186046
+      },
+      "bicycle": {
+        "tp": 13,
+        "fp": 2,
+        "fn": 58,
+        "precision": 0.8666666666666667,
+        "recall": 0.18309859154929578
+      },
+      "vehicle": {
+        "tp": 19,
+        "fp": 5,
+        "fn": 83,
+        "precision": 0.7916666666666666,
+        "recall": 0.18627450980392157
+      }
+    },
+    "eco": {
+      "n": 36,
+      "backend": "YOLOX Nano · WASM SIMD",
+      "leak": null,
+      "median": 168.60000000149012,
+      "p90": 236.30000000074506,
+      "slow": 0,
+      "person": {
+        "tp": 92,
+        "fp": 32,
+        "fn": 123,
+        "precision": 0.7419354838709677,
+        "recall": 0.42790697674418604
+      },
+      "bicycle": {
+        "tp": 20,
+        "fp": 10,
+        "fn": 51,
+        "precision": 0.6666666666666666,
+        "recall": 0.28169014084507044
+      },
+      "vehicle": {
+        "tp": 27,
+        "fp": 5,
+        "fn": 75,
+        "precision": 0.84375,
+        "recall": 0.2647058823529412
+      }
+    },
+    "detail": {
+      "n": 36,
+      "backend": "YOLOX Tiny · WASM SIMD",
+      "leak": null,
+      "median": 396.5,
+      "p90": 999,
+      "slow": 3,
+      "person": {
+        "tp": 110,
+        "fp": 22,
+        "fn": 105,
+        "precision": 0.8333333333333334,
+        "recall": 0.5116279069767442
+      },
+      "bicycle": {
+        "tp": 24,
+        "fp": 10,
+        "fn": 47,
+        "precision": 0.7058823529411765,
+        "recall": 0.3380281690140845
+      },
+      "vehicle": {
+        "tp": 36,
+        "fp": 7,
+        "fn": 66,
+        "precision": 0.8372093023255814,
+        "recall": 0.35294117647058826
+      }
+    },
+    "image_ids": [
+      13177,
+      40083,
+      65288,
+      87038,
+      107226,
+      119516,
+      132375,
+      152771,
+      185157,
+      193926,
+      224051,
+      226417,
+      226903,
+      228436,
+      256941,
+      266400,
+      274460,
+      291634,
+      295809,
+      301135,
+      301376,
+      306136,
+      309391,
+      350122,
+      357737,
+      388903,
+      394510,
+      403565,
+      413689,
+      463522,
+      488592,
+      490936,
+      492077,
+      507037,
+      563604,
+      573094
+    ]
+  },
+  "notes": [
+    "Exploratory comparisons, no certification. Full-precision timings are specific to one host and load.",
+    "Reference uses original 0.5 visual algorithm supplied with the same local TFJS model bytes. Inputs are sorted by file name.",
+    "Measure static frames using qa/measure.cjs. COCO validation images preselected for at least one non-crowd bicycle. Ignore crowd labels in this subset. Vehicle combines car, truck, motorcycle and bus.",
+    "Miss counts include occlusions. No claims about operational performance."
+  ],
+  "japan_recorded_clips": {
+    "stats": {
+      "vehicleFrames": 7,
+      "rider": 5,
+      "bicycle": 4,
+      "walker": 5,
+      "signalCandidatesInClips": 0,
+      "timingMs": {
+        "min": 73.30000000074506,
+        "median": 168.5,
+        "max": 336.70000000298023,
+        "within1s": 19,
+        "n": 19
+      }
+    },
+    "backend": "YOLOX Nano · WASM SIMD",
+    "setupMs": 977.5,
+    "frames": [
+      {
+        "label": "street",
+        "seconds": 0,
+        "scanMs": 13.399999998509884,
+        "elapsedMs": 154.90000000223517,
+        "totalMs": 168.5,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.7956783699831433,
+            "bbox": [
+              232,
+              129,
+              40,
+              32
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.7544442101756346,
+            "bbox": [
+              0,
+              163,
+              87,
+              106
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 1,
+        "scanMs": 2,
+        "elapsedMs": 71.30000000074506,
+        "totalMs": 73.30000000074506,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8232378147555011,
+            "bbox": [
+              232,
+              129,
+              49,
+              38
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.4274293643961755,
+            "bbox": [
+              273,
+              124,
+              26,
+              21
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 2,
+        "scanMs": 1.300000000745058,
+        "elapsedMs": 82.60000000149012,
+        "totalMs": 83.90000000223517,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8270097764536999,
+            "bbox": [
+              236,
+              131,
+              53,
+              42
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6414334626900242,
+            "bbox": [
+              278,
+              124,
+              37,
+              23
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6101665523401749,
+            "bbox": [
+              0,
+              128,
+              53,
+              60
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 3,
+        "scanMs": 0.8999999985098839,
+        "elapsedMs": 72.40000000223517,
+        "totalMs": 73.30000000074506,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8830916305941017,
+            "bbox": [
+              291,
+              132,
+              70,
+              55
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.49252951506490206,
+            "bbox": [
+              284,
+              126,
+              22,
+              24
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.46973672836394087,
+            "bbox": [
+              352,
+              126,
+              42,
+              22
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.44931182338357445,
+            "bbox": [
+              0,
+              130,
+              68,
+              73
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 4,
+        "scanMs": 1.3999999985098839,
+        "elapsedMs": 99.5,
+        "totalMs": 100.89999999850988,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8895009511642371,
+            "bbox": [
+              308,
+              132,
+              89,
+              75
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.666291338193254,
+            "bbox": [
+              291,
+              127,
+              35,
+              28
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6124782153213459,
+            "bbox": [
+              356,
+              125,
+              65,
+              40
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 5,
+        "scanMs": 4.399999998509884,
+        "elapsedMs": 87.40000000223517,
+        "totalMs": 91.80000000074506,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.9058163482950476,
+            "bbox": [
+              342,
+              128,
+              135,
+              109
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.7389228899566369,
+            "bbox": [
+              299,
+              126,
+              40,
+              31
+            ]
+          }
+        ]
+      },
+      {
+        "label": "street",
+        "seconds": 6,
+        "scanMs": 3.5,
+        "elapsedMs": 333.20000000298023,
+        "totalMs": 336.70000000298023,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8736557902153663,
+            "bbox": [
+              387,
+              134,
+              93,
+              134
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6848027998606199,
+            "bbox": [
+              304,
+              124,
+              38,
+              35
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.48845198137904333,
+            "bbox": [
+              376,
+              110,
+              34,
+              74
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.4487770775509716,
+            "bbox": [
+              143,
+              68,
+              88,
+              101
+            ]
+          }
+        ]
+      },
+      {
+        "label": "path",
+        "seconds": 3,
+        "scanMs": 1.5,
+        "elapsedMs": 90.59999999776483,
+        "totalMs": 92.09999999776483,
+        "detections": [],
+        "personMatch": false,
+        "bicycleMatch": false
+      },
+      {
+        "label": "path",
+        "seconds": 3.5,
+        "scanMs": 1.199999999254942,
+        "elapsedMs": 190.5,
+        "totalMs": 191.90000000223517,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.7767798210230836,
+            "bbox": [
+              161,
+              145,
+              20,
+              57
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5267763007629753,
+            "bbox": [
+              327,
+              138,
+              33,
+              24
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.501734421758151,
+            "bbox": [
+              162,
+              166,
+              17,
+              36
+            ]
+          }
+        ],
+        "personMatch": true,
+        "bicycleMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 4,
+        "scanMs": 1.699999999254942,
+        "elapsedMs": 80.70000000298023,
+        "totalMs": 82.40000000223517,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.7968573003657653,
+            "bbox": [
+              139,
+              149,
+              28,
+              76
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5710300245970288,
+            "bbox": [
+              326,
+              140,
+              42,
+              23
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.4586664796012201,
+            "bbox": [
+              143,
+              191,
+              19,
+              36
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.41084662654608195,
+            "bbox": [
+              276,
+              138,
+              13,
+              14
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.3954607581518701,
+            "bbox": [
+              447,
+              155,
+              32,
+              38
+            ]
+          }
+        ],
+        "personMatch": true,
+        "bicycleMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 4.25,
+        "scanMs": 1.1000000014901161,
+        "elapsedMs": 85.39999999850988,
+        "totalMs": 86.59999999776483,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.7528970352901609,
+            "bbox": [
+              126,
+              155,
+              31,
+              75
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.6465713806447724,
+            "bbox": [
+              439,
+              160,
+              17,
+              31
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5005832724311148,
+            "bbox": [
+              337,
+              141,
+              35,
+              22
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.21197012390024383,
+            "bbox": [
+              128,
+              193,
+              26,
+              49
+            ]
+          }
+        ],
+        "personMatch": true,
+        "bicycleMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 4.5,
+        "scanMs": 1.199999999254942,
+        "elapsedMs": 93.19999999925494,
+        "totalMs": 94.39999999850988,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.7186799373734729,
+            "bbox": [
+              102,
+              160,
+              41,
+              89
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6950859866378067,
+            "bbox": [
+              340,
+              137,
+              37,
+              29
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.5511972872394111,
+            "bbox": [
+              457,
+              159,
+              18,
+              35
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.462719006963205,
+            "bbox": [
+              107,
+              208,
+              34,
+              56
+            ]
+          }
+        ],
+        "personMatch": true,
+        "bicycleMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 4.75,
+        "scanMs": 1.0999999977648258,
+        "elapsedMs": 187.10000000149012,
+        "totalMs": 188.19999999925494,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.6593712123511821,
+            "bbox": [
+              344,
+              137,
+              40,
+              30
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.600169518792768,
+            "bbox": [
+              64,
+              166,
+              58,
+              100
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5843497042805623,
+            "bbox": [
+              63,
+              206,
+              56,
+              64
+            ]
+          }
+        ],
+        "personMatch": true,
+        "bicycleMatch": false
+      },
+      {
+        "label": "path",
+        "seconds": 6,
+        "scanMs": 2.300000000745058,
+        "elapsedMs": 170.29999999701977,
+        "totalMs": 172.59999999776483,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.7170793428684163,
+            "bbox": [
+              192,
+              141,
+              17,
+              43
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5968285418939132,
+            "bbox": [
+              414,
+              149,
+              43,
+              28
+            ]
+          }
+        ],
+        "personMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 7,
+        "scanMs": 1.2000000029802322,
+        "elapsedMs": 174.69999999925494,
+        "totalMs": 175.90000000223517,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.6920484291866558,
+            "bbox": [
+              461,
+              154,
+              19,
+              30
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.649034798085637,
+            "bbox": [
+              204,
+              145,
+              21,
+              50
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5548388297740559,
+            "bbox": [
+              231,
+              130,
+              31,
+              14
+            ]
+          }
+        ],
+        "personMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 8,
+        "scanMs": 1.5,
+        "elapsedMs": 189,
+        "totalMs": 190.5,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.6920484291866558,
+            "bbox": [
+              461,
+              154,
+              19,
+              30
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.649034798085637,
+            "bbox": [
+              204,
+              145,
+              21,
+              50
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.5548388297740559,
+            "bbox": [
+              231,
+              130,
+              31,
+              14
+            ]
+          }
+        ],
+        "personMatch": false
+      },
+      {
+        "label": "path",
+        "seconds": 9,
+        "scanMs": 1.199999999254942,
+        "elapsedMs": 179.60000000149012,
+        "totalMs": 180.90000000223517,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.75156013164775,
+            "bbox": [
+              134,
+              147,
+              33,
+              100
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6704641438996362,
+            "bbox": [
+              233,
+              126,
+              28,
+              16
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.507066359178495,
+            "bbox": [
+              397,
+              127,
+              58,
+              57
+            ]
+          }
+        ],
+        "personMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 10,
+        "scanMs": 1.0999999977648258,
+        "elapsedMs": 173.5,
+        "totalMs": 174.80000000074506,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.8398383945725953,
+            "bbox": [
+              76,
+              147,
+              53,
+              123
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6890648242512043,
+            "bbox": [
+              234,
+              126,
+              29,
+              18
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6299961344751352,
+            "bbox": [
+              415,
+              134,
+              65,
+              62
+            ]
+          }
+        ],
+        "personMatch": true
+      },
+      {
+        "label": "path",
+        "seconds": 10.5,
+        "scanMs": 8.199999999254942,
+        "elapsedMs": 234.89999999850988,
+        "totalMs": 243.5,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.8929858993395356,
+            "bbox": [
+              34,
+              154,
+              64,
+              116
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.7647776650841109,
+            "bbox": [
+              238,
+              126,
+              26,
+              19
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.6290571585174405,
+            "bbox": [
+              412,
+              135,
+              68,
+              55
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.43241940684674773,
+            "bbox": [
+              443,
+              135,
+              37,
+              60
+            ]
+          }
+        ],
+        "personMatch": true
+      },
+      {
+        "label": "intersection-red",
+        "seconds": 0,
+        "scanMs": 16.800000000745058,
+        "elapsedMs": 184.90000000223517,
+        "totalMs": 201.80000000074506,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8974027161110598,
+            "bbox": [
+              252,
+              115,
+              142,
+              57
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.7599781524740621,
+            "bbox": [
+              105,
+              111,
+              39,
+              79
+            ]
+          },
+          {
+            "kind": "signal",
+            "color": "red",
+            "multipleColors": false,
+            "multipleHeads": false,
+            "bbox": [
+              277,
+              13,
+              85,
+              33
+            ],
+            "source": "signal-review",
+            "signalContext": "single"
+          }
+        ]
+      },
+      {
+        "label": "intersection-green",
+        "seconds": 0,
+        "scanMs": 4.700000002980232,
+        "elapsedMs": 198.39999999850988,
+        "totalMs": 203.10000000149012,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8976518278565209,
+            "bbox": [
+              252,
+              115,
+              142,
+              57
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.7582348417305411,
+            "bbox": [
+              105,
+              111,
+              39,
+              79
+            ]
+          },
+          {
+            "kind": "signal",
+            "color": "green",
+            "multipleColors": false,
+            "multipleHeads": false,
+            "bbox": [
+              283,
+              13,
+              81,
+              33
+            ],
+            "source": "signal-review",
+            "signalContext": "single"
+          }
+        ]
+      },
+      {
+        "label": "bicycle",
+        "seconds": 0,
+        "scanMs": 4.199999999254942,
+        "elapsedMs": 195.19999999925494,
+        "totalMs": 199.39999999850988,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8956428507286773,
+            "bbox": [
+              252,
+              115,
+              142,
+              57
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.7574849426418062,
+            "bbox": [
+              105,
+              112,
+              39,
+              78
+            ]
+          },
+          {
+            "kind": "signal",
+            "color": "red",
+            "multipleColors": false,
+            "multipleHeads": false,
+            "bbox": [
+              280,
+              10,
+              77,
+              31
+            ],
+            "source": "signal-review",
+            "signalContext": "conflicting"
+          },
+          {
+            "kind": "signal",
+            "color": "green",
+            "multipleColors": false,
+            "multipleHeads": false,
+            "bbox": [
+              98,
+              43,
+              58,
+              24
+            ],
+            "source": "signal-review",
+            "signalContext": "conflicting"
+          },
+          {
+            "kind": "sign",
+            "cue": "round-blue",
+            "bbox": [
+              433,
+              53,
+              44,
+              44
+            ]
+          }
+        ]
+      },
+      {
+        "label": "sidewalk",
+        "seconds": 0,
+        "scanMs": 1.699999999254942,
+        "elapsedMs": 80.69999999925494,
+        "totalMs": 82.39999999850988,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.8879577762945701,
+            "bbox": [
+              103,
+              60,
+              55,
+              140
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.880218902681662,
+            "bbox": [
+              275,
+              53,
+              61,
+              135
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.8688408166598336,
+            "bbox": [
+              157,
+              67,
+              49,
+              136
+            ]
+          },
+          {
+            "kind": "bicycle",
+            "score": 0.7686878382444888,
+            "bbox": [
+              282,
+              120,
+              58,
+              105
+            ]
+          }
+        ]
+      },
+      {
+        "label": "scooter",
+        "seconds": 0,
+        "scanMs": 3.300000000745058,
+        "elapsedMs": 91.5,
+        "totalMs": 94.80000000074506,
+        "detections": [
+          {
+            "kind": "vehicle",
+            "score": 0.8570271748788585,
+            "bbox": [
+              263,
+              116,
+              72,
+              51
+            ]
+          }
+        ]
+      },
+      {
+        "label": "wheelchair",
+        "seconds": 0,
+        "scanMs": 2,
+        "elapsedMs": 159.19999999925494,
+        "totalMs": 161.19999999925494,
+        "detections": [
+          {
+            "kind": "person",
+            "score": 0.873533374825513,
+            "bbox": [
+              102,
+              92,
+              35,
+              89
+            ]
+          },
+          {
+            "kind": "vehicle",
+            "score": 0.843686719347474,
+            "bbox": [
+              377,
+              117,
+              72,
+              33
+            ]
+          },
+          {
+            "kind": "person",
+            "score": 0.8386437687156594,
+            "bbox": [
+              169,
+              105,
+              27,
+              68
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

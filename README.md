@@ -1,6 +1,6 @@
 # 自転車・電動キックボード・電動車いすの交通サポートアプリ
 
-**走りながら交通ルールを学び、違反や事故の予防を目指す、自転車の安全運転アシストアプリです。** スマートフォンの前方カメラから信号・人・自転車・車両などの候補を端末内で継続的に探し、その場で確認したいルールを短い音声で伝える仕組みを開発しています。
+**交通ルールを学び、違反や事故の予防につなげるための試作アプリです。** 3Dデモと停車中の前方カメラテストで、映像から人、自転車、車両、信号などの候補を探し、状況に応じた行動を音声で伝えます。日本語・英語対応。
 
 > **試作版。実運用・実走テストは行っていません。** ソフトウェアやサンプル映像での確認に限られ、正確性、安全性、予防効果は保証しません。公道の走行判断に使用せず、安全な場所に停止してお試しください。走行中の操作や画面の注視はしないでください。
 
@@ -8,7 +8,7 @@
 
 ### どう知らせるか
 
-- **赤に見える信号**　「赤信号かもしれません。従う信号を確認」。複数の信号があるときは対象を決めつけません。
+- **赤に見える信号**　「従う信号が赤の点灯なら、停止位置の手前で停止」。複数の信号があるときは対象を決めつけません。
 - **横断者や対向自転車の可能性**　歩行者への注意や、すれ違う間隔の確認を促します。カメラだけでは進路の交差や優先関係は特定できません。
 - **暗い、遅れている、判断がつかない**　古い検出結果で音声を出しません。音がないときにも危険はあり得ます。青信号でも発進は指示しません。
 
@@ -18,7 +18,7 @@
 
 ## Bicycle Rule Coach · Traffic support for bicycles, e-scooters and powered wheelchairs
 
-We are developing a bicycle safety assistant to help people learn traffic rules as they ride and prevent violations and crashes. It analyzes live camera frames on the device for possible signals, people, bicycles and vehicles. Short spoken reminders prompt riders to check their surroundings. The same detector can process the included 3D clip without camera access.
+Bicycle Rule Coach helps people explore Japanese road rules through interactive scenes and a stationary rear-camera test. Both analyze pixels locally and give short, situation-specific prompts in Japanese or English.
 
 **Experimental. No operational use or real-world riding tests.** Software checks and sample videos do not establish safety or effectiveness. Try it while safely stopped. Do not use it for decisions on public roads, operate the screen while moving, or treat silence or a green light as permission to proceed.
 
@@ -26,7 +26,7 @@ No accuracy or safety warranty is provided. The developers and providers disclai
 
 [Start the 3D simulation](live.html?lang=en) · [Safety and liability](safety.html#en) · [Privacy](privacy.html#en)
 
-### 3Dシミュレーション / Interactive simulator · v0.5
+### 3Dシミュレーション / Interactive simulator · v0.5.1
 
 [体験の手順](docs/ja/SIMULATOR.md) · [How to use the demo](docs/en/SIMULATOR.md)
 
@@ -34,9 +34,17 @@ No accuracy or safety warranty is provided. The developers and providers disclai
 
 Try six virtual streets from three viewpoints. The app analyses the rendered pixels. Compare the same frame with and without detection boxes. Travel follows a short fixed route at each location.
 
+### v0.5.1
+
+- 最初のシーンは自動で進み、次のシーンで停止します。スペースで前進・停止、左右キーで視点変更。上部の選択欄からシーンを変更できます。
+- Start moves automatically. The next scene waits for Space or Move. Use the arrows to look left and right. The street selector stays available.
+- カメラは停車確認が必要です。5秒後に映像を隠し、音声で案内します。走行中は見たり操作したりしないでください。
+- A five-second alignment preview precedes voice-first testing. Stay parked and keep your eyes off the phone while moving.
+- [新旧の測定結果と限界](docs/ja/DETECTION.md) · [Results and limitations](docs/en/DETECTION.md) · [Runtime and licenses](runtime/README.md)
+
 ### 試し方 / Trying the prototype
 
-下記のローカル起動手順で開き、「3Dで体験する」を選びます。ヘルプから「軽量3D映像で試す」を選べます。ライブ解析と録画は別のモードです。初回の検出モデル取得には通信が必要です。音声は同じ種類の候補が連続した場合に絞ります。解析に1秒を超えたコマは棄却します。表示時間は1コマの解析時間で、音声が聞こえるまでの遅延は含みません。
+下記のローカル起動手順で開き、「3Dデモを開始」を選びます。ヘルプから「軽量3D映像で試す」を選べます。ライブ解析と録画は別のモードです。初回の検出モデル取得には通信が必要です。音声は同じ種類の候補が連続した場合に絞ります。解析に1秒を超えたコマは棄却します。表示時間は1コマの解析時間で、音声が聞こえるまでの遅延は含みません。
 
 Serve the project over HTTPS or use the local server below. Select **Start 3D simulation**. The earlier clip is under **Help**. Recording is separate. Speech requires repeated observations. Frames taking more than one second to process are discarded. Displayed time measures frame processing only. No end-to-end latency is guaranteed.
 
@@ -73,6 +81,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 [カメラと音声](http://127.0.0.1:8000/live.html?lang=ja) · [Camera and voice](http://127.0.0.1:8000/live.html?lang=en) · [3D講習](http://127.0.0.1:8000/training/index.html?lang=ja) · [English](http://127.0.0.1:8000/training/index.html?lang=en)
 
-Run `node --test` from the repository root. The optional image model needs a network connection on first use. Read [program licensing](LICENSE), [voice credits](training/HTS-Voice-Mei-LICENSE.txt) and [footage credits](ride-footage.html) before redistributing.
+Run `node --test` from the repository root. All engine and prompt assets are bundled. Install or update the hosted app online. Read [program licensing](LICENSE), [voice credits](training/HTS-Voice-Mei-LICENSE.txt) and [footage credits](ride-footage.html) before redistributing.
 
-初回解析にはモデル取得のため通信が必要です。再配布の際はコード、音声、映像素材それぞれの利用条件を確認してください。
+ウェブ版の初回保存と更新には配信サイトへの接続が必要です。再配布の際はコード、音声、映像素材それぞれの利用条件を確認してください。

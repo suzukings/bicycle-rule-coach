@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: MIT
-// Local UI/integration checks. Run with Node + Playwright, BRC_MODEL_DIR
-// (unmodified model, shards, JS and WASM), and optionally BRC_CHROMIUM.
+// Run with Node + Playwright. Optionally set BRC_CHROMIUM or WEBKIT=1.
 // No network fallback, microphone, camera hardware, or audible speech.
 // Browser inference, the app, the MP4 decoder and canvas drawing are real.
 'use strict';
-const {chromium} = require('playwright');
+const {chromium,webkit} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -12,9 +11,9 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const prefix = '/bicycle-rule-coach/';
 const fixture = 'training/Bicycle_Rule_Coach_3D_Mobile.mp4';
-const assets = process.env.BRC_MODEL_DIR;
+
 const mime = {'.mjs':'text/javascript','.js':'text/javascript','.html':'text/html; charset=utf-8',
-  '.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm',
+  '.png':'image/png','.webmanifest':'application/manifest+json','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm',
   '.bin':'application/octet-stream','.mp3':'audio/mpeg','.mp4':'video/mp4','.jpg':'image/jpeg'};
 const server=http.createServer(async (req,res)=>{
   const pathname=new URL(req.url,'http://localhost').pathname;
@@ -76,7 +75,7 @@ function testDevices(clip) {
     const v=document.createElement('video');
     v.muted=true;
     v.playsInline=true;
-    v.src=clip;
+    v.src=URL.createObjectURL(new Blob([globalThis.brcBytes('Bicycle_Rule_Coach_3D_Mobile.mp4')],{type:'video/mp4'}));
     await v.play();
     function draw() {
       if (track.readyState==='ended') {
@@ -162,18 +161,12 @@ async function exercise(browser,base,lang) {
   const page=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,serviceWorkers:'block'});
   page.setDefaultTimeout(15000);
   const errors=[],denied=[],models=[];
-  page.on('pageerror',e=>errors.push(e.message));
+  page.on('pageerror',e=>{errors.push(e.message);console.error(e.message.slice(0,210));});
+  page.on('console',m=>{if(m.type()==='error'||m.text().startsWith('Setup failed'))console.error(m.text().slice(0,160));});
   await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
+    if(url.protocol==='blob:'||url.protocol==='data:')return route.continue();
     if (url.href.startsWith(base) && ['GET','HEAD'].includes(route.request().method())) return route.continue();
-    const name=path.basename(url.pathname);
-    if(['https://cdn.jsdelivr.net','https://storage.googleapis.com'].includes(url.origin) &&
-        /^(tf\.min\.js|coco-ssd\.min\.js|tf-backend-wasm\.min\.js|tfjs-backend-wasm[\w-]*\.wasm|model\.json|group1-shard[1-5]of5)$/.test(name)) {
-      models.push(name);
-      const body=await fs.promises.readFile(path.join(assets,name));
-      return route.fulfill({contentType:mime[path.extname(name)]||'application/octet-stream',
-        headers:{'access-control-allow-origin':'*'},body});
-    }
     denied.push(url.origin+url.pathname);
     return route.abort();
   });
@@ -190,10 +183,14 @@ async function exercise(browser,base,lang) {
   assert.deepEqual(models,[]);
   // Camera denied and a late permission result after Stop.
   await page.locator('#voice').uncheck();
+  assert.ok(await page.locator('#start').isDisabled());
+  await page.locator('#parked').check();
   await page.locator('#start').click();
   await stopped(page);
   assert.match(await page.locator('#status').textContent(),ja?/許可/:/blocked/i);
   await page.evaluate(()=>{testLive.camera='pending';});
+  assert.ok(await page.locator('#start').isDisabled());
+  await page.locator('#parked').check();
   await page.locator('#start').click();
   await page.waitForFunction(()=>typeof testLive.release==='function');
   await page.locator('#stop').click();
@@ -203,7 +200,7 @@ async function exercise(browser,base,lang) {
   assert.equal(await page.evaluate(()=>testLive.speech.length),0);
   assert.deepEqual(models,[]);
 
-  if(!ja) {
+  {
     await page.locator('#voice').check();
     await page.locator('#preview').click();
     await page.waitForFunction(()=>testLive.sound.some(v=>v.energy>0));
@@ -219,24 +216,18 @@ async function exercise(browser,base,lang) {
   await page.locator('#sample').click();
   await page.locator('#stage').waitFor();
   await page.waitForFunction(()=>testLive.frames.some(f=>f.drawn),null,{timeout:30000});
-  await page.waitForFunction(ja=>(ja ? testLive.speech : testLive.sound).some(s=>s.cue!=='loading'),ja,{timeout:25000});
+  await page.waitForFunction(()=>testLive.sound.some(s=>s.cue!=='loading'),ja,{timeout:25000});
   const sample=await page.evaluate(()=>({
     frames:testLive.frames.slice(),speech:testLive.speech.slice(),sound:testLive.sound.slice(),requests:testLive.requests.length,
     width:document.querySelector('#boxes').width,height:document.querySelector('#boxes').height,
-    backend:window.tf.getBackend()
+    backend:'YOLOX WASM'
   }));
   assert.equal(sample.requests,2);
   assert.deepEqual([sample.width,sample.height],[640,360]);
   assert.ok(sample.frames.some(f=>f.drawn&&f.objects.includes('×')&&/\d+\.\d{2}/.test(f.latency)));
   assert.ok(sample.frames.every(f=>f.drawn===f.objects.includes('×')));
-  assert.ok(sample.speech.every(s=>s.lang===(ja?'ja-JP':'en-US')));
-  if(ja)assert.ok(sample.speech.some(s=>s.cue!=='loading' && (ja?/[ぁ-龥]/u:/[a-z]/i).test(s.text)));
-  if(!ja) {
-    assert.equal(sample.speech.length,0);
-    assert.ok(sample.sound.length>=2 && sample.sound.every(a=>a.energy>3 && a.duration>1));
-    assert.ok(sample.sound[0].offset===0 && sample.sound[1].offset>0);
-  }
-  assert.ok(models.includes('model.json') && models.includes('group1-shard5of5'));
+  assert.equal(sample.speech.length,0);
+  assert.ok(sample.sound.length>0&&sample.sound.every(a=>a.energy>3 && a.duration>1 && a.offset>0));
   await layout(page,true);
   if (process.env.BRC_QA_DIR) await page.waitForFunction(()=>testLive.frames.some(f=>f.sample>3.75 && f.drawn),null,{timeout:15000});
   await page.locator('#hold').click();
@@ -282,10 +273,10 @@ async function exercise(browser,base,lang) {
     await page.locator('#feed').evaluate(v=>{v.currentTime=v.duration-.35;});
   }
   await stopped(page);
-  if(ja) assert.ok(await page.evaluate(()=>testLive.cancelled>0));
+  assert.equal(await page.evaluate(()=>testLive.speech.length),0);
   if(!ja) assert.match(await page.locator('#status').textContent(),/complete/i);
   const report={lang,backend:sample.backend,clipFirst:sample.frames.find(f=>f.drawn),
-    clipSpeech:(ja?sample.speech:sample.sound).find(s=>s.cue!=='loading')};
+    clipSpeech:sample.sound.find(s=>s.cue!=='loading')};
 
   // Exercise the camera path with a real MediaStream but no hardware.
   if(ja) {
@@ -293,7 +284,9 @@ async function exercise(browser,base,lang) {
     await page.locator('#mode').selectOption('wheelchair');
     await page.locator('#voice').uncheck();
     await page.evaluate(()=>{testLive.camera='stream';testLive.frames=[];testLive.speech=[];});
-    await page.locator('#start').click();
+    assert.ok(await page.locator('#start').isDisabled());
+  await page.locator('#parked').check();
+  await page.locator('#start').click();
     await page.waitForFunction(()=>testLive.frames.some(f=>f.drawn),null,{timeout:30000});
     report.simulatedCamera=await page.evaluate(()=>testLive.frames.find(f=>f.drawn));
     assert.ok(await page.evaluate(()=>{
@@ -302,6 +295,8 @@ async function exercise(browser,base,lang) {
         document.querySelector('#feed').srcObject?.getVideoTracks()[0]===testLive.tracks.at(-1);
     }));
     await layout(page,true);
+    await page.waitForSelector('body.shielded #shield',{state:'visible'});
+    assert.ok(await page.locator('.guidance').isHidden());
     await page.evaluate(()=>{testLive.blackout=true;});
     await page.waitForFunction(()=>testLive.frames.some(f=>f.cue==='dark'));
     assert.ok(await page.evaluate(()=>!testLive.ink() && !testLive.speech.length));
@@ -327,12 +322,12 @@ async function exercise(browser,base,lang) {
 }
 
 (async()=>{
-  if (!assets) throw new Error('Set BRC_MODEL_DIR to a local copy of the pinned JS, WASM and model files.');
+
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const base='http://127.0.0.1:'+server.address().port+prefix;
   let browser;
   try {
-    browser=await chromium.launch({executablePath:process.env.BRC_CHROMIUM,args:['--disable-gpu']});
+    browser=process.env.WEBKIT?await webkit.launch({executablePath:process.env.WK_BINARY}):await chromium.launch({executablePath:process.env.BRC_CHROMIUM,args:['--disable-gpu','--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run']});
     for (const lang of ['ja','en']) await exercise(browser,base,lang);
   } finally {
     await browser?.close();

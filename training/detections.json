@@ -1,33 +1,23 @@
 {
-  "chromium": "138.0.7204.0",
-  "backend": "wasm",
-  "setupMs": 1186.2,
+  "chromium": "159.0.8154.107",
+  "backend": "YOLOX Nano · WASM SIMD",
+  "setupMs": 1029,
   "width": 1280,
   "height": 720,
   "duration": 60,
   "frames": [
     {
       "seconds": 0.5,
-      "elapsedMs": 457.7,
+      "elapsedMs": 224.5,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6723,
+          "score": 0.7144,
           "bbox": [
-            318,
-            132,
-            17,
-            31
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.6052,
-          "bbox": [
-            450,
-            141,
-            26,
-            15
+            310,
+            124,
+            25,
+            73
           ]
         }
       ],
@@ -41,7 +31,8 @@
             24,
             73
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8621
         },
         {
           "label": "rider",
@@ -54,23 +45,50 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        0,
-        1
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 1.5,
-      "elapsedMs": 261.5,
+      "elapsedMs": 271.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6503,
+          "score": 0.8495,
           "bbox": [
             305,
-            127,
-            15,
-            85
+            124,
+            36,
+            92
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.6813,
+          "bbox": [
+            343,
+            131,
+            14,
+            39
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6542,
+          "bbox": [
+            501,
+            126,
+            85,
+            43
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.5526,
+          "bbox": [
+            344,
+            145,
+            9,
+            25
           ]
         }
       ],
@@ -84,7 +102,8 @@
             32,
             92
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8889
         },
         {
           "label": "rider",
@@ -94,7 +113,8 @@
             14,
             35
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7441
         },
         {
           "label": "bike",
@@ -104,35 +124,56 @@
             14,
             24
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.6261
         }
       ],
       "unmatchedIndices": [
-        0
+        2
       ]
     },
     {
       "seconds": 2.5,
-      "elapsedMs": 153,
+      "elapsedMs": 247.1,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7425,
+          "score": 0.8943,
           "bbox": [
-            286,
-            121,
-            52,
-            127
+            289,
+            116,
+            48,
+            135
           ]
         },
         {
           "kind": "person",
-          "score": 0.641,
+          "score": 0.7033,
           "bbox": [
-            345,
-            140,
-            20,
-            46
+            347,
+            123,
+            22,
+            66
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.392,
+          "bbox": [
+            616,
+            143,
+            24,
+            22
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.4234,
+          "bbox": [
+            350,
+            150,
+            14,
+            40
           ]
         }
       ],
@@ -147,7 +188,7 @@
             135
           ],
           "matchedIndex": 0,
-          "iou": 0.8206
+          "iou": 0.9375
         },
         {
           "label": "rider",
@@ -158,7 +199,7 @@
             51
           ],
           "matchedIndex": 1,
-          "iou": 0.547
+          "iou": 0.7126
         },
         {
           "label": "bike",
@@ -168,43 +209,56 @@
             22,
             39
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.6261
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        2
+      ]
     },
     {
       "seconds": 3.5,
-      "elapsedMs": 250.9,
+      "elapsedMs": 172.6,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8965,
+          "score": 0.8746,
           "bbox": [
-            357,
-            124,
-            47,
-            107
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.6759,
-          "bbox": [
-            546,
-            140,
-            33,
-            20
+            272,
+            108,
+            58,
+            170
           ]
         },
         {
           "kind": "person",
-          "score": 0.6879,
+          "score": 0.8312,
           "bbox": [
-            275,
-            111,
-            44,
-            165
+            361,
+            120,
+            42,
+            106
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.5874,
+          "bbox": [
+            365,
+            183,
+            33,
+            52
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.2477,
+          "bbox": [
+            362,
+            152,
+            41,
+            81
           ]
         }
       ],
@@ -218,8 +272,8 @@
             54,
             166
           ],
-          "matchedIndex": 2,
-          "iou": 0.7772
+          "matchedIndex": 0,
+          "iou": 0.9091
         },
         {
           "label": "rider",
@@ -229,8 +283,8 @@
             41,
             98
           ],
-          "matchedIndex": 0,
-          "iou": 0.7285
+          "matchedIndex": 1,
+          "iou": 0.8852
         },
         {
           "label": "bike",
@@ -240,35 +294,46 @@
             40,
             71
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.8163
         }
       ],
       "unmatchedIndices": [
-        1
+        2
       ]
     },
     {
       "seconds": 4,
-      "elapsedMs": 163.3,
+      "elapsedMs": 143.8,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8545,
+          "score": 0.8703,
           "bbox": [
-            377,
-            109,
-            72,
-            130
+            268,
+            106,
+            56,
+            160
           ]
         },
         {
           "kind": "person",
-          "score": 0.6288,
+          "score": 0.8659,
           "bbox": [
-            265,
-            114,
-            62,
-            137
+            378,
+            111,
+            68,
+            144
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.58,
+          "bbox": [
+            381,
+            189,
+            76,
+            107
           ]
         }
       ],
@@ -282,8 +347,8 @@
             53,
             159
           ],
-          "matchedIndex": 1,
-          "iou": 0.7517
+          "matchedIndex": 0,
+          "iou": 0.9067
         },
         {
           "label": "rider",
@@ -293,8 +358,8 @@
             64,
             145
           ],
-          "matchedIndex": 0,
-          "iou": 0.8062
+          "matchedIndex": 1,
+          "iou": 0.9226
         },
         {
           "label": "bike",
@@ -304,43 +369,54 @@
             68,
             107
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.6836
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 4.5,
-      "elapsedMs": 326.7,
+      "elapsedMs": 143.1,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9715,
+          "score": 0.8875,
           "bbox": [
-            452,
-            91,
-            142,
-            208
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.6896,
-          "bbox": [
-            541,
-            130,
-            33,
-            24
+            457,
+            90,
+            126,
+            210
           ]
         },
         {
           "kind": "person",
-          "score": 0.6202,
+          "score": 0.8716,
           "bbox": [
-            259,
-            117,
-            53,
-            126
+            255,
+            108,
+            57,
+            146
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.4756,
+          "bbox": [
+            417,
+            217,
+            100,
+            84
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.4016,
+          "bbox": [
+            395,
+            208,
+            217,
+            93
           ]
         }
       ],
@@ -354,8 +430,8 @@
             50,
             145
           ],
-          "matchedIndex": 2,
-          "iou": 0.8259
+          "matchedIndex": 1,
+          "iou": 0.8712
         },
         {
           "label": "rider",
@@ -366,7 +442,7 @@
             211
           ],
           "matchedIndex": 0,
-          "iou": 0.8555
+          "iou": 0.9717
         },
         {
           "label": "bike",
@@ -376,17 +452,29 @@
             182,
             92
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.8214
         }
       ],
       "unmatchedIndices": [
-        1
+        2
       ]
     },
     {
       "seconds": 4.9,
-      "elapsedMs": 312,
-      "detections": [],
+      "elapsedMs": 241.4,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8577,
+          "bbox": [
+            277,
+            108,
+            48,
+            136
+          ]
+        }
+      ],
       "scene": "river",
       "reference": [
         {
@@ -397,15 +485,27 @@
             46,
             137
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.9121
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 5.25,
-      "elapsedMs": 381.9,
-      "detections": [],
+      "elapsedMs": 300.8,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8292,
+          "bbox": [
+            292,
+            112,
+            41,
+            124
+          ]
+        }
+      ],
       "scene": "river",
       "reference": [
         {
@@ -416,15 +516,27 @@
             42,
             127
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.9531
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 6.5,
-      "elapsedMs": 369.4,
-      "detections": [],
+      "elapsedMs": 191.3,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8417,
+          "bbox": [
+            308,
+            124,
+            34,
+            97
+          ]
+        }
+      ],
       "scene": "river",
       "reference": [
         {
@@ -435,23 +547,24 @@
             33,
             102
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.9243
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 8.5,
-      "elapsedMs": 376.2,
+      "elapsedMs": 230.4,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6388,
+          "score": 0.8148,
           "bbox": [
-            312,
-            132,
-            26,
-            62
+            310,
+            126,
+            28,
+            75
           ]
         }
       ],
@@ -466,23 +579,23 @@
             74
           ],
           "matchedIndex": 0,
-          "iou": 0.8107
+          "iou": 0.8588
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 9.5,
-      "elapsedMs": 337.5,
+      "elapsedMs": 234.3,
       "detections": [
         {
-          "kind": "vehicle",
-          "score": 0.5915,
+          "kind": "person",
+          "score": 0.4093,
           "bbox": [
-            335,
-            132,
-            31,
-            13
+            212,
+            117,
+            17,
+            41
           ]
         }
       ],
@@ -496,7 +609,8 @@
             17,
             44
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8314
         },
         {
           "label": "van",
@@ -519,32 +633,30 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 10.5,
-      "elapsedMs": 323.3,
+      "elapsedMs": 261.1,
       "detections": [
         {
-          "kind": "vehicle",
-          "score": 0.7672,
+          "kind": "person",
+          "score": 0.7881,
           "bbox": [
-            337,
-            133,
-            37,
-            17
+            184,
+            111,
+            27,
+            74
           ]
         },
         {
-          "kind": "person",
-          "score": 0.6719,
+          "kind": "vehicle",
+          "score": 0.4438,
           "bbox": [
-            182,
-            117,
-            24,
-            55
+            335,
+            125,
+            35,
+            24
           ]
         },
         {
@@ -572,8 +684,8 @@
             24,
             68
           ],
-          "matchedIndex": 1,
-          "iou": 0.594
+          "matchedIndex": 0,
+          "iou": 0.8168
         },
         {
           "label": "van",
@@ -583,7 +695,8 @@
             34,
             27
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7035
         },
         {
           "label": "red",
@@ -596,36 +709,34 @@
           "matchedIndex": 2
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 11.5,
-      "elapsedMs": 353.5,
+      "elapsedMs": 253.8,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6822,
+          "score": 0.7527,
           "bbox": [
-            137,
+            135,
             105,
-            41,
-            105
+            44,
+            106
           ]
         },
         {
           "kind": "signal",
+          "score": 0.5339,
+          "bbox": [
+            289,
+            42,
+            34,
+            17
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            287.6234,
-            42.8981,
-            35.6482,
-            15.1235
-          ],
-          "source": "signal-review",
           "signalContext": "single"
         }
       ],
@@ -640,7 +751,7 @@
             98
           ],
           "matchedIndex": 0,
-          "iou": 0.865
+          "iou": 0.7985
         },
         {
           "label": "van",
@@ -667,16 +778,36 @@
     },
     {
       "seconds": 12.5,
-      "elapsedMs": 210.9,
+      "elapsedMs": 302.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9028,
+          "score": 0.8567,
           "bbox": [
             132,
-            93,
-            79,
-            130
+            83,
+            76,
+            137
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.8051,
+          "bbox": [
+            0,
+            102,
+            82,
+            54
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.3935,
+          "bbox": [
+            346,
+            97,
+            45,
+            34
           ]
         },
         {
@@ -705,7 +836,7 @@
             138
           ],
           "matchedIndex": 0,
-          "iou": 0.8506
+          "iou": 0.8876
         },
         {
           "label": "crosscar",
@@ -715,7 +846,8 @@
             79,
             51
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.9099
         },
         {
           "label": "van",
@@ -725,7 +857,8 @@
             43,
             34
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.9021
         },
         {
           "label": "red",
@@ -735,33 +868,33 @@
             8,
             8
           ],
-          "matchedIndex": 1
+          "matchedIndex": 3
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 13.5,
-      "elapsedMs": 347.3,
+      "elapsedMs": 197.7,
       "detections": [
         {
-          "kind": "vehicle",
-          "score": 0.5895,
+          "kind": "person",
+          "score": 0.8259,
           "bbox": [
-            131,
-            92,
-            114,
-            56
+            232,
+            69,
+            72,
+            155
           ]
         },
         {
-          "kind": "person",
-          "score": 0.8242,
+          "kind": "vehicle",
+          "score": 0.6899,
           "bbox": [
-            245,
-            93,
-            56,
-            137
+            132,
+            94,
+            109,
+            51
           ]
         }
       ],
@@ -775,8 +908,8 @@
             61,
             156
           ],
-          "matchedIndex": 1,
-          "iou": 0.7605
+          "matchedIndex": 0,
+          "iou": 0.813
         },
         {
           "label": "crosscar",
@@ -786,8 +919,8 @@
             119,
             53
           ],
-          "matchedIndex": 0,
-          "iou": 0.9087
+          "matchedIndex": 1,
+          "iou": 0.8814
         },
         {
           "label": "van",
@@ -814,31 +947,51 @@
     },
     {
       "seconds": 14.5,
-      "elapsedMs": 573.6,
+      "elapsedMs": 210.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7213,
+          "score": 0.7661,
           "bbox": [
-            345,
-            98,
-            61,
-            143
+            343,
+            93,
+            65,
+            152
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6336,
+          "bbox": [
+            373,
+            115,
+            111,
+            56
           ]
         },
         {
           "kind": "signal",
+          "score": 0.6223,
+          "bbox": [
+            287,
+            21,
+            35,
+            22
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            285.4377,
-            22.7347,
-            41.7945,
-            18.9975
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.3998,
+          "bbox": [
+            450,
+            120,
+            68,
+            28
+          ]
         }
       ],
       "scene": "junction",
@@ -852,7 +1005,7 @@
             153
           ],
           "matchedIndex": 0,
-          "iou": 0.8771
+          "iou": 0.8879
         },
         {
           "label": "crosscar",
@@ -862,7 +1015,8 @@
             135,
             49
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7019
         },
         {
           "label": "van",
@@ -882,58 +1036,60 @@
             8,
             9
           ],
-          "matchedIndex": 1
+          "matchedIndex": 2
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        3
+      ]
     },
     {
       "seconds": 15.5,
-      "elapsedMs": 545.8,
+      "elapsedMs": 220.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9769,
+          "score": 0.8656,
           "bbox": [
-            419,
-            106,
-            81,
-            139
+            415,
+            101,
+            87,
+            145
           ]
         },
         {
           "kind": "vehicle",
-          "score": 0.7725,
+          "score": 0.7711,
           "bbox": [
-            504,
+            498,
             124,
-            121,
-            49
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.6954,
-          "bbox": [
-            323,
-            127,
-            48,
-            29
+            135,
+            48
           ]
         },
         {
           "kind": "signal",
+          "score": 0.4842,
+          "bbox": [
+            262,
+            29,
+            37,
+            22
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            257.2396,
-            28.7891,
-            45.4658,
-            20.6663
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4283,
+          "bbox": [
+            320,
+            116,
+            49,
+            39
+          ]
         }
       ],
       "scene": "junction",
@@ -947,7 +1103,7 @@
             146
           ],
           "matchedIndex": 0,
-          "iou": 0.8763
+          "iou": 0.9469
         },
         {
           "label": "crosscar",
@@ -958,7 +1114,7 @@
             45
           ],
           "matchedIndex": 1,
-          "iou": 0.8302
+          "iou": 0.911
         },
         {
           "label": "van",
@@ -968,8 +1124,8 @@
             45,
             35
           ],
-          "matchedIndex": 2,
-          "iou": 0.6047
+          "matchedIndex": 3,
+          "iou": 0.8242
         },
         {
           "label": "red",
@@ -979,58 +1135,58 @@
             8,
             9
           ],
-          "matchedIndex": 3
+          "matchedIndex": 2
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 16.5,
-      "elapsedMs": 532.6,
+      "elapsedMs": 255.4,
       "detections": [
         {
           "kind": "person",
-          "score": 0.687,
+          "score": 0.8308,
           "bbox": [
-            452,
-            110,
+            455,
+            105,
             54,
-            122
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.6674,
-          "bbox": [
-            377,
-            132,
-            39,
-            21
-          ]
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.5891,
-          "bbox": [
-            265,
-            125,
-            48,
-            30
+            124
           ]
         },
         {
           "kind": "signal",
+          "score": 0.4949,
+          "bbox": [
+            193,
+            24,
+            45,
+            25
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            190.5269,
-            26.5794,
-            48.2212,
-            21.9188
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4753,
+          "bbox": [
+            259,
+            117,
+            50,
+            37
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4511,
+          "bbox": [
+            554,
+            130,
+            68,
+            31
+          ]
         }
       ],
       "scene": "junction",
@@ -1044,7 +1200,7 @@
             125
           ],
           "matchedIndex": 0,
-          "iou": 0.8387
+          "iou": 0.8773
         },
         {
           "label": "crosscar",
@@ -1054,7 +1210,8 @@
             84,
             37
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.6454
         },
         {
           "label": "van",
@@ -1065,7 +1222,7 @@
             35
           ],
           "matchedIndex": 2,
-          "iou": 0.6253
+          "iou": 0.8514
         },
         {
           "label": "red",
@@ -1075,30 +1232,38 @@
             9,
             9
           ],
-          "matchedIndex": 3
+          "matchedIndex": 1
         }
       ],
-      "unmatchedIndices": [
-        1
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 18.5,
-      "elapsedMs": 416.4,
+      "elapsedMs": 165.8,
       "detections": [
         {
           "kind": "signal",
+          "score": 0.4761,
+          "bbox": [
+            259,
+            47,
+            39,
+            20
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            256.846,
-            47.394,
-            44.088,
-            20.04
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4261,
+          "bbox": [
+            324,
+            143,
+            41,
+            28
+          ]
         }
       ],
       "scene": "junction",
@@ -1111,7 +1276,8 @@
             45,
             35
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.6573
         },
         {
           "label": "red",
@@ -1128,21 +1294,31 @@
     },
     {
       "seconds": 19.7,
-      "elapsedMs": 527.5,
+      "elapsedMs": 240.9,
       "detections": [
         {
           "kind": "signal",
+          "score": 0.5378,
+          "bbox": [
+            288,
+            74,
+            38,
+            22
+          ],
           "color": "red",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            289.3991,
-            75.4346,
-            38.1067,
-            17.3213
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4008,
+          "bbox": [
+            352,
+            174,
+            40,
+            24
+          ]
         }
       ],
       "scene": "junction",
@@ -1168,35 +1344,37 @@
           "matchedIndex": 0
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        1
+      ]
     },
     {
       "seconds": 19.75,
-      "elapsedMs": 406.7,
+      "elapsedMs": 120.4,
       "detections": [
         {
-          "kind": "vehicle",
-          "score": 0.6274,
-          "bbox": [
-            351,
-            167,
-            52,
-            29
-          ]
-        },
-        {
           "kind": "signal",
+          "score": 0.6749,
+          "bbox": [
+            290,
+            75,
+            38,
+            22
+          ],
           "color": "green",
           "multipleColors": false,
           "multipleHeads": false,
-          "bbox": [
-            289.002,
-            75.81,
-            39.336,
-            16.688
-          ],
-          "source": "signal-review",
           "signalContext": "single"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4005,
+          "bbox": [
+            354,
+            174,
+            38,
+            24
+          ]
         }
       ],
       "scene": "junction",
@@ -1209,8 +1387,7 @@
             45,
             35
           ],
-          "matchedIndex": 0,
-          "iou": 0.5933
+          "matchedIndex": null
         },
         {
           "label": "green",
@@ -1220,38 +1397,30 @@
             8,
             8
           ],
-          "matchedIndex": 1
+          "matchedIndex": 0
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        1
+      ]
     },
     {
       "seconds": 20.5,
-      "elapsedMs": 435,
+      "elapsedMs": 131.1,
       "detections": [
         {
           "kind": "signal",
-          "score": 0.7767,
-          "bbox": [
-            303,
-            61,
-            28,
-            23
-          ],
           "color": "green",
           "multipleColors": false,
           "multipleHeads": false,
-          "signalContext": "single"
-        },
-        {
-          "kind": "vehicle",
-          "score": 0.7124,
           "bbox": [
-            278,
-            159,
-            88,
-            34
-          ]
+            301.768,
+            63.54,
+            40.524,
+            17.192
+          ],
+          "source": "signal-review",
+          "signalContext": "single"
         }
       ],
       "scene": "junction",
@@ -1277,27 +1446,49 @@
           "matchedIndex": 0
         }
       ],
-      "unmatchedIndices": [
-        1
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 21.5,
-      "elapsedMs": 419.5,
+      "elapsedMs": 124.1,
       "detections": [
         {
           "kind": "signal",
-          "score": 0.7635,
+          "score": 0.645,
           "bbox": [
-            398,
-            33,
-            33,
-            22
+            169,
+            245,
+            22,
+            56
           ],
+          "color": "unknown",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "signalContext": "multiple"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.4537,
+          "bbox": [
+            459,
+            122,
+            59,
+            42
+          ]
+        },
+        {
+          "kind": "signal",
           "color": "green",
           "multipleColors": false,
           "multipleHeads": false,
-          "signalContext": "single"
+          "bbox": [
+            401.7946,
+            34.2891,
+            45.4658,
+            20.6663
+          ],
+          "source": "signal-review",
+          "signalContext": "multiple"
         }
       ],
       "scene": "junction",
@@ -1310,7 +1501,8 @@
             53,
             38
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8128
         },
         {
           "label": "green",
@@ -1320,33 +1512,35 @@
             8,
             9
           ],
-          "matchedIndex": 0
+          "matchedIndex": 2
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        0
+      ]
     },
     {
       "seconds": 22.8,
-      "elapsedMs": 297.6,
+      "elapsedMs": 135.8,
       "detections": [
         {
           "kind": "vehicle",
-          "score": 0.6656,
+          "score": 0.6482,
           "bbox": [
             521,
-            124,
-            93,
-            36
+            123,
+            102,
+            38
           ]
         },
         {
           "kind": "vehicle",
-          "score": 0.5636,
+          "score": 0.5322,
           "bbox": [
-            235,
-            126,
-            48,
-            29
+            227,
+            117,
+            49,
+            41
           ]
         },
         {
@@ -1375,7 +1569,7 @@
             35
           ],
           "matchedIndex": 0,
-          "iou": 0.8931
+          "iou": 0.8398
         },
         {
           "label": "van",
@@ -1386,7 +1580,7 @@
             35
           ],
           "matchedIndex": 1,
-          "iou": 0.5842
+          "iou": 0.8188
         },
         {
           "label": "green",
@@ -1403,21 +1597,45 @@
     },
     {
       "seconds": 23.5,
-      "elapsedMs": 283.7,
+      "elapsedMs": 179.3,
       "detections": [
         {
           "kind": "signal",
+          "score": 0.6085,
+          "bbox": [
+            245,
+            28,
+            38,
+            22
+          ],
           "color": "green",
           "multipleColors": false,
           "multipleHeads": false,
+          "signalContext": "multiple"
+        },
+        {
+          "kind": "signal",
+          "score": 0.569,
           "bbox": [
-            243.5256,
-            30.7756,
-            43.0238,
-            16.9487
+            242,
+            28,
+            15,
+            21
           ],
-          "source": "signal-review",
-          "signalContext": "single"
+          "color": "green",
+          "multipleColors": false,
+          "multipleHeads": false,
+          "signalContext": "multiple"
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.5435,
+          "bbox": [
+            307,
+            118,
+            44,
+            36
+          ]
         }
       ],
       "scene": "junction",
@@ -1430,7 +1648,8 @@
             45,
             36
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.9348
         },
         {
           "label": "green",
@@ -1443,40 +1662,42 @@
           "matchedIndex": 0
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        1
+      ]
     },
     {
       "seconds": 24.5,
-      "elapsedMs": 114.6,
+      "elapsedMs": 228.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7746,
+          "score": 0.8311,
           "bbox": [
-            352,
-            180,
-            15,
-            33
+            266,
+            161,
+            45,
+            141
           ]
         },
         {
           "kind": "person",
-          "score": 0.7573,
+          "score": 0.7748,
           "bbox": [
-            378,
-            172,
-            22,
-            64
+            363,
+            166,
+            29,
+            73
           ]
         },
         {
           "kind": "person",
-          "score": 0.6975,
+          "score": 0.7732,
           "bbox": [
-            268,
-            163,
-            44,
-            136
+            406,
+            176,
+            26,
+            68
           ]
         }
       ],
@@ -1490,8 +1711,8 @@
             44,
             136
           ],
-          "matchedIndex": 2,
-          "iou": 0.9419
+          "matchedIndex": 0,
+          "iou": 0.9431
         },
         {
           "label": "shopper1",
@@ -1501,7 +1722,8 @@
             21,
             71
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7043
         },
         {
           "label": "shopper2",
@@ -1511,7 +1733,8 @@
             21,
             65
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.7721
         },
         {
           "label": "shopper3",
@@ -1534,33 +1757,60 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        0,
-        1
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 25.5,
-      "elapsedMs": 104.6,
+      "elapsedMs": 269.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7387,
+          "score": 0.8277,
           "bbox": [
-            381,
-            155,
-            25,
-            72
+            278,
+            151,
+            37,
+            124
           ]
         },
         {
           "kind": "person",
-          "score": 0.6126,
+          "score": 0.822,
           "bbox": [
-            271,
+            384,
+            146,
+            35,
+            92
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7574,
+          "bbox": [
+            439,
+            159,
+            34,
+            85
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5469,
+          "bbox": [
+            248,
             157,
-            45,
-            112
+            23,
+            54
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5321,
+          "bbox": [
+            367,
+            157,
+            21,
+            52
           ]
         }
       ],
@@ -1574,8 +1824,8 @@
             42,
             122
           ],
-          "matchedIndex": 1,
-          "iou": 0.8615
+          "matchedIndex": 0,
+          "iou": 0.8684
         },
         {
           "label": "shopper1",
@@ -1585,7 +1835,8 @@
             29,
             89
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7855
         },
         {
           "label": "shopper2",
@@ -1595,7 +1846,8 @@
             28,
             81
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.7848
         },
         {
           "label": "shopper3",
@@ -1605,7 +1857,8 @@
             20,
             55
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.8268
         },
         {
           "label": "shopper4",
@@ -1615,75 +1868,64 @@
             17,
             51
           ],
-          "matchedIndex": null
+          "matchedIndex": 4,
+          "iou": 0.7665
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 26.5,
-      "elapsedMs": 108.3,
+      "elapsedMs": 254,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9615,
+          "score": 0.8848,
           "bbox": [
-            451,
-            140,
-            56,
-            125
+            457,
+            139,
+            53,
+            127
           ]
         },
         {
           "kind": "person",
-          "score": 0.9306,
+          "score": 0.8842,
           "bbox": [
-            382,
-            123,
-            60,
-            138
+            387,
+            121,
+            54,
+            145
           ]
         },
         {
           "kind": "person",
-          "score": 0.8354,
+          "score": 0.8676,
           "bbox": [
-            351,
-            140,
-            22,
-            54
+            246,
+            129,
+            41,
+            116
           ]
         },
         {
           "kind": "person",
-          "score": 0.7277,
+          "score": 0.8358,
           "bbox": [
-            247,
-            132,
-            40,
-            109
+            193,
+            136,
+            28,
+            72
           ]
         },
         {
           "kind": "person",
-          "score": 0.6739,
+          "score": 0.7617,
           "bbox": [
-            204,
-            140,
-            22,
-            60
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.6586,
-          "bbox": [
-            328,
-            150,
-            11,
-            18
+            348,
+            138,
+            26,
+            68
           ]
         }
       ],
@@ -1697,8 +1939,8 @@
             39,
             114
           ],
-          "matchedIndex": 3,
-          "iou": 0.9333
+          "matchedIndex": 2,
+          "iou": 0.9191
         },
         {
           "label": "shopper1",
@@ -1709,7 +1951,7 @@
             142
           ],
           "matchedIndex": 1,
-          "iou": 0.7978
+          "iou": 0.8886
         },
         {
           "label": "shopper2",
@@ -1720,7 +1962,7 @@
             125
           ],
           "matchedIndex": 0,
-          "iou": 0.7562
+          "iou": 0.8293
         },
         {
           "label": "shopper3",
@@ -1730,7 +1972,8 @@
             25,
             75
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.8388
         },
         {
           "label": "shopper4",
@@ -1740,57 +1983,54 @@
             23,
             65
           ],
-          "matchedIndex": 2,
-          "iou": 0.7946
+          "matchedIndex": 4,
+          "iou": 0.8456
         }
       ],
-      "unmatchedIndices": [
-        4,
-        5
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 27.5,
-      "elapsedMs": 143.1,
+      "elapsedMs": 264.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9818,
+          "score": 0.8767,
           "bbox": [
-            477,
-            93,
-            158,
-            206
+            473,
+            97,
+            155,
+            203
           ]
         },
         {
           "kind": "person",
-          "score": 0.806,
+          "score": 0.8267,
           "bbox": [
             237,
-            141,
-            40,
-            109
+            135,
+            39,
+            120
           ]
         },
         {
           "kind": "person",
-          "score": 0.7511,
+          "score": 0.8215,
           "bbox": [
-            140,
-            136,
-            43,
-            110
+            138,
+            137,
+            47,
+            113
           ]
         },
         {
           "kind": "person",
-          "score": 0.5609,
+          "score": 0.6351,
           "bbox": [
-            318,
-            158,
-            13,
-            17
+            359,
+            145,
+            36,
+            88
           ]
         }
       ],
@@ -1805,7 +2045,7 @@
             124
           ],
           "matchedIndex": 1,
-          "iou": 0.8402
+          "iou": 0.9437
         },
         {
           "label": "shopper1",
@@ -1816,7 +2056,7 @@
             205
           ],
           "matchedIndex": 0,
-          "iou": 0.911
+          "iou": 0.9333
         },
         {
           "label": "shopper2",
@@ -1837,7 +2077,7 @@
             117
           ],
           "matchedIndex": 2,
-          "iou": 0.8431
+          "iou": 0.8061
         },
         {
           "label": "shopper4",
@@ -1847,45 +2087,44 @@
             33,
             95
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.8544
         }
       ],
-      "unmatchedIndices": [
-        3
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 28.5,
-      "elapsedMs": 176.7,
+      "elapsedMs": 252.8,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9194,
+          "score": 0.9001,
           "bbox": [
-            428,
-            142,
+            56,
+            131,
+            89,
+            174
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8807,
+          "bbox": [
+            430,
+            138,
             57,
-            132
+            140
           ]
         },
         {
           "kind": "person",
-          "score": 0.6351,
-          "bbox": [
-            52,
-            135,
-            91,
-            167
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.6104,
+          "score": 0.8367,
           "bbox": [
             264,
-            142,
-            42,
-            100
+            136,
+            41,
+            110
           ]
         }
       ],
@@ -1900,7 +2139,7 @@
             112
           ],
           "matchedIndex": 2,
-          "iou": 0.7772
+          "iou": 0.8354
         },
         {
           "label": "shopper3",
@@ -1910,8 +2149,8 @@
             71,
             167
           ],
-          "matchedIndex": 1,
-          "iou": 0.7637
+          "matchedIndex": 0,
+          "iou": 0.7657
         },
         {
           "label": "shopper4",
@@ -1921,34 +2160,34 @@
             54,
             142
           ],
-          "matchedIndex": 0,
-          "iou": 0.8536
+          "matchedIndex": 1,
+          "iou": 0.9347
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 29.5,
-      "elapsedMs": 139.3,
+      "elapsedMs": 238.4,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6677,
+          "score": 0.8361,
           "bbox": [
-            360,
-            150,
-            13,
-            21
+            577,
+            127,
+            63,
+            176
           ]
         },
         {
           "kind": "person",
-          "score": 0.6401,
+          "score": 0.8307,
           "bbox": [
-            287,
-            132,
+            286,
+            129,
             34,
-            94
+            98
           ]
         }
       ],
@@ -1963,7 +2202,7 @@
             98
           ],
           "matchedIndex": 1,
-          "iou": 0.9054
+          "iou": 0.96
         },
         {
           "label": "shopper4",
@@ -1973,25 +2212,24 @@
             58,
             176
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8528
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 30.5,
-      "elapsedMs": 191.3,
+      "elapsedMs": 287.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9248,
+          "score": 0.8369,
           "bbox": [
             271,
-            139,
-            30,
-            85
+            137,
+            29,
+            90
           ]
         }
       ],
@@ -2006,23 +2244,23 @@
             91
           ],
           "matchedIndex": 0,
-          "iou": 0.8757
+          "iou": 0.9355
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 31.5,
-      "elapsedMs": 179.4,
+      "elapsedMs": 214.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7475,
+          "score": 0.8261,
           "bbox": [
-            255,
-            142,
-            26,
-            72
+            254,
+            141,
+            27,
+            73
           ]
         }
       ],
@@ -2037,23 +2275,23 @@
             74
           ],
           "matchedIndex": 0,
-          "iou": 0.9018
+          "iou": 0.9254
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 32.5,
-      "elapsedMs": 313.2,
+      "elapsedMs": 199.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.582,
+          "score": 0.8155,
           "bbox": [
-            278,
-            139,
-            20,
-            49
+            276,
+            134,
+            22,
+            61
           ]
         }
       ],
@@ -2068,33 +2306,23 @@
             62
           ],
           "matchedIndex": 0,
-          "iou": 0.6891
+          "iou": 0.9104
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 33.5,
-      "elapsedMs": 354.9,
+      "elapsedMs": 142.7,
       "detections": [
         {
-          "kind": "person",
-          "score": 0.6616,
+          "kind": "vehicle",
+          "score": 0.5371,
           "bbox": [
-            253,
-            146,
-            11,
-            31
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.7235,
-          "bbox": [
-            294,
-            139,
-            10,
-            30
+            365,
+            129,
+            97,
+            70
           ]
         },
         {
@@ -2118,8 +2346,7 @@
             11,
             32
           ],
-          "matchedIndex": 1,
-          "iou": 0.8523
+          "matchedIndex": null
         },
         {
           "label": "far",
@@ -2149,7 +2376,8 @@
             91,
             64
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8577
         },
         {
           "label": "blue",
@@ -2159,56 +2387,54 @@
             39,
             40
           ],
-          "matchedIndex": 2,
+          "matchedIndex": 1,
           "iou": 0.95
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 34.5,
-      "elapsedMs": 468.7,
+      "elapsedMs": 272.5,
       "detections": [
         {
           "kind": "vehicle",
-          "score": 0.7766,
+          "score": 0.734,
           "bbox": [
-            420,
-            142,
-            75,
+            423,
+            143,
+            67,
+            34
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.6988,
+          "bbox": [
+            356,
+            133,
+            61,
+            46
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5719,
+          "bbox": [
+            305,
+            138,
+            14,
             36
           ]
         },
         {
           "kind": "vehicle",
-          "score": 0.7086,
+          "score": 0.5683,
           "bbox": [
             493,
-            117,
-            146,
-            181
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.7055,
-          "bbox": [
-            305,
-            136,
-            12,
-            38
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.6231,
-          "bbox": [
-            258,
-            140,
-            13,
-            42
+            119,
+            147,
+            172
           ]
         },
         {
@@ -2233,7 +2459,7 @@
             38
           ],
           "matchedIndex": 2,
-          "iou": 0.8775
+          "iou": 0.883
         },
         {
           "label": "far",
@@ -2243,8 +2469,7 @@
             15,
             45
           ],
-          "matchedIndex": 3,
-          "iou": 0.7747
+          "matchedIndex": null
         },
         {
           "label": "car0",
@@ -2254,8 +2479,8 @@
             146,
             183
           ],
-          "matchedIndex": 1,
-          "iou": 0.9757
+          "matchedIndex": 3,
+          "iou": 0.9339
         },
         {
           "label": "car1",
@@ -2266,7 +2491,7 @@
             33
           ],
           "matchedIndex": 0,
-          "iou": 0.8189
+          "iou": 0.9706
         },
         {
           "label": "car4",
@@ -2276,7 +2501,8 @@
             52,
             41
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.7098
         },
         {
           "label": "blue",
@@ -2294,46 +2520,46 @@
     },
     {
       "seconds": 35.5,
-      "elapsedMs": 290.6,
+      "elapsedMs": 212.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8412,
+          "score": 0.5941,
           "bbox": [
-            345,
-            143,
+            293,
+            140,
             16,
-            39
+            41
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.5306,
+          "bbox": [
+            340,
+            137,
+            18,
+            45
           ]
         },
         {
           "kind": "vehicle",
-          "score": 0.8008,
+          "score": 0.4671,
           "bbox": [
-            427,
-            62,
-            188,
-            162
+            566,
+            144,
+            73,
+            62
           ]
         },
         {
-          "kind": "person",
-          "score": 0.7665,
+          "kind": "vehicle",
+          "score": 0.4663,
           "bbox": [
-            287,
-            143,
-            14,
+            374,
+            132,
+            48,
             38
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.5531,
-          "bbox": [
-            327,
-            147,
-            11,
-            30
           ]
         }
       ],
@@ -2347,8 +2573,8 @@
             16,
             47
           ],
-          "matchedIndex": 0,
-          "iou": 0.5154
+          "matchedIndex": 1,
+          "iou": 0.8551
         },
         {
           "label": "far",
@@ -2358,7 +2584,8 @@
             16,
             45
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8081
         },
         {
           "label": "car0",
@@ -2378,7 +2605,8 @@
             74,
             59
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.9394
         },
         {
           "label": "car2",
@@ -2398,7 +2626,8 @@
             39,
             31
           ],
-          "matchedIndex": null
+          "matchedIndex": 3,
+          "iou": 0.6628
         },
         {
           "label": "blue",
@@ -2411,16 +2640,33 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        1,
-        2,
-        3
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 36.5,
-      "elapsedMs": 430.1,
-      "detections": [],
+      "elapsedMs": 290.1,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7308,
+          "bbox": [
+            357,
+            129,
+            23,
+            63
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.5929,
+          "bbox": [
+            424,
+            131,
+            62,
+            48
+          ]
+        }
+      ],
       "scene": "avenue",
       "reference": [
         {
@@ -2431,7 +2677,8 @@
             20,
             63
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8441
         },
         {
           "label": "far",
@@ -2451,7 +2698,8 @@
             68,
             49
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8401
         },
         {
           "label": "car2",
@@ -2478,26 +2726,36 @@
     },
     {
       "seconds": 37.5,
-      "elapsedMs": 318.4,
+      "elapsedMs": 185.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7748,
+          "score": 0.7666,
           "bbox": [
-            314,
-            115,
-            28,
-            72
+            316,
+            114,
+            26,
+            76
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.5565,
+          "bbox": [
+            456,
+            114,
+            90,
+            52
           ]
         },
         {
           "kind": "person",
-          "score": 0.6302,
+          "score": 0.4452,
           "bbox": [
-            275,
-            124,
-            16,
-            39
+            272,
+            120,
+            15,
+            45
           ]
         }
       ],
@@ -2512,7 +2770,7 @@
             76
           ],
           "matchedIndex": 0,
-          "iou": 0.8507
+          "iou": 0.9615
         },
         {
           "label": "far",
@@ -2522,8 +2780,8 @@
             16,
             47
           ],
-          "matchedIndex": 1,
-          "iou": 0.5154
+          "matchedIndex": 2,
+          "iou": 0.8605
         },
         {
           "label": "car0",
@@ -2543,7 +2801,8 @@
             89,
             47
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8938
         },
         {
           "label": "car4",
@@ -2560,16 +2819,36 @@
     },
     {
       "seconds": 38.5,
-      "elapsedMs": 130.3,
+      "elapsedMs": 151.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.5871,
+          "score": 0.8299,
           "bbox": [
-            294,
-            114,
-            39,
-            94
+            292,
+            116,
+            33,
+            88
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.7328,
+          "bbox": [
+            523,
+            146,
+            117,
+            148
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.3914,
+          "bbox": [
+            529,
+            98,
+            110,
+            93
           ]
         }
       ],
@@ -2584,7 +2863,7 @@
             97
           ],
           "matchedIndex": 0,
-          "iou": 0.7752
+          "iou": 0.8571
         },
         {
           "label": "far",
@@ -2614,7 +2893,8 @@
             110,
             72
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.7618
         },
         {
           "label": "car3",
@@ -2624,23 +2904,34 @@
             114,
             137
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8297
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 39.5,
-      "elapsedMs": 128.9,
+      "elapsedMs": 167.1,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8579,
+          "score": 0.8191,
           "bbox": [
-            285,
-            120,
-            49,
-            121
+            289,
+            118,
+            43,
+            128
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.683,
+          "bbox": [
+            376,
+            142,
+            112,
+            61
           ]
         }
       ],
@@ -2655,7 +2946,7 @@
             131
           ],
           "matchedIndex": 0,
-          "iou": 0.7647
+          "iou": 0.9104
         },
         {
           "label": "far",
@@ -2685,23 +2976,34 @@
             112,
             61
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.9365
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 40.5,
-      "elapsedMs": 214.3,
+      "elapsedMs": 106.3,
       "detections": [
         {
           "kind": "person",
-          "score": 0.7501,
+          "score": 0.8869,
           "bbox": [
-            288,
-            118,
-            58,
-            160
+            289,
+            117,
+            56,
+            171
+          ]
+        },
+        {
+          "kind": "vehicle",
+          "score": 0.7286,
+          "bbox": [
+            346,
+            143,
+            48,
+            34
           ]
         }
       ],
@@ -2716,7 +3018,7 @@
             171
           ],
           "matchedIndex": 0,
-          "iou": 0.8547
+          "iou": 0.9316
         },
         {
           "label": "far",
@@ -2736,23 +3038,34 @@
             52,
             32
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8727
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 41.5,
-      "elapsedMs": 386.5,
+      "elapsedMs": 226.2,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6626,
+          "score": 0.63,
           "bbox": [
             262,
-            147,
-            16,
-            32
+            132,
+            18,
+            46
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.4676,
+          "bbox": [
+            318,
+            133,
+            13,
+            28
           ]
         }
       ],
@@ -2766,7 +3079,8 @@
             10,
             24
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.5729
         },
         {
           "label": "jogger",
@@ -2777,7 +3091,7 @@
             47
           ],
           "matchedIndex": 0,
-          "iou": 0.582
+          "iou": 0.872
         },
         {
           "label": "blue",
@@ -2794,26 +3108,26 @@
     },
     {
       "seconds": 42.5,
-      "elapsedMs": 349.2,
+      "elapsedMs": 191.6,
       "detections": [
         {
           "kind": "person",
-          "score": 0.6871,
+          "score": 0.6399,
           "bbox": [
-            252,
-            136,
-            18,
-            45
+            322,
+            132,
+            16,
+            37
           ]
         },
         {
           "kind": "person",
-          "score": 0.5562,
+          "score": 0.6178,
           "bbox": [
-            323,
+            258,
             133,
-            16,
-            33
+            19,
+            52
           ]
         }
       ],
@@ -2837,8 +3151,8 @@
             13,
             34
           ],
-          "matchedIndex": 1,
-          "iou": 0.7108
+          "matchedIndex": 0,
+          "iou": 0.6731
         },
         {
           "label": "jogger",
@@ -2848,7 +3162,8 @@
             18,
             55
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8983
         },
         {
           "label": "blue",
@@ -2861,14 +3176,33 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 43.5,
-      "elapsedMs": 276.5,
-      "detections": [],
+      "elapsedMs": 197.7,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7331,
+          "bbox": [
+            337,
+            129,
+            18,
+            55
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.582,
+          "bbox": [
+            259,
+            134,
+            20,
+            56
+          ]
+        }
+      ],
       "scene": "greenway",
       "reference": [
         {
@@ -2889,7 +3223,8 @@
             20,
             46
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.7364
         },
         {
           "label": "jogger",
@@ -2899,15 +3234,47 @@
             20,
             60
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8471
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 44.5,
-      "elapsedMs": 298.8,
-      "detections": [],
+      "elapsedMs": 223.2,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.8169,
+          "bbox": [
+            353,
+            125,
+            36,
+            84
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7222,
+          "bbox": [
+            245,
+            134,
+            22,
+            57
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.765,
+          "bbox": [
+            355,
+            160,
+            27,
+            53
+          ]
+        }
+      ],
       "scene": "greenway",
       "reference": [
         {
@@ -2918,7 +3285,8 @@
             31,
             56
           ],
-          "matchedIndex": null
+          "matchedIndex": 2,
+          "iou": 0.7703
         },
         {
           "label": "rider",
@@ -2928,7 +3296,8 @@
             33,
             77
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8204
         },
         {
           "label": "jogger",
@@ -2938,33 +3307,54 @@
             21,
             61
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8946
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 45.5,
-      "elapsedMs": 305.5,
+      "elapsedMs": 115.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9509,
+          "score": 0.7867,
           "bbox": [
-            395,
-            118,
-            72,
-            135
+            398,
+            112,
+            69,
+            150
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7795,
+          "bbox": [
+            213,
+            132,
+            23,
+            59
           ]
         },
         {
           "kind": "bicycle",
-          "score": 0.8048,
+          "score": 0.7776,
           "bbox": [
-            381,
-            183,
-            89,
-            106
+            383,
+            179,
+            92,
+            122
+          ]
+        },
+        {
+          "kind": "bicycle",
+          "score": 0.4539,
+          "bbox": [
+            300,
+            175,
+            179,
+            128
           ]
         }
       ],
@@ -2978,8 +3368,8 @@
             89,
             119
           ],
-          "matchedIndex": 1,
-          "iou": 0.767
+          "matchedIndex": 2,
+          "iou": 0.9032
         },
         {
           "label": "rider",
@@ -2990,7 +3380,7 @@
             150
           ],
           "matchedIndex": 0,
-          "iou": 0.8547
+          "iou": 0.9725
         },
         {
           "label": "jogger",
@@ -3000,15 +3390,29 @@
             21,
             63
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8598
         }
       ],
-      "unmatchedIndices": []
+      "unmatchedIndices": [
+        3
+      ]
     },
     {
       "seconds": 46.5,
-      "elapsedMs": 316.8,
-      "detections": [],
+      "elapsedMs": 231.5,
+      "detections": [
+        {
+          "kind": "person",
+          "score": 0.7677,
+          "bbox": [
+            235,
+            132,
+            20,
+            53
+          ]
+        }
+      ],
       "scene": "greenway",
       "reference": [
         {
@@ -3019,23 +3423,24 @@
             18,
             55
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8704
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 47.5,
-      "elapsedMs": 272.4,
+      "elapsedMs": 169.1,
       "detections": [
         {
           "kind": "person",
-          "score": 0.556,
+          "score": 0.754,
           "bbox": [
-            271,
-            135,
-            16,
-            39
+            268,
+            134,
+            17,
+            43
           ]
         }
       ],
@@ -3050,45 +3455,15 @@
             47
           ],
           "matchedIndex": 0,
-          "iou": 0.6578
+          "iou": 0.8654
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 48.5,
-      "elapsedMs": 372.5,
+      "elapsedMs": 105.2,
       "detections": [
-        {
-          "kind": "person",
-          "score": 0.7303,
-          "bbox": [
-            312,
-            131,
-            12,
-            30
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.8102,
-          "bbox": [
-            307,
-            129,
-            10,
-            29
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.5807,
-          "bbox": [
-            297,
-            133,
-            8,
-            25
-          ]
-        },
         {
           "kind": "sign",
           "cue": "round-blue",
@@ -3110,8 +3485,7 @@
             10,
             33
           ],
-          "matchedIndex": 0,
-          "iou": 0.6084
+          "matchedIndex": null
         },
         {
           "label": "neighbourB",
@@ -3131,37 +3505,34 @@
             38,
             40
           ],
-          "matchedIndex": 3,
+          "matchedIndex": 0,
           "iou": 0.925
         }
       ],
-      "unmatchedIndices": [
-        1,
-        2
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 49.5,
-      "elapsedMs": 362.5,
+      "elapsedMs": 156.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.5795,
+          "score": 0.5355,
           "bbox": [
-            313,
-            132,
-            14,
-            34
+            299,
+            130,
+            16,
+            35
           ]
         },
         {
           "kind": "person",
-          "score": 0.6957,
+          "score": 0.5231,
           "bbox": [
-            303,
-            130,
-            12,
-            33
+            317,
+            126,
+            14,
+            39
           ]
         },
         {
@@ -3185,8 +3556,8 @@
             13,
             37
           ],
-          "matchedIndex": 0,
-          "iou": 0.5024
+          "matchedIndex": 1,
+          "iou": 0.881
         },
         {
           "label": "neighbourB",
@@ -3196,8 +3567,8 @@
             12,
             37
           ],
-          "matchedIndex": 1,
-          "iou": 0.6471
+          "matchedIndex": 0,
+          "iou": 0.7192
         },
         {
           "label": "blue",
@@ -3215,26 +3586,26 @@
     },
     {
       "seconds": 50.5,
-      "elapsedMs": 470.3,
+      "elapsedMs": 215.8,
       "detections": [
         {
           "kind": "person",
-          "score": 0.5793,
+          "score": 0.6559,
           "bbox": [
-            317,
-            133,
-            14,
-            41
+            321,
+            130,
+            17,
+            44
           ]
         },
         {
           "kind": "person",
-          "score": 0.7165,
+          "score": 0.6512,
           "bbox": [
-            300,
+            302,
             131,
-            17,
-            45
+            16,
+            43
           ]
         }
       ],
@@ -3248,7 +3619,8 @@
             15,
             46
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8134
         },
         {
           "label": "neighbourB",
@@ -3259,7 +3631,7 @@
             45
           ],
           "matchedIndex": 1,
-          "iou": 0.8462
+          "iou": 0.8983
         },
         {
           "label": "blue",
@@ -3272,22 +3644,30 @@
           "matchedIndex": null
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 51.5,
-      "elapsedMs": 265.3,
+      "elapsedMs": 453.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8442,
+          "score": 0.8117,
           "bbox": [
-            314,
+            324,
+            127,
+            24,
+            57
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.7445,
+          "bbox": [
+            301,
             129,
             19,
-            53
+            56
           ]
         }
       ],
@@ -3301,7 +3681,8 @@
             19,
             58
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.7333
         },
         {
           "label": "neighbourB",
@@ -3311,35 +3692,34 @@
             19,
             58
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.9655
         }
       ],
-      "unmatchedIndices": [
-        0
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 52.5,
-      "elapsedMs": 324.4,
+      "elapsedMs": 201.3,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8448,
+          "score": 0.7881,
           "bbox": [
-            309,
-            129,
-            22,
-            60
+            299,
+            131,
+            25,
+            63
           ]
         },
         {
           "kind": "person",
-          "score": 0.6182,
+          "score": 0.7799,
           "bbox": [
-            346,
-            135,
-            15,
-            47
+            327,
+            122,
+            25,
+            67
           ]
         }
       ],
@@ -3353,7 +3733,8 @@
             23,
             67
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.894
         },
         {
           "label": "neighbourB",
@@ -3363,46 +3744,34 @@
             22,
             67
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.8334
         }
       ],
-      "unmatchedIndices": [
-        0,
-        1
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 53.5,
-      "elapsedMs": 134.5,
+      "elapsedMs": 181.9,
       "detections": [
         {
           "kind": "person",
-          "score": 0.866,
+          "score": 0.8235,
           "bbox": [
-            284,
-            131,
-            22,
-            67
+            289,
+            125,
+            33,
+            84
           ]
         },
         {
           "kind": "person",
-          "score": 0.8585,
+          "score": 0.8022,
           "bbox": [
-            309,
-            128,
-            25,
-            73
-          ]
-        },
-        {
-          "kind": "person",
-          "score": 0.8412,
-          "bbox": [
-            336,
-            129,
-            23,
-            68
+            323,
+            123,
+            29,
+            77
           ]
         }
       ],
@@ -3416,7 +3785,8 @@
             25,
             77
           ],
-          "matchedIndex": null
+          "matchedIndex": 1,
+          "iou": 0.8621
         },
         {
           "label": "neighbourB",
@@ -3426,27 +3796,34 @@
             25,
             76
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.6854
         }
       ],
-      "unmatchedIndices": [
-        0,
-        1,
-        2
-      ]
+      "unmatchedIndices": []
     },
     {
       "seconds": 54.5,
-      "elapsedMs": 168.7,
+      "elapsedMs": 172,
       "detections": [
         {
           "kind": "person",
-          "score": 0.979,
+          "score": 0.8619,
           "bbox": [
-            274,
-            125,
-            36,
-            90
+            316,
+            118,
+            35,
+            94
+          ]
+        },
+        {
+          "kind": "person",
+          "score": 0.8139,
+          "bbox": [
+            275,
+            123,
+            35,
+            94
           ]
         }
       ],
@@ -3460,7 +3837,8 @@
             29,
             97
           ],
-          "matchedIndex": null
+          "matchedIndex": 0,
+          "iou": 0.7918
         },
         {
           "label": "neighbourB",
@@ -3470,34 +3848,34 @@
             31,
             97
           ],
-          "matchedIndex": 0,
-          "iou": 0.8071
+          "matchedIndex": 1,
+          "iou": 0.8279
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 55.5,
-      "elapsedMs": 114.1,
+      "elapsedMs": 153,
       "detections": [
         {
           "kind": "person",
-          "score": 0.9493,
+          "score": 0.8624,
           "bbox": [
-            271,
-            125,
-            47,
-            113
+            272,
+            124,
+            43,
+            117
           ]
         },
         {
           "kind": "person",
-          "score": 0.6031,
+          "score": 0.8116,
           "bbox": [
-            330,
-            124,
-            39,
-            109
+            325,
+            117,
+            43,
+            118
           ]
         }
       ],
@@ -3512,7 +3890,7 @@
             119
           ],
           "matchedIndex": 1,
-          "iou": 0.6554
+          "iou": 0.8313
         },
         {
           "label": "neighbourB",
@@ -3523,33 +3901,33 @@
             120
           ],
           "matchedIndex": 0,
-          "iou": 0.7699
+          "iou": 0.8641
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 56.5,
-      "elapsedMs": 95.4,
+      "elapsedMs": 154.7,
       "detections": [
         {
           "kind": "person",
-          "score": 0.8585,
+          "score": 0.8776,
           "bbox": [
-            278,
-            127,
-            65,
-            138
+            279,
+            126,
+            56,
+            149
           ]
         },
         {
           "kind": "person",
-          "score": 0.6335,
+          "score": 0.8698,
           "bbox": [
-            349,
-            120,
-            55,
-            138
+            350,
+            114,
+            52,
+            154
           ]
         }
       ],
@@ -3564,7 +3942,7 @@
             151
           ],
           "matchedIndex": 1,
-          "iou": 0.8219
+          "iou": 0.8883
         },
         {
           "label": "neighbourB",
@@ -3575,14 +3953,14 @@
             152
           ],
           "matchedIndex": 0,
-          "iou": 0.7003
+          "iou": 0.8599
         }
       ],
       "unmatchedIndices": []
     },
     {
       "seconds": 57.5,
-      "elapsedMs": 330,
+      "elapsedMs": 103.8,
       "detections": [],
       "scene": "credits",
       "reference": [],
@@ -3590,7 +3968,7 @@
     },
     {
       "seconds": 59.5,
-      "elapsedMs": 304.3,
+      "elapsedMs": 81.3,
       "detections": [],
       "scene": "credits",
       "reference": [],
@@ -3609,16 +3987,18 @@
   "timingMs": {
     "n": 58,
     "within1000ms": 58,
-    "min": 95.4,
-    "median": 312.6,
-    "p95": 532.6,
-    "max": 573.6
+    "min": 105.2,
+    "median": 211.55,
+    "p95": 300.8,
+    "max": 453.7
   },
   "videoSha256": "003ddc8545f7437fdd404930b52788213baf85c024697424027e3c052a3fcadb",
   "codeSha256": {
     "training/frame.mjs": "ca82f7b859bf89c81f441adfeee061f45a99a275a3e50066094d1210c296b2ae",
-    "src/ride-detection.mjs": "85f6ced680f9f5f555daa16d6c377bd5705889651591c76df465784541a6092a",
-    "src/vision.mjs": "8de14cdd08586364e508f351330534a0aa986801667df3cb9a4fd42894d82c20",
+    "src/ride-detection.mjs": "feeb149e47aab5be618783422d9e1717e3a503a398b887236687a9e0295d8353",
+    "src/vision.mjs": "05f29eb603af64c2ca6cd06f6383d47348c2d27416deaba9bc9b8840cf9c7759",
+    "src/objects.mjs": "30be9cc2a2e7cb0fccf77de1f5d57725e0c1b40d3abf7cdb2ba36fc10d75d486",
+    "runtime/engine-051.js": "0acd47201435d2d6298dc7c15486ecbe2ada6f6b8b36fdfe2f1b0b391df8ccfa",
     "src/road-evidence.mjs": "abcc93fa1a532d96456a28d6c4a3f3e27f6501d966610aa81d7004f91ae45b69",
     "src/signal-review-adapter.mjs": "9f0998bab37724921f79d8a10aa5c1c52ed8b88036672ff81c0a47bc45275d17",
     "src/ride-video.mjs": "35f8dd963bc6e6941debba60c2291c1abde3a44bcc63db00e0a6641247f9daad"
@@ -3626,19 +4006,19 @@
   "summary": {
     "overall": {
       "pedestrian": {
-        "hits": 48,
+        "hits": 75,
         "total": 87
       },
       "rider": {
-        "hits": 6,
+        "hits": 10,
         "total": 11
       },
       "bicycle": {
-        "hits": 1,
+        "hits": 7,
         "total": 9
       },
       "vehicle": {
-        "hits": 9,
+        "hits": 26,
         "total": 42
       },
       "red": {
@@ -3659,36 +4039,38 @@
         "frames": 10,
         "matched": {
           "pedestrian": {
-            "hits": 5,
+            "hits": 10,
             "total": 10
           },
           "rider": {
-            "hits": 4,
+            "hits": 5,
             "total": 6
           },
           "bicycle": {
-            "hits": 0,
+            "hits": 5,
             "total": 5
           }
         },
         "framesWithAny": {
-          "pedestrian": 5,
-          "rider": 4
+          "pedestrian": 10,
+          "rider": 5,
+          "bicycle": 5
         },
         "framesWithAll": {
-          "pedestrian": 5,
-          "rider": 4
+          "pedestrian": 10,
+          "rider": 5,
+          "bicycle": 5
         }
       },
       "junction": {
         "frames": 15,
         "matched": {
           "pedestrian": {
-            "hits": 7,
+            "hits": 8,
             "total": 8
           },
           "vehicle": {
-            "hits": 7,
+            "hits": 14,
             "total": 21
           },
           "red": {
@@ -3701,15 +4083,15 @@
           }
         },
         "framesWithAny": {
-          "pedestrian": 7,
+          "pedestrian": 8,
+          "vehicle": 10,
           "red": 8,
-          "vehicle": 5,
           "green": 5
         },
         "framesWithAll": {
-          "pedestrian": 7,
+          "pedestrian": 8,
+          "vehicle": 8,
           "red": 8,
-          "vehicle": 3,
           "green": 5
         }
       },
@@ -3717,7 +4099,7 @@
         "frames": 9,
         "matched": {
           "pedestrian": {
-            "hits": 16,
+            "hits": 25,
             "total": 28
           }
         },
@@ -3725,7 +4107,7 @@
           "pedestrian": 9
         },
         "framesWithAll": {
-          "pedestrian": 4
+          "pedestrian": 7
         }
       },
       "avenue": {
@@ -3736,7 +4118,7 @@
             "total": 16
           },
           "vehicle": {
-            "hits": 2,
+            "hits": 12,
             "total": 21
           },
           "sign": {
@@ -3745,12 +4127,13 @@
           }
         },
         "framesWithAny": {
-          "pedestrian": 7,
+          "vehicle": 8,
           "sign": 2,
-          "vehicle": 1
+          "pedestrian": 7
         },
         "framesWithAll": {
           "sign": 2,
+          "vehicle": 2,
           "pedestrian": 2
         }
       },
@@ -3758,11 +4141,11 @@
         "frames": 7,
         "matched": {
           "rider": {
-            "hits": 2,
+            "hits": 5,
             "total": 5
           },
           "pedestrian": {
-            "hits": 2,
+            "hits": 7,
             "total": 7
           },
           "sign": {
@@ -3770,26 +4153,26 @@
             "total": 2
           },
           "bicycle": {
-            "hits": 1,
+            "hits": 2,
             "total": 4
           }
         },
         "framesWithAny": {
-          "pedestrian": 2,
-          "rider": 2,
-          "bicycle": 1
+          "rider": 5,
+          "pedestrian": 7,
+          "bicycle": 2
         },
         "framesWithAll": {
-          "pedestrian": 2,
-          "rider": 2,
-          "bicycle": 1
+          "rider": 5,
+          "pedestrian": 7,
+          "bicycle": 2
         }
       },
       "alley": {
         "frames": 9,
         "matched": {
           "pedestrian": {
-            "hits": 9,
+            "hits": 16,
             "total": 18
           },
           "sign": {
@@ -3798,12 +4181,12 @@
           }
         },
         "framesWithAny": {
-          "pedestrian": 6,
-          "sign": 2
+          "sign": 2,
+          "pedestrian": 8
         },
         "framesWithAll": {
           "sign": 2,
-          "pedestrian": 3
+          "pedestrian": 8
         }
       },
       "credits": {

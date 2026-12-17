@@ -100,9 +100,7 @@ function upload(g,buffer,target=g.ARRAY_BUFFER) {
  g.bufferData(target,buffer,g.STATIC_DRAW);return id;
 }
 async function mesh(g,id,signal) {
- const r=await fetch('./training/maps/'+id+'.bin',{signal});
- if(!r.ok)throw Error('Map unavailable');
- const bytes=await r.arrayBuffer();
+ const bytes=globalThis.brcBytes(id+'.bin');
  if(signal.aborted)throw Error('Cancelled');
  const [magic,count]=new Uint32Array(bytes,0,2);
  if(magic!==0x31524342 || count>500)throw Error('Bad map');
@@ -134,22 +132,25 @@ function shadows(g,size) {
  g.framebufferRenderbuffer(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.RENDERBUFFER,color);
  const ok=g.checkFramebufferStatus(g.FRAMEBUFFER)===g.FRAMEBUFFER_COMPLETE;
  g.bindFramebuffer(g.FRAMEBUFFER,null);g.bindTexture(g.TEXTURE_2D,null);
- return ok?{id,depth}:{};
+ if(ok)return {id,depth,color};
+ g.deleteFramebuffer(id);g.deleteRenderbuffer(color);g.deleteTexture(depth);return {};
 }
 
-export async function openMap(canvas,{district,mode,eco,signal,onChange,onError}) {
+export async function openMap(canvas,{district,mode,eco,signal,onChange,onError,auto=true}) {
  const [baseX,y,limit,yaw,pitch,span,cap]=districts[district];
  const x=district==='crossing'&&mode==='wheelchair'?3.15:baseX;
  const [height,vmax,kind,handDrop]=rigs[mode];
  const g=canvas.getContext('webgl',{alpha:false,antialias:!eco,preserveDrawingBuffer:true,powerPreference:eco?'low-power':'default'});
  if(!g || !g.getExtension('OES_standard_derivatives'))throw Error('WebGL unavailable');
- let alive=true, raf, moving=true, xLook=0, aim=0, travel=0, elapsed=0;
- let speed=0, last=0, shadowAt=-1, onHold=false, frame=0, lastReport='';
+ let release=()=>{};
+ let alive=true, raf, moving=auto, xLook=0, aim=0, travel=0, elapsed=0;
+ let started=auto, speed=0, last=0, shadowAt=-1, onHold=false, frame=0, lastReport='';
  function dispose(){
    if(!alive)return;
+   signal.removeEventListener('abort',dispose);
    alive=false;cancelAnimationFrame(raf);
    canvas.removeEventListener('webglcontextlost',lost);
-   g.getExtension('WEBGL_lose_context')?.loseContext();
+   release();
  }
  function lost(){if(alive)onError();}
  signal.addEventListener('abort',dispose,{once:true});
@@ -159,7 +160,18 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError}
  const scene=program(g,vertex,frag),sky=program(g,quadVS,quadFS);
  const shadow=program(g,vertex,'precision mediump float;void main(){gl_FragColor=vec4(1.);}');
  const quad=upload(g,new Float32Array([-1,-1,3,-1,-1,3]));
- const size=eco?896:1536, sun=shadows(g,size);
+ const size=eco?640:1536, sun=shadows(g,size);
+ release=()=>{
+   g.useProgram(null);
+   for(const part of street.concat(rigs3d)){
+     g.deleteBuffer(part.vertices);g.deleteBuffer(part.elements);
+   }
+   for(const m of [scene,sky,shadow])g.deleteProgram(m.p);
+   g.deleteBuffer(quad);
+   if(sun.id){g.deleteFramebuffer(sun.id);g.deleteRenderbuffer(sun.color);g.deleteTexture(sun.depth);}
+   g.flush();
+ };
+ if(!alive||signal.aborted){release();throw Error('Cancelled');}
  const center=[x,y+17,0];
  g.enableVertexAttribArray(0);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);
  function pass({p,u},shade){
@@ -218,13 +230,15 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError}
    if(!last || now-last>=(eco?80:39)){
      const dt=last?Math.min(.18,(now-last)*.001):0;last=now;
      const target=moving?Math.min(cap,vmax,Math.sqrt(4*Math.max(0,limit-travel))):0;
+     const before=speed;
      speed+=Math.max(-dt*3.6,Math.min(dt*2.2,target-speed));
-     travel=Math.min(limit,travel+speed*dt);
+     travel=Math.min(limit,travel+(before+speed)*.5*dt);
      if(travel>=limit-.001){travel=limit;moving=false;speed=0;}
      const old=elapsed;
-     elapsed=Math.min(span-.05,elapsed+dt);
-     xLook+=(aim*.53-xLook)*Math.min(1,dt*10);
-     if(!frame||speed>0||old!==elapsed||Math.abs(aim*.53-xLook)>.0002)draw();
+     elapsed=Math.min(span-.05,elapsed+(started?dt:0));
+     const panBefore=xLook;
+     xLook+=(aim*.53-xLook)*(1-Math.exp(-dt*12));
+     if(!frame||speed>0||before>0||old!==elapsed||Math.abs(xLook-panBefore)>.0001)draw();
      notify();
    }
    raf=requestAnimationFrame(advance);
@@ -232,8 +246,11 @@ export async function openMap(canvas,{district,mode,eco,signal,onChange,onError}
  return {
    start(){advance(performance.now());},
    steer(sign){aim=sign;notify();},
-   toggle(){if(travel<limit)moving=!moving;notify();},
-   restart(){travel=elapsed=speed=aim=xLook=last=frame=0;moving=true;shadowAt=-1;notify();},
+   toggle(){
+     if(travel<limit){moving=!moving;started=true;if(!moving)speed=0;}
+     notify();
+   },
+   restart(){travel=elapsed=speed=aim=xLook=last=frame=0;started=moving=true;shadowAt=-1;notify();},
    hold(value){onHold=value;cancelAnimationFrame(raf);if(!value){last=0;advance(performance.now());}},
    get time(){return elapsed;},get frame(){return frame;},get distance(){return travel;},dispose
  };

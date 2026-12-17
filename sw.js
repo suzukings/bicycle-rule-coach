@@ -1,10 +1,13 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-18-map-050`;
+const cacheName = `${cachePrefix}2026-12-18-local-051`;
 
-// One complete version for offline study. Camera media and the optional
-// detection model are outside this snapshot.
+// Atomic application snapshot. Only bundled assets enter this cache.
 const shellPaths = [
+  'live.webmanifest','icons/traffic-192.png','icons/traffic-512.png',
+  'runtime/engine-051.js','runtime/maps-051.js','runtime/media-051.js','runtime/voice-051.js',
+  'runtime/weights0-051.js','runtime/weights1-051.js',
+  'src/action-guide.mjs','src/clip-voice-ja.mjs','src/objects.mjs',
   'index.html',
   'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs', 'src/clip-voice-en.mjs', 'src/clip-audio.mjs', 'src/simulator.mjs', 'training/maps/bicycle.jpg', 'training/maps/scooter.jpg', 'training/maps/wheelchair.jpg',
   'en.html',
@@ -60,8 +63,9 @@ routes.set(new URL('training/', scope).pathname, new URL('training/index.html', 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    const requests = snapshotUrls.map((url) => new Request(url.href, { cache: 'reload' }));
+    const requests = snapshotUrls.map((url) => new Request(url.href, {cache:url.pathname.includes('/runtime/')?'force-cache':'reload'}));
     await cache.addAll(requests);
+    await self.skipWaiting();
   })());
 });
 
@@ -79,18 +83,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin || request.headers.has('Range')) return;
   const snapshotUrl = routes.get(url.pathname);
-  if (snapshotUrl) event.respondWith(networkFirst(request, snapshotUrl));
+  if (snapshotUrl) event.respondWith(fromSnapshot(snapshotUrl));
 });
 
-async function networkFirst(request, snapshotUrl) {
-  let response;
-  try {
-    response = await fetch(request, { cache: 'no-cache' });
-    if (response.status < 500) return response;
-  } catch {
-    // A connection failure can fall back to the complete offline snapshot.
-  }
-
-  const cache = await caches.open(cacheName);
-  return (await cache.match(snapshotUrl)) ?? response ?? Response.error();
+async function fromSnapshot(url){
+  const cache=await caches.open(cacheName);
+  return (await cache.match(url)) || Response.error();
 }
+self.addEventListener('message',event=>{
+  if(event.data!=='offline-version'||!event.ports[0])return;
+  event.waitUntil((async()=>{
+    const cache=await caches.open(cacheName);
+    const saved=new Set((await cache.keys()).map(r=>r.url));
+    event.ports[0].postMessage(snapshotUrls.every(url=>saved.has(url.href))?'051':'incomplete');
+  })());
+});

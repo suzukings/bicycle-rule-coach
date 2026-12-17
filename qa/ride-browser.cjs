@@ -1,5 +1,4 @@
-// Run with Node, Playwright and Chromium. Optional BRC_MODEL_DIR points to
-// unmodified pinned TFJS, COCO-SSD and WASM files and the five model shards.
+// Run with Node, Playwright and Chromium. The detector is bundled.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
@@ -79,8 +78,8 @@ async function validateFrames(page) {
       renderer.draw(canvas,{mode,progress:0});
       await check(mode,0);
     }
-    detector.dispose();
-    return {backend:tf.getBackend(),setupMs,frames};
+    const backend=detector.backend;detector.dispose();
+    return {backend,setupMs,frames};
   }, labels.map(a=>a[0]));
   const select = label => report.frames.filter(f=>f.label===label);
   const stats = {vehicleFrames:0, rider:0, bicycle:0, walker:0, signalCandidatesInClips:0};
@@ -114,7 +113,7 @@ async function exercise(page, lang) {
   await page.locator('#training-films summary').click();
   assert.equal(await page.locator('#training-films a[href^="https://"]').count(),5);
   await page.locator('#training-films summary').click();
-  assert.equal(await page.evaluate(()=>Boolean(window.tf)),false);
+  assert.equal(await page.evaluate(()=>Boolean(window.brcBytes)),false);
   await course.selectOption('sidewalk');
   await start.click();
   await page.waitForFunction(()=>document.querySelector('#ride-elapsed').hasAttribute('data-elapsed-ms'));
@@ -183,15 +182,6 @@ async function exercise(page, lang) {
       const page = await browser.newPage({viewport:lang==='ja'?{width:320,height:568}:{width:360,height:640}, serviceWorkers:'block',hasTouch:true});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
-      if(process.env.BRC_MODEL_DIR) {
-        for (const pattern of ['https://cdn.jsdelivr.net/**','https://storage.googleapis.com/**']) {
-          await page.route(pattern,async route=>{
-            const name=path.basename(new URL(route.request().url()).pathname);
-            const body=await fs.readFile(path.join(process.env.BRC_MODEL_DIR,name));
-            await route.fulfill({contentType:mime[path.extname(name)]||'application/octet-stream',headers:{'access-control-allow-origin':'*'},body});
-          });
-        }
-      }
       await page.goto(base+(lang==='ja'?'index.html':'en.html'));
       await page.locator('#ride-start').waitFor();
       if(!process.env.BRC_FRAMES_ONLY) await exercise(page,lang);
