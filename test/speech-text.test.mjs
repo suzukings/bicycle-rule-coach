@@ -71,3 +71,10 @@ test('passing and meeting guidance uses clear spoken terms across profiles', () 
     }
   }
 });
+
+test('spoken hand signals disambiguate the arms and the direction of the gesture', () => {
+  assert.equal(
+    toSpeechText('手信号。左腕または右腕を斜め下に伸ばす。二段階右折。方向指示器。'),
+    'てしんごう。ひだりうでまたはみぎうでをななめしたに伸ばす。にだんかいうせつ。ほうこうしじき。',
+  );
+});
