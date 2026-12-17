@@ -2,6 +2,8 @@
 
 [日本語](../ja/README.md) · [Repository home](../../README.md)
 
+[Using the 3D simulator](SIMULATOR.md)
+
 ## First steps for a new team
 
 1. Read the [handover](HANDOFF.md) to identify what is ready and what still needs evidence.

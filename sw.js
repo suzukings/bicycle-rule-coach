@@ -1,12 +1,12 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-18-camera-04`;
+const cacheName = `${cachePrefix}2026-12-18-map-050`;
 
 // One complete version for offline study. Camera media and the optional
 // detection model are outside this snapshot.
 const shellPaths = [
   'index.html',
-  'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs',
+  'live.html', 'live.css', 'safety.html', 'src/live-rules.mjs', 'src/live.mjs', 'src/clip-voice-en.mjs', 'src/clip-audio.mjs', 'src/simulator.mjs', 'training/maps/bicycle.jpg', 'training/maps/scooter.jpg', 'training/maps/wheelchair.jpg',
   'en.html',
   'privacy.html',
   'ride-footage.html',
