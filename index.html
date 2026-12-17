@@ -124,6 +124,8 @@
         <article class="panel readout">
           <h3>録画の設定</h3>
           <p id="record-status" role="status">止まった状態でカメラの向きを確認してください。録画中は映像表示と解析を休止します。</p>
+          <label class="check"><input type="checkbox" id="phone-light"> <span>スマホの補助ライトをつけて録画</span></label>
+          <p class="sub" id="phone-light-status" role="status">対応端末では録画の開始時に点灯します。停車中に設定し、夜道では車体の前照灯を使います。</p>
           <p class="box">目標 640×360・15 fps。マイクと位置情報は使いません。録画を終了するか、この画面が隠れるまで前方映像を記録します。</p>
           <a class="button" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" id="map">停車中に Google マップを開く ↗</a>
         </article>
@@ -220,7 +222,7 @@
       <p><a href="https://www.mlit.go.jp/road/soudan/soudan_05b_01.html">国土交通省 自転車は道路のどこを走るか</a> · <a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html">警視庁 自転車の交通ルール</a> · <a href="https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html">警察庁 自転車ポータル</a> · <a href="https://laws.e-gov.go.jp/law/335CO0000000270">道路交通法施行令</a></p>
     </details>
   </main>
-  <script type="module" src="./src/app.mjs?v=bilingual-20261217"></script>
+  <script type="module" src="./src/app.mjs?v=night-crossing-20261217"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>
