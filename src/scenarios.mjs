@@ -74,11 +74,22 @@ export function reviewCandidates(items) {
   if (kinds.has('vehicle')) candidates.push('車両の候補');
   if (kinds.has('bicycle')) candidates.push('自転車の候補');
   const text = candidates.length ? `${candidates.join('、')}が写っている可能性があります。` :
-    'このコマからは候補が得られませんでした。映像の外や見えにくい場所も確認してください。';
-  const prompts = [];
-  if (signals.length) prompts.push('自分が通る場所と向きを確かめ、従う信号を確認できましたか？');
-  if (kinds.has('person')) prompts.push('横断中や渡ろうとしている人の通行を妨げていませんか？');
-  if (kinds.has('vehicle') || kinds.has('bicycle')) prompts.push('前方の車両と距離を取り、曲がったり止まったりする動きに備えられましたか？');
+    'このコマからは候補が得られませんでした。画面外や物陰に隠れているものは確認できません。';
+  const prompts = [signals.length
+    ? '自分が従う信号を確認します。赤なら停止位置の手前で止まり、青でも周囲の安全を確認します。'
+    : '信号のある場所では、通る場所と向きに合う、自分が従う信号を確認します。'];
+  if (!candidates.length) {
+    prompts.push('見通しが悪いときは、手前で速度を落とし、必要なら止まって周りを確認します。');
+  }
+  if (kinds.has('person')) {
+    prompts.push('横断歩道を渡る人や渡ろうとする人がいたら、停止線の手前で一時停止します。停止線がなければ横断歩道の手前で止まります。通行できる歩道でも、人の通行を妨げるときは一時停止します。');
+  }
+  if (kinds.has('vehicle')) {
+    prompts.push('前の車が自分の進路を横切るときは、車の横に入らず、手前で待ちます。');
+  }
+  if (kinds.has('bicycle')) {
+    prompts.push('前の自転車とは間隔を空けます。狭い場所ですれ違うときは速度を落とし、間隔が取れなければ止まって譲ります。');
+  }
   return { text, prompts };
 }
 
