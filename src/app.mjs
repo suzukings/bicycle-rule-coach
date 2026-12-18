@@ -76,7 +76,7 @@ function speak(phrase, status) {
   const utterance = new SpeechSynthesisUtterance(english ? phrase : toSpeechText(phrase));
   speaking = utterance;
   utterance.lang = pick('ja-JP', 'en-US');
-  utterance.rate = 0.9;
+  utterance.rate = 0.9; utterance.volume=window.mmSound?.level()??.30;
   const languageMatch = english ? /^en([_-]|$)/i : /^ja([_-]|$)/i;
   const matchingVoices = window.speechSynthesis.getVoices().filter((item) => languageMatch.test(item.lang));
   const voice = matchingVoices.find((item) => item.localService);
