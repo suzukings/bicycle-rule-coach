@@ -811,7 +811,210 @@ body.sim #street:disabled{opacity:.78}
  #junction .jc-panel[data-case=rejoin] .jc-picture svg{width:min(100%,320px)}
  #junction .jc-panel[data-case=rejoin] .jc-answers{max-width:none}
 }
-</style></head>
+
+body.sim .view{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+#mesh-view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#mesh-key{position:absolute;top:6px;left:50%;transform:translateX(-50%);pointer-events:none;border:1px solid #6992a7;border-radius:8px;padding:5px 8px;background:#071e30ed;color:#f6fcff;font-size:12px;max-width:98%;width:max-content;text-align:center}
+body.sim #drive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px 8px}
+body.sim #drive button{width:100%;max-width:none;min-height:44px;font-size:clamp(13px,3.55vw,16px);padding:4px 1px;line-height:1.15}
+body.sim #drive #wire{grid-column:span 2}
+body.sim #drive #wire[aria-pressed=true]{background:#f5c979;color:#102535}
+body.sim #drive #demo-sound{font-size:13px}
+body.sim #drive #demo-sound[aria-pressed=true]{color:#aeffeb;background:#164b47}
+@media (min-width:740px),(orientation:landscape) and (max-height:510px){
+ body.sim #drive{grid-template-columns:.85fr 1fr .85fr .9fr 1.4fr .9fr 1.12fr;padding:5px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ body.sim #drive #wire{grid-column:auto}
+ body.sim #drive button{font-size:clamp(12px,2vw,16px)}
+}
+#gate{position:fixed;inset:0;z-index:999;background:#051d2abd;display:grid;place-items:center;overflow:auto;padding:14px}
+#gate article{padding:22px;background:#f7fcf9;color:#103b39;border-radius:20px;width:min(100%,420px);box-shadow:0 12px 52px #001a2377}
+#gate h2{font-size:21px;margin:0 0 10px}
+#gate p{line-height:1.55;margin:0 0 14px;font-size:15px}
+#gate button{display:block;width:100%;padding:10px;font-size:16px;min-height:46px;margin-top:7px;border-radius:11px;background:#dceeea;color:#103b39}
+#gate #with-voice{background:#006755;color:white}
+</style><style>#mm-sim{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:10000;background:#102535;border:0}
+.mm-row,.mm-volume{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.mm-row{margin:8px auto}
+.mm-volume{background:#123845;color:#fff;border-radius:12px;gap:1px;flex-wrap:nowrap;font:600 14px system-ui;max-width:160px;padding:0 2px}
+.mm-volume output{min-width:42px;text-align:center;color:white;background:none;font:inherit;padding:0}
+.mm-volume button,body.sim #drive .mm-volume button{border:0;border-radius:10px;width:44px;height:44px;min-width:32px;padding:0;margin:0;background:#205164;color:white;font-size:20px;cursor:pointer}
+.mm-volume button:disabled{opacity:.5}
+body.sim #drive{grid-template-columns:repeat(12,minmax(0,1fr))}
+body.sim #drive>button,body.sim #drive #wire{grid-column:span 3}
+body.sim #drive #center-view,body.sim #drive #demo-sound{grid-column:span 2;font-size:12px}
+body.sim #drive #view-volume{grid-column:span 5;justify-self:center;width:100%}
+@media(min-width:740px),(orientation:landscape) and (max-height:510px){
+body.sim #drive{grid-template-columns:.85fr 1fr .85fr .9fr 1.4fr .9fr 1fr 128px}
+body.sim #drive>button,body.sim #drive #wire,body.sim #drive #center-view,body.sim #drive #demo-sound,body.sim #drive #view-volume{grid-column:auto}
+}
+.mm-status{position:absolute;pointer-events:none;left:8px;bottom:7px;z-index:5;color:#fff;background:#071e30de;border:1px solid #ffffff66;font:600 12px/1.4 system-ui;padding:3px 8px;border-radius:7px;letter-spacing:.02em}
+.mm-status:empty,.mm-status[hidden]{display:none!important}
+#viewer .player-bar{flex-wrap:wrap}
+#viewer .player-bar h2{flex:1;min-width:80px}
+#viewer .mm-status{position:static}
+.mm-film{position:relative}
+.mm-film .mm-status,.stage .mm-status{bottom:auto;top:7px}
+#stage #compare #demo-pace{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;padding:0 3px;line-height:normal;background:#163d48;color:white;-webkit-text-fill-color:white}
+#stage #compare #demo-pace option{color:white;background:#163d48}
+.mm-local{display:block;text-align:center;margin:4px auto;font:500 14px/1.5 system-ui}
+small.mm-local{font-size:12px;margin-bottom:10px}
+html[lang^=en] .mm-local{display:none!important}
+#road,#pace,#stage #street,#stage #compare #demo-pace{padding-block:0!important;line-height:1.25!important;font-family:system-ui,sans-serif!important}
+#stage #compare #demo-pace{font-size:14px!important;appearance:auto;-webkit-appearance:menulist;min-width:64px}
+@media(max-width:600px){
+ #viewer .player-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:4px;padding:4px 10px 9px}
+ #viewer #vtitle{grid-column:1/3;margin:0;font-size:16px}
+ #viewer #close{grid-column:3;grid-row:1}
+ #viewer .mm-volume{grid-row:2;grid-column:2/4;justify-self:end}
+ #viewer #mm-state{grid-row:2;grid-column:1;justify-self:start}
+}
+.options .mm-local{grid-column:1/-1;margin:0}
+.mm-select{position:relative;display:flex;align-items:center;min-width:0;border-radius:11px;color:#103c39;background:white;border:1px solid #9bb9ae}
+.mm-select select{position:absolute!important;inset:0;opacity:0!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;cursor:pointer}
+.mm-select:focus-within{outline:3px solid #218acc}
+.mm-select span{pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 7px;font:600 15px system-ui}
+.mm-select:after{content:"▾";margin-left:auto;padding-right:6px;pointer-events:none}
+.choose .mm-select{height:52px}
+#stage #compare .mm-select{flex:0 0 77px;background:#163d48;color:white;border-color:#628884;order:2;min-height:44px}
+#stage #compare .mm-select span{padding:0 4px;font-size:14px}
+/* Keep the volume control independent of navigation and player button rules. */
+.mm-volume,body.sim #drive #view-volume{
+ display:grid;grid-template-columns:minmax(34px,1fr) 48px minmax(34px,1fr);
+ width:138px;max-width:100%;gap:0;padding:0;border-radius:12px;overflow:hidden;
+ align-items:stretch;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.mm-volume button,body.sim #drive #view-volume button,#viewer .mm-volume button,.mm-volume output{
+ display:grid;place-items:center;justify-content:center;align-content:center;
+ text-align:center;text-indent:0;line-height:1;width:100%;min-width:0;min-height:44px;
+ padding:0;margin:0;border:0;border-radius:0;box-sizing:border-box;
+}
+.mm-volume button,body.sim #drive #view-volume button,#viewer .mm-volume button{
+ background:#205164;color:white;font:600 21px/1 system-ui;touch-action:manipulation
+}
+.mm-volume button:focus-visible{outline:3px solid #ffd271;outline-offset:-4px}
+.mm-volume button:active{background:#007464}
+.mm-volume output{font:600 14px/1 system-ui;color:white}
+.mm-volume[hidden]{display:none!important}
+.mm-row:has(#hub-voice){max-width:390px;margin:12px auto 8px;justify-content:space-between;gap:6px;padding:8px 12px;background:#f1f7f5;border-radius:14px}
+.mm-row label:has(#hub-voice){display:flex;align-items:center;gap:6px;min-height:44px;font:600 15px/1.4 system-ui}
+#hub-voice,#native-ja{accent-color:#006755;margin:0;width:19px;height:19px;vertical-align:middle}
+html[lang=ja] label.mm-local{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;font-weight:600}
+@media(max-width:370px){.mm-row:has(#hub-voice){padding:6px}.mm-row .mm-volume{width:122px}}
+.mm-volume button svg,#stage #drive #view-volume button svg{display:block;width:22px;height:22px;margin:auto;padding:0;pointer-events:none;stroke:currentColor;stroke-width:2.6;fill:none}
+.mm-picker{display:block;grid-column:1/-1;width:100%;max-width:390px;min-width:0;margin:8px auto 14px;padding:10px 12px;border-radius:14px;background:#f1f7f5;color:#143e38;text-align:left}
+html[lang^=en] .mm-picker{display:none!important}
+.mm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font:600 15px system-ui}
+.mm-picker #mm-listen-now,.mm-picker #mm-voices button{display:block;width:auto;max-width:100%;min-height:42px;font:600 14px system-ui;color:#075d51;background:white;border:1px solid #9bb9ae;border-radius:10px;padding:6px 14px;text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.mm-choices{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
+.mm-choices input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.mm-picker .mm-choices label{display:grid;place-content:center;min-height:44px;margin:0;padding:5px;background:white;border:1px solid #9bb9ae;border-radius:10px;font:600 15px system-ui;color:#153d36;cursor:pointer}
+.mm-choices input:checked+label,.mm-picker #mm-voices button[aria-pressed=true]{background:#006755;border-color:#006755;color:white}
+.mm-choices input:disabled+label{opacity:.55;cursor:default}
+.mm-choices input:focus-visible+label{outline:3px solid #2876c2}
+#mm-voice-hint{font:400 13px/1.55 system-ui;margin:7px 0 0}
+#mm-voices:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;max-height:144px;overflow:auto}
+.mm-row label:has(#hub-voice){line-height:1;display:inline-flex;align-items:center}
+.mm-row #hub-voice{align-self:center}
+.mm-volume output{display:flex!important;align-items:center!important;justify-content:center!important;line-height:44px!important;height:44px!important;padding:0!important}
+.mm-volume output{line-height:1.2!important;align-self:center!important}
+.options label:has(#eco){grid-column:1/-1}
+.mm-row:has(#hub-voice),section.mm-picker{box-sizing:border-box;width:100%;max-width:none;margin-inline:0}
+section.mm-picker{padding:10px 12px 12px}
+.mm-picker .mm-choices{gap:8px}
+.mm-picker #mm-voices:not([hidden]){display:flex;position:relative;align-items:center;justify-content:space-between;flex-wrap:nowrap;max-height:none;min-width:0;width:100%;height:46px;margin-top:8px;padding:0 12px;background:white;border:1px solid #9bb9ae;border-radius:10px;overflow:hidden;box-sizing:border-box}
+.mm-picker #mm-voices[hidden]{display:none!important}
+.mm-picker #mm-voices span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;font:600 16px/1.4 system-ui}
+.mm-picker #mm-voices select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px;margin:0}
+.mm-picker #mm-voices:after{content:"▾";pointer-events:none}
+.mm-picker #mm-voices:focus-within{outline:3px solid #2583b5}
+.mm-picker .mm-head{margin:0 0 8px}
+.mm-picker #mm-voice-hint{text-align:left;line-height:1.5}
+</style><script>// Shared in-tab volume for guidance and media. Never changes system settings.
+(()=>{
+const key='mm-gain-v4',buses=new Map();
+let level=30;
+function read(){
+ try{const v=sessionStorage.getItem(key);if(v!==null&&Number.isFinite(+v))level=Math.max(0,Math.min(100,+v));}catch{}
+}
+function refresh(){
+ for(const el of document.querySelectorAll('.mm-volume')){
+   const en=document.documentElement.lang.startsWith('en');
+   el.setAttribute('aria-label',en?'App volume':'アプリ音量');
+   const out=el.querySelector('output');if(out.textContent!==level+'%')out.textContent=level+'%';
+   for(const btn of el.querySelectorAll('button')){
+     const up=+btn.dataset.delta>0;
+     btn.setAttribute('aria-label',en?(up?'Volume up':'Volume down'):(up?'音量を上げる':'音量を下げる'));
+     btn.disabled=up?level>=100:level<=0;
+   }
+ }
+ for(const [ctx,g] of buses){
+   if(ctx.state==='closed'){buses.delete(ctx);continue;}
+   g.gain.setTargetAtTime(level/100,ctx.currentTime,.012);
+ }
+}
+function bus(ctx){
+ if(buses.has(ctx))return buses.get(ctx);
+ const gain=ctx.createGain(),lim=ctx.createDynamicsCompressor();
+ gain.gain.value=level/100;lim.threshold.value=-5;lim.ratio.value=8;lim.knee.value=3;lim.attack.value=.003;lim.release.value=.18;
+ gain.connect(lim);lim.connect(ctx.destination);buses.set(ctx,gain);return gain;
+}
+read();
+window.mmSound={bus,forget:ctx=>buses.delete(ctx),level:()=>level/100,refresh};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.mm-volume button');if(!b)return;
+ level=Math.max(0,Math.min(100,level+Number(b.dataset.delta)));
+ try{sessionStorage.setItem(key,String(level))}catch{}
+ refresh();
+});
+addEventListener('storage',e=>{if(e.key===key){read();refresh()}});
+addEventListener('pageshow',()=>{read();refresh()});
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+let mediaCtx;
+const connected=new WeakSet();
+function attach(video){
+ if(connected.has(video)){mediaCtx.resume().catch(()=>{});return}
+ try{
+   const C=window.AudioContext||window.webkitAudioContext;
+   mediaCtx=mediaCtx||new C();
+   mediaCtx.resume().catch(()=>{});
+   const gain=bus(mediaCtx);
+   mediaCtx.createMediaElementSource(video).connect(gain);connected.add(video);
+ }catch{try{video.volume=level/100;if(video.volume>level/100)video.muted=true;}catch{video.muted=true}}
+}
+window.mmSound.attach=attach;
+document.addEventListener('DOMContentLoaded',()=>{
+ refresh();
+ for(const v of document.querySelectorAll('video[controls]:not([muted])')){
+  v.addEventListener('play',()=>attach(v));v.addEventListener('pointerdown',()=>attach(v));
+ }
+});
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const v of document.querySelectorAll('video')){
+   const badge=document.getElementById('mm-state');if(!badge)continue;
+   function sync(){
+     const en=document.documentElement.lang.startsWith('en');
+     const sim=v.id==='feed'&&document.body.classList.contains('sim');
+     const camera=v.id==='feed'&&(!v.src||v.srcObject);
+     badge.textContent=sim?(en?'Interactive 3D':'操作できる3D'):camera||!v.currentSrc?'':v.ended?(en?'Video ended':'動画終了'):v.paused?(en?'Video paused':'動画一時停止中'):v.readyState<3?(en?'Loading video':'動画読込中'):(en?'Playing video':'動画再生中');
+   }
+   for(const type of ['playing','waiting','pause','ended','emptied','loadeddata','canplay','seeked'])v.addEventListener(type,sync);
+   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();
+ }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const el of document.querySelectorAll('#road,#pace,#demo-pace')){
+  if(el.tagName!=='SELECT')continue;
+  const group=document.createElement('div'), value=document.createElement('span');
+  group.className='mm-select';value.setAttribute('aria-hidden','true');
+  el.before(group);group.append(value,el);
+  const update=()=>{value.textContent=el.selectedOptions[0]?.textContent||''};
+  el.addEventListener('change',update);new MutationObserver(update).observe(el,{childList:true,subtree:true,characterData:true});update();
+ }
+});
+</script></head>
 <body>
   <main id="setup">
     <header>
@@ -859,7 +1062,120 @@ body.sim #street:disabled{opacity:.78}
         <p id="mode-note" role="status"></p>
         <div class="options">
           <label><input type="checkbox" id="voice" checked><span data-en="Voice">音声案内</span></label>
-          <label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
+          <div class="mm-volume" role="group"><button type="button" data-delta="-10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19"/></svg></button><output>30%</output><button type="button" data-delta="10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></div><section class="mm-picker" aria-label="日本語の声">
+<div class="mm-head"><strong>日本語の声</strong><button type="button" id="mm-listen-now">▶ 試聴</button></div>
+<div class="mm-choices">
+<input type="radio" name="mm-ja" id="native-ja" checked><label for="native-ja">端末の声</label>
+<input type="radio" name="mm-ja" id="bank-ja"><label for="bank-ja">アプリの声</label>
+</div>
+<div id="mm-voices" role="group" aria-label="この端末の日本語音声"></div>
+<div id="mm-voice-hint" role="status"></div>
+</section>
+<script>(()=>{// Prefer explicit on-device voices only. Never invoke the platform default.
+function localJapanese(bank){
+ const syn=window.speechSynthesis;
+ if(!syn||!window.SpeechSynthesisUtterance)return bank;
+ const choose=()=>{try{
+   const rank=v=>v.name===window.mmVoiceName?10:/premium|enhanced|高品質|拡張/i.test(v.name)?2:/kyoko|nanami|o-ren|otoya/i.test(v.name)?1:0;
+   return syn.getVoices().filter(v=>v.localService===true&&/^ja(?:[-_]|$)/i.test(v.lang))
+    .sort((a,b)=>rank(b)-rank(a))[0];
+ }catch{return null}};
+ choose();
+ let job=null,done=Promise.resolve(),closed=false,blocked=false;
+ function stop(){
+   const old=job;job=null;
+   if(old){clearTimeout(old.timer);old.resolve();try{syn.cancel()}catch{}}
+   bank.stop();
+ }
+ function play(text,callback){
+   if(closed)return false;
+   stop();
+   const voice=!blocked&&choose();
+   if(!voice){const ok=bank.play(text,callback);done=bank.finished;return ok}
+   const u=new SpeechSynthesisUtterance(text);
+   u.voice=voice;u.lang=voice.lang;u.rate=.96;u.volume=window.mmSound.level();
+   const item=job={u};done=new Promise(resolve=>item.resolve=resolve);
+   function finish(){
+     if(job!==item)return;job=null;clearTimeout(item.timer);item.resolve();callback?.();
+   }
+   function fail(){
+     if(job!==item)return;blocked=true;job=null;clearTimeout(item.timer);
+     try{syn.cancel()}catch{}
+     if(!bank.play(text,callback))callback?.();
+     bank.finished.then(item.resolve);
+   }
+   u.onstart=()=>{
+     if(job!==item)return;
+     clearTimeout(item.timer);
+     item.timer=setTimeout(()=>{if(job===item){finish();syn.cancel()}},Math.max(12000,text.length*350));
+   };
+   u.onend=finish;u.onerror=fail;
+   item.timer=setTimeout(fail,1600);
+   try{syn.speak(u)}catch{fail()}
+   return true;
+ }
+ return {ready:bank.ready,play,stop,dispose(){closed=true;stop();bank.dispose()},
+   get speaking(){return !!job||bank.speaking},get finished(){return done}};
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const id=x=>document.getElementById(x),native=id('native-ja'),bank=id('bank-ja'),list=id('mm-voices'),label=id('mm-voice-hint'),play=id('mm-listen-now'),enabled=id('hub-voice')||id('voice');
+ let preferred=true,selected='',playing,ctx,src;
+ try{preferred=sessionStorage.getItem('mm-local')!=='off';selected=sessionStorage.getItem('mm-voice')||''}catch{}
+ if(parent!==window&&location.search.includes('embed=1'))preferred=new URLSearchParams(location.search).get('tts')!=='0';
+ const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.localService===true&&/^ja(?:[-_]|$)/i.test(v.lang))}catch{return []}};
+ function save(){try{sessionStorage.setItem('mm-local',preferred?'on':'off');sessionStorage.setItem('mm-voice',selected)}catch{}}
+ function stop(){
+   const old=playing;playing=null;
+   old?.dispose();play.textContent='▶ 試聴';
+ }
+ function draw(){
+   const local=voices();
+   native.disabled=!local.length;native.checked=preferred&&!!local.length;bank.checked=!native.checked;
+   window.mmVoiceName=selected;
+   list.textContent='';
+   list.hidden=!native.checked;
+   const actual=local.find(v=>v.name===selected)||local[0];
+   if(native.checked){
+     window.mmVoiceName=actual.name;
+     const field=document.createElement('select'),value=document.createElement('span');
+     field.setAttribute('aria-label','端末の日本語音声');value.setAttribute('aria-hidden','true');
+     const short=name=>name.replace(/\s*[(（]日本語.*$/,'');
+     for(const v of local)field.add(new Option(short(v.name),v.name,false,v===actual));
+     field.onchange=()=>{stop();window.mmVoiceName=selected=field.value;save();value.textContent=short(selected)};
+     value.textContent=short(actual.name);
+     list.append(value,field);
+   }
+   label.textContent=!enabled.checked?'音声案内はオフです。試聴だけできます。':native.checked?'声を選んで「試聴」を押してください。':!local.length?'端末の日本語音声が見つからないため、アプリの声を使います。':'ミチミミに収録した声で案内します。';
+ }
+ for(const el of [native,bank])el.onchange=()=>{stop();preferred=native.checked;save();draw()};
+ enabled.addEventListener('change',()=>{stop();draw()});
+ window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(!document.body.classList.contains('running')&&!playing)draw()});
+ play.onclick=()=>{
+   if(playing){stop();draw();return}
+   if(!mmSound.level()){label.textContent='音量を上げてからお試しください。';return}
+   try{
+    const C=window.AudioContext||window.webkitAudioContext;ctx=ctx&&ctx.state!=='closed'?ctx:new C();
+    ctx.resume().catch(()=>{});const out=mmSound.bus(ctx);
+    const sample={
+      stop(){if(src){src.onended=null;src.stop();src=null}},
+      dispose(){this.stop()},
+      play(text,cb){
+        if(native.checked)label.textContent='端末の声を再生できないため、アプリの声で試聴します。';
+        ctx.decodeAudioData(Uint8Array.from(atob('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'),c=>c.charCodeAt(0)).buffer,buf=>{
+          if(playing!==current)return;
+          src=ctx.createBufferSource();src.buffer=buf;src.connect(out);src.onended=cb;src.start();
+        },()=>{if(playing===current){stop();label.textContent='試聴できませんでした。'}});return true;
+      }
+    };
+    const current=playing=native.checked?localJapanese(sample):sample;
+    play.textContent='■ 停止';
+    current.play('試作版です。周囲を直接確認してください。',()=>{if(playing===current){playing=null;play.textContent='▶ 試聴'}});
+   }catch{stop();label.textContent='試聴できませんでした。'}
+ };
+ document.addEventListener('click',e=>{if(e.target.closest('#launch,#start,#simulate,#play-video,#sample,#preview,[data-film],#language'))stop()},true);
+ addEventListener('pagehide',stop);addEventListener('hashchange',stop);draw();
+});
+})();</script><label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
         </div>
       </section>
       <section class="tour settings" id="demo-panel" aria-labelledby="try">
@@ -970,12 +1286,34 @@ body.sim #street:disabled{opacity:.78}
         <h2 data-en="Try the local voice">音声案内を試す</h2>
         <button id="preview" disabled type="button" data-en="Preview voice">案内の声を聞く</button>
         <span id="preview-note" role="status"></span>
-        <p class="small" data-en="v0.5.6 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
+        <p class="small" data-en="v0.5.6 r4 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6 r4　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
       </section>
     </div>
     <details class="tutorial" id="install">
       <summary data-en="Add to Home Screen · offline use">ホーム画面に保存してオフラインで使う</summary>
-      <p id="storage" role="status"></p>
+      <p id="storage" role="status"></p><div id="mm-lab" hidden style="margin:12px 0"><button type="button" id="lab-save" style="min-height:44px;width:100%;white-space:normal;height:auto;padding:10px"></button><p id="lab-text" role="status"></p></div>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const panel=document.getElementById('mm-lab'),btn=document.getElementById('lab-save'),info=document.getElementById('lab-text');
+ let saved=false,pending=false,failed=false;
+ function draw(){
+ const en=document.documentElement.lang==='en',t=(a,b)=>en?b:a;
+ btn.disabled=pending;
+ btn.textContent=pending?t('処理中…','Working…'):saved?t('検証用データを削除','Remove offline review tools'):t('検証用データも保存','Save review tools offline');
+ info.textContent=failed?t('処理できません。通信と空き容量を確認してください。','Check connection and free space.'):saved?t('動画検証とVisionを保存済み。削除しても自分の動画は消えません。','Ride Review and Vision saved. Removal keeps your recordings.'):t('動画検証とVisionはオンラインで開けます。オフライン用の追加保存は任意です。','Ride Review and Vision are available online. Offline storage is optional.');
+ }
+ function ask(cmd){
+ const sw=navigator.serviceWorker.controller;if(!sw||pending)return;
+ const ch=new MessageChannel();pending=true;failed=false;draw();
+ ch.port1.onmessage=e=>{ch.port1.close();pending=false;panel.hidden=false;failed=e.data==='error';if(!failed)saved=e.data==='saved';draw()};
+ sw.postMessage(cmd,[ch.port2]);
+ }
+ btn.onclick=()=>ask(saved?'lab-remove':'lab-save');
+ new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{pending=false;ask('lab-status')});ask('lab-status')}
+});
+</script>
+
       <p data-en="Android · In Chrome, open ⋮, Add to Home screen, then Install. On iPhone, open Share in Safari and choose Add to Home Screen.">Android は Chrome の︙から「ホーム画面に追加」→「インストール」。iPhone は Safari の共有から「ホーム画面に追加」を選びます。</p>
       <p class="small" data-en="Open the new icon online once and wait for the saved message. Check offline at a standstill in airplane mode. If storage is cleared, save again.">初回だけ回線につないで追加したアイコンを開き、「保存済み」を確認。安全な場所に停まって機内モードで起動を確認してください。保存領域の消去後は再取得が必要です。</p>
     </details>
@@ -1016,6 +1354,13 @@ body.sim #street:disabled{opacity:.78}
     <noscript>カメラと映像の解析には JavaScript が必要です。 / Enable JavaScript to analyze video.</noscript>
   </main>
 
+  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden><article>
+    <h2 id="gate-title" data-en="Explore the 3D street">3Dの街を見てみよう</h2>
+    <p data-en="Drag to look up, down, left or right. Wireframe shows the 3D mesh. Boxes come from the color image. Voice plays when a cue is triggered.">画面を上下左右にドラッグして視点を変えます。「ワイヤー」で立体の形を確認できます。検出枠はカラー映像から判定し、案内が必要なときに声で知らせます。</p>
+    <button id="with-voice" data-en="Start with voice">音声ありで開始</button>
+    <button id="without-voice" data-en="Start muted">音声なしで開始</button>
+    <button id="configure" data-en="Review settings">設定を見る</button>
+  </article></div>
   <section tabindex="-1" id="stage" hidden aria-labelledby="guidance">
     <div class="view">
       <div id="shield" hidden><strong data-en="Keep your eyes on the road">移動中は画面を見ない</strong><p data-en="For stationary tests only. Stop safely before any operation.">停車テスト専用<br>操作は安全な場所に停まってから</p></div>
@@ -1023,7 +1368,9 @@ body.sim #street:disabled{opacity:.78}
       <canvas id="cockpit" width="1" height="1" hidden aria-hidden="true"></canvas>
       <video id="feed" muted playsinline></video>
       <canvas id="snapshot" hidden aria-hidden="true"></canvas>
-      <canvas id="boxes" aria-hidden="true"></canvas>
+      <canvas id="mesh-view" hidden aria-hidden="true"></canvas>
+      <span id="mm-state" class="mm-status"></span><canvas id="boxes" aria-hidden="true"></canvas>
+      <span id="mesh-key" hidden data-en="Lines = mesh · Boxes = detections on the color view">線は3Dモデル ・ 枠はカラー映像の検出候補</span>
     </div>
     <div class="tools">
       <div id="guidance"><span data-en="Test only · Check ahead yourself">試作中・目視で確認</span></div>
@@ -1040,6 +1387,9 @@ body.sim #street:disabled{opacity:.78}
       <button type="button" id="motion" data-en="Brake">止まる</button>
       <button type="button" id="right" aria-pressed="false" data-en="Right →">右 →</button>
       <button type="button" id="reset" data-en="Reset">最初へ</button>
+      <button type="button" id="wire" aria-pressed="false" data-en="Wireframe">ワイヤー</button>
+      <button type="button" id="center-view" data-en="Center">正面</button>
+      <button type="button" id="demo-sound" aria-pressed="true" data-en="Voice ON">音声 ON</button><div id="view-volume" class="mm-volume" role="group"><button type="button" data-delta="-10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19"/></svg></button><output>30%</output><button type="button" data-delta="10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></div>
     </div>
     <div id="player" hidden>
       <button type="button" id="play-pause" aria-pressed="false" disabled></button>
@@ -1164,6 +1514,7 @@ body.sim #street:disabled{opacity:.78}
   </svg>`;
   }
   function markingSVG(id, en = false) {
+    if (id === "text-stop") return '<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none"><rect width="100" height="100" rx="12" fill="#405661"/><path d="M14 13H86" stroke="#fff" stroke-width="5"/><g text-anchor="middle" fill="white" font-size="24" font-weight="700"><text x="50" y="40">と</text><text x="50" y="65">ま</text><text x="50" y="90">れ</text></g></svg>';
     if (id === "rear") return rearDiagram(en);
     const picture = table.get(id);
     return picture ? `<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;fill:none">${picture}</svg>` : "";
@@ -1333,9 +1684,9 @@ body.sim #street:disabled{opacity:.78}
   function turnReminder(mode, choice, en = false) {
     const prompt = chosenLesson(mode, choice, en);
     if (!prompt) return null;
-    let first, last, anchor, frames = 0, used = false;
+    let first, last, anchor2, frames = 0, used = false;
     function clear() {
-      first = last = anchor = void 0;
+      first = last = anchor2 = void 0;
       frames = 0;
     }
     function update({ items, result, at, busy = false }) {
@@ -1347,10 +1698,10 @@ body.sim #street:disabled{opacity:.78}
         return null;
       }
       const [x, y, w, h] = head.bbox, center = [x + w / 2, y + h / 2];
-      if (anchor && (at <= last || at - last > 1050 || Math.abs(center[0] - anchor[0]) > w * 0.3 || Math.abs(center[1] - anchor[1]) > h * 0.4 || w / anchor[2] < 0.72 || w / anchor[2] > 1.38)) clear();
-      if (!anchor) {
+      if (anchor2 && (at <= last || at - last > 1050 || Math.abs(center[0] - anchor2[0]) > w * 0.3 || Math.abs(center[1] - anchor2[1]) > h * 0.4 || w / anchor2[2] < 0.72 || w / anchor2[2] > 1.38)) clear();
+      if (!anchor2) {
         first = at;
-        anchor = [...center, w];
+        anchor2 = [...center, w];
       }
       last = at;
       frames++;
@@ -2138,6 +2489,7 @@ body.sim #street:disabled{opacity:.78}
     ].filter((row2) => row2[0]).map(([, id, title, voice, action]) => ({ id, title, voice, action }));
   }
   var aliases = {
+    "text-stop": "とまれ 止まれ トマレ 一時停止 路面の文字 路面表示 道路標示 商店街 3D tomare stop station road marking",
     "approach": "直進 左折車 後方確認 巻き込み 交差点 green straight blind spot",
     "cross-safely": "横断歩道 歩行者 乗ったまま 押し歩き 自転車横断帯 crosswalk dismount",
     rejoin: "横断後 車道に出る 飛び出し 歩道から車道 後方確認 merge rejoin shoulder check",
@@ -2229,10 +2581,16 @@ body.sim #street:disabled{opacity:.78}
     ["lights", "信号", "Signals", ["red", "yellow", "green", "greenPeople", "greenVehicle", "ambiguous"]],
     ["people", "歩行者", "People", ["crossingLeft", "crossingRight", "larger", "left", "right", "person", "groupSide", "pair", "spread", "dense"]],
     ["traffic", "自転車・車", "Vehicles", ["bicycle", "vehicle", "personBike", "personVehicle"]],
+    ["marking", "路面の文字", "Road text", ["text-stop"]],
     ["signs", "標識・暗さ", "Signs & light", [...signs, "sign", "dark"]]
   ];
   function alertList(mode, english2) {
     const all = { ...messages(mode, english2), ...signMessages(mode, english2) };
+    all["text-stop"] = {
+      priority: 93,
+      text: english2 ? "「とまれ」 · STOP road marking (3D only)\nStart Station in Try 3D. A red box around the white letters pauses the demo. Check both ways yourself. After the prompt, tap Move to resume. This demo does not read road text from your camera or recordings." : "路面の「とまれ」（3D体験限定）\n「駅前の商店街」で白い文字を検出すると、赤枠が付き、デモが止まります。左右を自分で確認し、案内後に「進む」で再開します。実写動画やカメラでの文字判定は対象外です。",
+      voice: english2 ? "Stop before the line and check both ways." : "停止線の手前で止まり、左右を確認。"
+    };
     return spokenGroups.flatMap(([group, , , keys]) => keys.filter((id) => {
       var _a2;
       return (_a2 = all[id]) == null ? void 0 : _a2.voice;
@@ -2426,6 +2784,7 @@ body.sim #street:disabled{opacity:.78}
       [t("← → ／ 左・右", "← → / Left & right"), t("進路を変えずに視点だけを左右に動かします。", "Look left or right without steering.")],
       [t("↑ ／ 正面", "↑ / Ahead"), t("横を見ているときはスペースでも正面に戻ります。移動や停止の状態は保ちます。", "While looking aside, Space also looks ahead. Movement stays unchanged.")],
       [t("スペース ／ 進む・止まる", "Space / Move & brake"), t("正面を向いているときは前進と停止の切替。スマホでは中央のボタンを使います。", "When facing forward, Space toggles motion. Use the middle button on a phone.")],
+      [t("路面の「とまれ」 · 3D限定", "「とまれ」 · 3D only"), t("「駅前の商店街」を選び、検知をONにして正面を向きます。白い文字を検出するとデモが停止します。向きや遮りで見逃すことがあります。標識や停止線とは別の候補です。", "Select Station, enable detection and face ahead. The demo pauses if it finds the white lettering. Obstructions and viewing angle can cause misses. This is separate from a stop sign or stop line.")],
       [t("場所 ／ 最初へ", "Street / Reset"), t("上の場所欄から別の場面を選べます。音声が終わると次の場面に移り、停止して待ちます。「最初へ」で今の場面を再走。", "Choose another street at the top. The next street waits for the voice to finish and starts stopped. Reset replays this street.")],
       [t("動画の再生・一時停止", "Play or pause video"), t("再生バーで位置を変えたり、5秒戻したりできます。停止中は解析も止まります。", "Drag the timeline or jump back five seconds. Pausing also pauses analysis.")],
       [t("拡大 ／ 元に戻す", "Zoom / Reset view"), t("3Dと動画の表示を1.5倍に拡大。指でドラッグして見たい場所を選びます。解析範囲は変わりません。", "Zoom the 3D or video view to 1.5×. Drag to pan. Analysis still covers the full frame.")],
@@ -2532,7 +2891,7 @@ body.sim #street:disabled{opacity:.78}
   function directory(mode, en) {
     const automatic = alertList(mode, en).map((item) => {
       const [title, action] = item.text.split("\n");
-      const category = item.group === "lights" ? "light" : item.group === "signs" && item.id !== "dark" ? "sign" : "road";
+      const category = item.group === "marking" ? "paint" : item.group === "lights" ? "light" : item.group === "signs" && item.id !== "dark" ? "sign" : "road";
       return { ...item, title, action, category, detect: true };
     });
     const practice = [...practiceList(mode, en), ...guideOnly(mode, en)].map((row2) => {
@@ -2595,7 +2954,7 @@ body.sim #street:disabled{opacity:.78}
               symbol.innerHTML = icon;
               card.append(symbol);
             }
-            const type = row2.detect ? t("検出候補", "Detected candidate") : row2.voice ? t("練習用音声", "Practice only") : t("解説", "Reference");
+            const type = row2.id === "text-stop" ? t("検出候補 · 3D限定", "Detection · 3D only") : row2.detect ? t("検出候補", "Detected candidate") : row2.voice ? t("練習用音声", "Practice only") : t("解説", "Reference");
             card.append(make("span", type, "badge " + (row2.detect ? "" : "warning")), make("h3", row2.title), make("p", row2.action));
             const output = make("p", "", "spoken");
             output.setAttribute("role", "status");
@@ -2620,7 +2979,7 @@ body.sim #street:disabled{opacity:.78}
         search.type = "search";
         search.id = "guide-query";
         search.autocomplete = "off";
-        search.placeholder = t("例　ひし形、通学路、止まれ、白線", "Try diamond, school, stop or white line");
+        search.placeholder = t("例　とまれ、通学路、白線", "Try diamond, school, stop or white line");
         const label = make("label", t("標識・路面の印・場面から探す", "Search signs, markings and situations"));
         label.htmlFor = search.id;
         search.value = query;
@@ -2691,6 +3050,11 @@ body.sim #street:disabled{opacity:.78}
             text.append(badge);
           }
           text.append(make("h3", title), make("p", action));
+          if (item.id === "text-stop") {
+            const symbol = make("div", "", "symbol");
+            symbol.innerHTML = markingSVG(item.id);
+            card.append(symbol);
+          }
           const icon = signSVG(item.id);
           if (icon) {
             const symbol = make("div", "", "symbol");
@@ -2764,12 +3128,14 @@ body.sim #street:disabled{opacity:.78}
       local[j++] = oy + sy * src[i + 1];
       local[j++] = oz + sz * src[i + 2];
     }
-    return { local, raw, elements: o.elements, transform: o.model };
+    return { local, raw, elements: o.elements, transform: o.model, animated: !!o.motion };
   }
-  function canvasRenderer(canvas, shapes, zoom2, transparent = false) {
+  function canvasRenderer(canvas, shapes, zoom2, transparent = false, wire = false) {
+    var _a2;
     const ctx = canvas.getContext("2d", { alpha: transparent });
     if (!ctx) throw Error("Canvas unavailable");
-    const w = canvas.width, h = canvas.height, midX = (w - 1) / 2, midY = (h - 1) / 2, f = 0.5 * w * zoom2;
+    const w = canvas.width, h = canvas.height, midX = (w - 1) / 2, midY = (h - 1) / 2;
+    let f = 0.5 * w * zoom2;
     const image = ctx.createImageData(w, h);
     const pixels = new Uint32Array(image.data.buffer), depth = new Float32Array(w * h);
     const models = shapes.map(decode);
@@ -2778,6 +3144,27 @@ body.sim #street:disabled{opacity:.78}
     const px = new Float32Array(capacity), py = new Float32Array(capacity), iz = new Float32Array(capacity);
     const cx = new Float32Array(4), cy = new Float32Array(4), cz = new Float32Array(4);
     const sky2 = new Uint32Array(h);
+    let fill, phase = 0;
+    const tint = wire ? new Uint16Array(w) : null;
+    const palette = wire ? new Uint32Array(32 * 256) : null;
+    const reduce = wire && ((_a2 = window.matchMedia) == null ? void 0 : _a2.call(window, "(prefers-reduced-motion: reduce)"));
+    if (wire) {
+      const stops = [[48, 218, 235], [93, 184, 246], [131, 172, 253], [149, 139, 253], [185, 125, 246]];
+      const peak = new Float32Array(256);
+      for (let k = 0; k < 256; k++) {
+        const d = Math.min(k, 256 - k);
+        peak[k] = 0.63 * Math.exp(-d * d / 92) + 0.24 * Math.exp(-d * d / 1260);
+      }
+      for (let x = 0; x < w; x++) tint[x] = Math.floor(x * 32 / w) * 256;
+      for (let band = 0; band < 32; band++) {
+        const q = band * 4 / 31, i = Math.min(3, q | 0), frac = q - i;
+        const [r, g, b] = stops[i].map((v, k) => v + (stops[i + 1][k] - v) * frac);
+        for (let k = 0; k < 256; k++) {
+          const t = peak[k];
+          palette[band * 256 + k] = rgb(clamp8(r + (234 - r) * t), clamp8(g + (251 - g) * t), clamp8(b + (255 - b) * t));
+        }
+      }
+    }
     function raster(x0, y0, z0, x1, y1, z1, x2, y2, z2, color) {
       const left = Math.max(0, Math.ceil(Math.min(x0, x1, x2)));
       const right = Math.min(w - 1, Math.floor(Math.max(x0, x1, x2)));
@@ -2789,6 +3176,8 @@ body.sim #street:disabled{opacity:.78}
       const area = ax * by - ay * bx;
       if (Math.abs(area) < 1e-4) return;
       const du = by / area, dv = -ay / area, eu = -bx / area, ev = ax / area;
+      const aa = Math.abs(area);
+      const ku = wire ? 0.5 * Math.sqrt(bx * bx + by * by) / aa : 0, kv = wire ? 0.5 * Math.sqrt(ax * ax + ay * ay) / aa : 0, kw = wire ? 0.5 * Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by)) / aa : 0;
       const dz1 = z1 - z0, dz2 = z2 - z0;
       for (let y = top; y <= bottom; y++) {
         let u = (left - x0) * du + (y - y0) * eu, v = (left - x0) * dv + (y - y0) * ev;
@@ -2797,7 +3186,7 @@ body.sim #street:disabled{opacity:.78}
           const z = z0 + u * dz1 + v * dz2;
           if (z > depth[j]) {
             depth[j] = z;
-            pixels[j] = color;
+            pixels[j] = wire ? u < ku || v < kv || 1 - u - v < kw ? palette[tint[j - y * w] + (j + (1 - w) * y - phase & 255)] : fill : color;
           }
         }
       }
@@ -2822,11 +3211,13 @@ body.sim #street:disabled{opacity:.78}
       for (let a = 2; a < n; a++) raster(cx[0], cy[0], cz[0], cx[a - 1], cy[a - 1], cz[a - 1], cx[a], cy[a], cz[a], color);
     }
     let lastAngle;
-    return function draw(eye, a, b, c, d, angle) {
+    return function draw(eye, a, b, c, d, angle, scale = 1, time = 0) {
+      if (wire) phase = (reduce == null ? void 0 : reduce.matches) ? 0 : time * 57 | 0;
+      f = 0.5 * w * zoom2 * scale;
       if (!transparent && lastAngle !== angle) {
         for (let y = 0; y < h; y++) {
           const t = Math.sqrt(Math.max(0, Math.min(1, (1 - 2 * y / h) * 0.65 + angle)));
-          sky2[y] = rgb(clamp8(232 - 163 * t), clamp8(238 - 82 * t), clamp8(244 - 12 * t));
+          sky2[y] = wire ? rgb(1, 5, 17) : rgb(clamp8(232 - 163 * t), clamp8(238 - 82 * t), clamp8(244 - 12 * t));
         }
         lastAngle = angle;
       }
@@ -2834,6 +3225,7 @@ body.sim #street:disabled{opacity:.78}
       else for (let y = 0; y < h; y++) pixels.fill(sky2[y], y * w, (y + 1) * w);
       depth.fill(0);
       for (const m of models) {
+        fill = rgb(3, 10, 26);
         const v = m.local, M = m.transform, tri = m.elements, col = m.raw;
         const tx = M[12] - eye[0], ty = M[13] - eye[1], tz = M[14] - eye[2];
         for (let i = 0, j = 0; i < v.length; i += 3, j++) {
@@ -2857,6 +3249,11 @@ body.sim #street:disabled{opacity:.78}
           if (clipped) {
             if (Math.max(Z[i], Z[j], Z[k]) < near) continue;
           } else if (Math.max(px[i], px[j], px[k]) < 0 || Math.min(px[i], px[j], px[k]) >= w || Math.max(py[i], py[j], py[k]) < 0 || Math.min(py[i], py[j], py[k]) >= h) continue;
+          if (wire) {
+            if (clipped) clip(i, j, k, 0);
+            else raster(px[i], py[i], iz[i], px[j], py[j], iz[j], px[k], py[k], iz[k], 0);
+            continue;
+          }
           const ux = X[j] - X[i], uy = Y[j] - Y[i], uz = Z[j] - Z[i];
           const vx = X[k] - X[i], vy = Y[k] - Y[i], vz = Z[k] - Z[i];
           const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
@@ -2876,7 +3273,8 @@ body.sim #street:disabled{opacity:.78}
           else raster(px[i], py[i], iz[i], px[j], py[j], iz[j], px[k], py[k], iz[k], color);
         }
       }
-      ctx.putImageData(image, 0, 0);
+      if (wire && canvas.presentMesh) canvas.presentMesh(image);
+      else ctx.putImageData(image, 0, 0);
     };
   }
 
@@ -3013,7 +3411,7 @@ void main(){
       const ids = new Uint16Array(bytes, pos, indices);
       const elements = g ? upload(g, ids, g.ELEMENT_ARRAY_BUFFER) : ids;
       pos = pos + indices * 2 + 3 & ~3;
-      objects.push({ rig, indices, vertices, elements, basis, motion, frames, model: identity() });
+      objects.push({ rig, raw, ids, indices, vertices, elements, basis, motion, frames, model: identity() });
     }
     return objects;
   }
@@ -3075,7 +3473,30 @@ void main(){
       if (alive) onError();
     }
     const [shapes, parts] = await Promise.all([mesh(g, district, signal), cockpit ? mesh(null, "cockpits", signal) : []]);
-    let drawCockpit, previousPan;
+    let drawCockpit, previousPan, previousAngle;
+    let magnify = 1, dirty = false, lensChanged = false, lift = 0, aimY = 0, wireLayer, wireRender, pose;
+    const animated = shapes.filter((o) => o.motion);
+    function applyTick(o, tick) {
+      for (let k = 0; k < 12; k++) o.model[k % 4 * 4 + Math.floor(k / 4)] = o.motion[tick * 12 + k];
+    }
+    function paintWire(p = pose) {
+      if (!wireLayer || !p) return;
+      if (!wireRender) {
+        wireLayer.width = Math.min(canvas.width, eco ? 432 : 640);
+        wireLayer.height = wireLayer.width * 9 / 16;
+        const models = shapes.map((o) => ({ ...o, vertices: o.raw, elements: o.ids }));
+        wireRender = canvasRenderer(wireLayer, models, district === "crossing" ? 1.23 : 1.078, false, true);
+      }
+      const at = (t) => {
+        for (const o of animated) applyTick(o, Math.min(o.frames - 1, t));
+      };
+      if (p !== pose) at(p.tick);
+      try {
+        wireRender(...p.args, p.tick / 20);
+      } finally {
+        if (p !== pose) at(pose.tick);
+      }
+    }
     if (cockpit) {
       const controls2 = parts.filter((m) => m.rig === kind || m.rig === 4 && kind < 3);
       for (const m of controls2) m.model[14] = -handDrop;
@@ -3129,7 +3550,7 @@ void main(){
           g.drawElements(g.TRIANGLES, o.indices, g.UNSIGNED_SHORT, 0);
         }
       }
-      return function drawGPU(eye, a, b, c, d, angle) {
+      return function drawGPU(eye, a, b, c, d, angle, scale) {
         if (sun.id && (elapsed - shadowAt > (eco ? 0.23 : 0.13) || shadowAt < 0)) {
           g.bindTexture(g.TEXTURE_2D, null);
           g.bindFramebuffer(g.FRAMEBUFFER, sun.id);
@@ -3153,7 +3574,7 @@ void main(){
         g.uniform3f(u.rightV, a, b, 0);
         g.uniform3f(u.upV, b * d, -a * d, c);
         g.uniform3f(u.dir, -b * c, a * c, d);
-        g.uniform1f(u.zoom, district === "crossing" ? 1.23 : 1.078);
+        g.uniform1f(u.zoom, (district === "crossing" ? 1.23 : 1.078) * scale);
         g.uniform1i(u.shadows, !!sun.id);
         g.uniform1i(u.depthMap, 0);
         if (sun.id) g.bindTexture(g.TEXTURE_2D, sun.depth);
@@ -3170,26 +3591,30 @@ void main(){
       const h = height + Math.min(1, speed) * Math.sin(walk) * 8e-3;
       const eye = [x + 0.014 * Math.sin(walk * 0.51), y + travel, h];
       const pan2 = yaw + xLook;
-      const angle = pitch + (kind === 3 ? 0.027 : kind === 2 ? -0.012 : 0);
+      const angle = pitch + lift + (kind === 3 ? 0.027 : kind === 2 ? -0.012 : 0);
       const a = Math.cos(pan2), b = Math.sin(pan2), c = Math.cos(angle), d = Math.sin(angle);
       for (const o of shapes) {
         if (!o.motion) continue;
         const tick = Math.min(o.frames - 1, Math.floor(elapsed * 20 * animationRate + 1e-6));
         for (let k = 0; k < 12; k++) o.model[k % 4 * 4 + Math.floor(k / 4)] = o.motion[tick * 12 + k];
       }
-      render2(eye, a, b, c, d, angle);
-      if (drawCockpit && (previousPan === void 0 || Math.abs(pan2 - previousPan) > 6e-4)) {
-        drawCockpit([0, 0, 0], a, b, c, d, angle);
+      render2(eye, a, b, c, d, angle, magnify);
+      pose = { args: [eye, a, b, c, d, angle, magnify], tick: Math.floor(elapsed * 20 * animationRate + 1e-6) };
+      paintWire();
+      if (drawCockpit && (lensChanged || previousAngle !== angle || previousPan === void 0 || Math.abs(pan2 - previousPan) > 6e-4)) {
+        drawCockpit([0, 0, 0], a, b, c, d, angle, magnify);
+        lensChanged = false;
         previousPan = pan2;
+        previousAngle = angle;
       }
       frame++;
       onFrame == null ? void 0 : onFrame(elapsed, xLook);
     }
     function notify() {
-      const ended = travel >= limit, key = [ended, moving, aim, Math.floor(travel * 5)].join("/");
+      const ended = travel >= limit, key = [ended, moving, aim, aimY, Math.floor(travel * 5)].join("/");
       if (key === lastReport) return;
       lastReport = key;
-      onChange({ moving, ended, look: aim, distance: travel, limit });
+      onChange({ moving, ended, look: aim || aimY, distance: travel, limit });
     }
     function advance(now) {
       if (!alive || onHold) return;
@@ -3208,9 +3633,11 @@ void main(){
         }
         const old = elapsed;
         elapsed = Math.min(span - 0.05, elapsed + (started ? dt : 0));
-        const panBefore = xLook;
+        const panBefore = xLook, beforeLift = lift;
+        lift += (aimY - lift) * (1 - Math.exp(-Math.min(0.18, wall * 1e-3) * 12));
         xLook += (aim * 0.53 - xLook) * (1 - Math.exp(-Math.min(0.18, wall * 1e-3) * 12));
-        if (!frame || speed > 0 || before > 0 || old !== elapsed || Math.abs(xLook - panBefore) > 1e-4) draw();
+        if (dirty || !frame || speed > 0 || before > 0 || old !== elapsed || Math.abs(beforeLift - lift) > 1e-4 || Math.abs(xLook - panBefore) > 1e-4) draw();
+        dirty = false;
         notify();
       }
       raf = requestAnimationFrame(advance);
@@ -3222,6 +3649,35 @@ void main(){
       },
       steer(sign) {
         aim = sign;
+        aimY = 0;
+        notify();
+      },
+      look(x2, y2) {
+        aim = Math.max(-1.65, Math.min(1.65, x2));
+        aimY = Math.max(-0.38, Math.min(0.42, y2));
+        notify();
+      },
+      lens(n) {
+        magnify = Math.min(2.5, Math.max(1, n));
+        dirty = lensChanged = true;
+      },
+      get scale() {
+        return magnify;
+      },
+      get direction() {
+        return [aim, aimY];
+      },
+      get pose() {
+        return pose;
+      },
+      wire(layer, p) {
+        wireLayer = layer;
+        if (layer) paintWire(p);
+        else wireRender = null;
+      },
+      brake() {
+        moving = false;
+        speed = 0;
         notify();
       },
       toggle() {
@@ -3233,7 +3689,7 @@ void main(){
         notify();
       },
       restart() {
-        travel = elapsed = speed = aim = xLook = last = frame = 0;
+        travel = elapsed = speed = aim = aimY = lift = xLook = last = frame = 0;
         started = moving = true;
         shadowAt = -1;
         notify();
@@ -3264,6 +3720,14 @@ void main(){
 
   // sign-voice.mjs
   var signLines = /* @__PURE__ */ new Map([
+    ["停止線の手前で止まり、左右を確認。", [24.14, 3.38]],
+    ["Stop before the line and check both ways.", [181.4, 2.57]],
+    ["停止線の手前で止まり、左右を確認。", [24.14, 3.38]],
+    ["Stop before the line and check both ways.", [181.4, 2.57]],
+    ["停止線の手前で止まり、左右を確認。", [24.14, 3.38]],
+    ["Stop before the line and check both ways.", [181.4, 2.57]],
+    ["停止線の手前で止まり、左右を確認。", [24.14, 3.38]],
+    ["Stop before the line and check both ways.", [181.4, 2.57]],
     ["歩行者専用の標識かもしれません。手前で止まり、標識を確認。", [0, 5.673708]],
     ["学校、幼稚園、保育所などの標識かもしれません。子どもの飛び出しに注意。", [5.673708, 6.535292]],
     ["通学路の表示を確認。速度を落とし、子どもに注意。", [12.209, 4.803125]],
@@ -3429,7 +3893,110 @@ void main(){
   ]);
 
   // clip-audio.mjs
+  function localJapanese(bank) {
+    const syn = window.speechSynthesis;
+    if (!syn || !window.SpeechSynthesisUtterance) return bank;
+    const choose2 = () => {
+      try {
+        const rank = (v) => v.name === window.mmVoiceName ? 10 : /premium|enhanced|高品質|拡張/i.test(v.name) ? 2 : /kyoko|nanami|o-ren|otoya/i.test(v.name) ? 1 : 0;
+        return syn.getVoices().filter((v) => v.localService === true && /^ja(?:[-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0];
+      } catch {
+        return null;
+      }
+    };
+    choose2();
+    let job = null, done = Promise.resolve(), closed = false, blocked = false;
+    function stop2() {
+      const old = job;
+      job = null;
+      if (old) {
+        clearTimeout(old.timer);
+        old.resolve();
+        try {
+          syn.cancel();
+        } catch {
+        }
+      }
+      bank.stop();
+    }
+    function play(text, callback) {
+      if (closed) return false;
+      stop2();
+      const voice = !blocked && choose2();
+      if (!voice) {
+        const ok = bank.play(text, callback);
+        done = bank.finished;
+        return ok;
+      }
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = 0.96;
+      u.volume = window.mmSound.level();
+      const item = job = { u };
+      done = new Promise((resolve) => item.resolve = resolve);
+      function finish() {
+        if (job !== item) return;
+        job = null;
+        clearTimeout(item.timer);
+        item.resolve();
+        callback == null ? void 0 : callback();
+      }
+      function fail() {
+        if (job !== item) return;
+        blocked = true;
+        job = null;
+        clearTimeout(item.timer);
+        try {
+          syn.cancel();
+        } catch {
+        }
+        if (!bank.play(text, callback)) callback == null ? void 0 : callback();
+        bank.finished.then(item.resolve);
+      }
+      u.onstart = () => {
+        if (job !== item) return;
+        clearTimeout(item.timer);
+        item.timer = setTimeout(() => {
+          if (job === item) {
+            finish();
+            syn.cancel();
+          }
+        }, Math.max(12e3, text.length * 350));
+      };
+      u.onend = finish;
+      u.onerror = fail;
+      item.timer = setTimeout(fail, 1600);
+      try {
+        syn.speak(u);
+      } catch {
+        fail();
+      }
+      return true;
+    }
+    return {
+      ready: bank.ready,
+      play,
+      stop: stop2,
+      dispose() {
+        closed = true;
+        stop2();
+        bank.dispose();
+      },
+      get speaking() {
+        return !!job || bank.speaking;
+      },
+      get finished() {
+        return done;
+      }
+    };
+  }
   function clipAudio(english2 = false, previewText) {
+    var _a2;
+    const bank = clips(english2, previewText);
+    return bank && !english2 && ((_a2 = document.getElementById("native-ja")) == null ? void 0 : _a2.checked) ? localJapanese(bank) : bank;
+  }
+  function clips(english2 = false, previewText) {
     const lines3 = english2 ? lines : lines2;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
@@ -3437,12 +4004,26 @@ void main(){
     let finished = Promise.resolve(), release;
     const controller = new AbortController();
     try {
-      ctx = new Ctx({ sampleRate: 24e3 });
+      ctx = (previewText ? null : window.mmUnlocked) || new Ctx({ latencyHint: "interactive" });
     } catch {
       try {
         ctx = new Ctx();
       } catch {
         return null;
+      }
+    }
+    window.mmUnlocked = null;
+    const master = window.mmSound.bus(ctx);
+    let output = master;
+    if (!english2) {
+      for (const [type, hz, db] of [["highshelf", 5550, -4], ["peaking", 3450, -2], ["highpass", 85, 0]]) {
+        const filter = ctx.createBiquadFilter();
+        filter.type = type;
+        filter.frequency.value = hz;
+        filter.Q.value = 0.74;
+        filter.gain.value = db;
+        filter.connect(output);
+        output = filter;
       }
     }
     const ready = (async () => {
@@ -3465,6 +4046,7 @@ void main(){
       }
     })();
     function stop2() {
+      var _a2;
       if (!source) return;
       const node = source;
       source = void 0;
@@ -3474,6 +4056,7 @@ void main(){
       } catch {
       }
       node.disconnect();
+      (_a2 = node._fade) == null ? void 0 : _a2.disconnect();
       release == null ? void 0 : release();
       release = void 0;
     }
@@ -3486,14 +4069,26 @@ void main(){
         const node = source = ctx.createBufferSource();
         node.buffer = bank;
         node.playbackRate.value = 1;
-        node.connect(ctx.destination);
+        if (english2) node.connect(master);
+        else {
+          const env = ctx.createGain(), t = ctx.currentTime;
+          env.gain.setValueAtTime(0, t);
+          env.gain.linearRampToValueAtTime(1, t + 9e-3);
+          env.gain.setValueAtTime(1, t + part[1] - 0.016);
+          env.gain.linearRampToValueAtTime(0, t + part[1]);
+          node.connect(env);
+          env.connect(output);
+          node._fade = env;
+        }
         finished = new Promise((resolve) => {
           release = resolve;
         });
         node.onended = () => {
+          var _a2;
           if (source !== node) return;
           source = void 0;
           node.disconnect();
+          (_a2 = node._fade) == null ? void 0 : _a2.disconnect();
           release();
           release = void 0;
           done == null ? void 0 : done();
@@ -3511,6 +4106,7 @@ void main(){
       controller.abort();
       stop2();
       buffer = signs2 = void 0;
+      window.mmSound.forget(ctx);
       ctx.close().catch(() => {
       });
     }
@@ -3776,7 +4372,7 @@ void main(){
         if (x - pitch * 0.4 < 0 || x + pitch * 2.4 > image.width) continue;
         const slots = [0, 1, 2].filter((candidate) => candidate !== slot);
         const lenses = slots.map((candidate) => inspectDarkLens(image, x + candidate * pitch, y + candidate * pitch * tilt, pitch, lamp2.peak));
-        if (lenses.some((lens) => !lens) || Math.abs(lenses[0].average - lenses[1].average) > 55) continue;
+        if (lenses.some((lens2) => !lens2) || Math.abs(lenses[0].average - lenses[1].average) > 55) continue;
         const score = lenses[0].score + lenses[1].score - Math.abs(pitch / lamp2.diameter - 1.46) * 42 - Math.abs(tilt) * 75;
         if (score >= 56 && (!best || score > best.score)) best = { x, y, pitch, tilt, score };
       }
@@ -4344,12 +4940,14 @@ void main(){
     (_a2 = s.narrator) == null ? void 0 : _a2.stop();
   }
   function audioFailed(s) {
+    if (s !== active) return;
     s.voiceError = tr("音声なし。停車して設定を確認してください。", "Voice unavailable. Check settings when parked.");
+    if (s.sim) soundLabel(s);
     notice(s, s.label);
   }
   function say(s, text) {
     var _a2;
-    if (text && s.voice && active === s && !s.voiceError && !((_a2 = s.narrator) == null ? void 0 : _a2.play(text))) audioFailed(s);
+    if (text && s.voice && !s.audioPending && active === s && !s.voiceError && !((_a2 = s.narrator) == null ? void 0 : _a2.play(text))) audioFailed(s);
   }
   function showAdvice(text, priority) {
     const [why, action] = text.split("\n");
@@ -4433,17 +5031,149 @@ void main(){
     if (s.upper) s.upper.canvas.width = s.upper.canvas.height = 1;
     resetDisplay("");
     $("stage").hidden = true;
+    meshLayer.hidden = $("mesh-key").hidden = true;
+    gesture = null;
     $("setup").hidden = false;
     $(s.sim ? "simulate" : s.sample ? s.entry : "start").focus({ preventScroll: true });
     if (s.sample) window.scrollTo(0, 0);
     status.textContent = message || tr("解析を終了しました。", "Analysis stopped.");
   }
-  var colors2 = { person: "#71f6d8", bicycle: "#e5c4ff", vehicle: "#a9d9ff", signal: "#ffcc61", sign: "#ffaf98" };
+  function discCandidates({ width: w, height: h, data: d }) {
+    const W = w >> 1, H = Math.floor(h * 0.39), n = W * H, mask = new Uint8Array(n), stack = new Int32Array(n), out = [];
+    for (let y = 1; y < H - 1; y++) for (let x = 1, j = (2 * y * w + 2) * 4; x < W - 1; x++, j += 8) {
+      const r = d[j], g = d[j + 1], b = d[j + 2];
+      if (b > 68 && b > r + 32 && b > g + 25 && g > r * 0.72) mask[y * W + x] = 1;
+    }
+    for (let y = 1; y < H - 1; y++) for (let x = 3; x < W - 3; x++) {
+      const p = y * W + x;
+      if (!mask[p] && (mask[p - 1] || mask[p - 2] || mask[p - 3]) && (mask[p + 1] || mask[p + 2] || mask[p + 3])) mask[p] = 1;
+    }
+    for (let i = W; i < n && out.length < 4; i++) {
+      let red2 = function(x, y) {
+        const X = Math.round(cx + x * u), Y = Math.round(cy + y * v);
+        if (X < 0 || Y < 0 || X >= w || Y >= h) return false;
+        const j = (Y * w + X) * 4;
+        return d[j] > 67 && d[j] > d[j + 1] * 1.55 && d[j] > d[j + 2] * 0.95;
+      };
+      if (!mask[i]) continue;
+      let left = W, right = 0, top = H, bot = 0, size = 1;
+      mask[i] = 0;
+      stack[0] = i;
+      for (let a = 0; a < size; a++) {
+        const p = stack[a], x = p % W, y = p / W | 0;
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.min(top, y);
+        bot = Math.max(bot, y);
+        for (let k = p - W; k <= p + W; k += W) for (let q = k - 1; q <= k + 1; q++) if (mask[q]) {
+          mask[q] = 0;
+          stack[size++] = q;
+        }
+      }
+      const u = right - left + 1, v = bot - top + 1;
+      if (u < 8 || v < 8 || u > 74 || u / v < 0.69 || u / v > 1.32 || size < u * v * 0.43) continue;
+      const cx = left + right, cy = top + bot;
+      let rim = 0, slash = 0, blank = 0;
+      for (let a = 0; a < 24; a++) {
+        const x = Math.cos(Math.PI * a / 12), y = Math.sin(Math.PI * a / 12);
+        if (red2(x * 1.05, y * 1.05) || red2(x * 1.16, y * 1.16) || red2(x * 1.26, y * 1.26)) rim++;
+        if (red2(x * 1.55, y * 1.55)) blank++;
+      }
+      for (let a = -6; a <= 6; a++) {
+        const x = Math.round(cx + u * a / 10), y = Math.round(cy + v * a / 10), j = (y * w + x) * 4;
+        if (d[j] > d[j + 1] * 1.15 && d[j] > d[j + 2] * 0.43) slash++;
+      }
+      if (rim >= 15 && blank < 9 && slash >= 8) out.push({ kind: "restricted-disc", bbox: [cx - 1.24 * u, cy - 1.24 * v, 2.48 * u, 2.48 * v] });
+    }
+    return out;
+  }
+  var colors2 = { person: "#39ff9b", bicycle: "#ff75da", vehicle: "#ffab42", signal: "#fff06b", sign: "#ff6969" };
+  var glyphs = ["011000000000011100000010011100001110001110111110000111110000001111000000011100000000111000000000111000000000111000000000011111111111000111111111", "000001100000111111111110111111111110000001100000111111111111111111111111000001100000001111100000111111111100110001101111111111100010011111000000", "000110000000000110000000111110111100111101111100000111001100001110001100001100001100011100001100110100001100110100001111000100001111000100000000"];
+  function readTomare({ data, width: w, height: h }) {
+    const L = Math.floor(w * 0.24), R = Math.floor(w * 0.76);
+    const groups = [];
+    let g;
+    for (let y = h >> 1; y < h; y++) {
+      let l = w, r = 0, n = 0;
+      for (let x = L, j = (y * w + L) * 4; x < R; x++, j += 4) if (data[j] > 234 && data[j + 1] > 234 && data[j + 2] > 229) {
+        l = Math.min(l, x);
+        r = x;
+        n++;
+      }
+      if (n < Math.max(5, w * 9e-3)) {
+        g = null;
+        continue;
+      }
+      if (!g) {
+        g = { lo: l, hi: r, y, end: y, xs: [] };
+        groups.push(g);
+      }
+      for (let x = l; x <= r; x++) {
+        const j = (y * w + x) * 4;
+        if (data[j] > 234 && data[j + 1] > 234 && data[j + 2] > 229) g.xs.push(x);
+      }
+      g.end = y;
+      g.lo = Math.min(g.lo, l);
+      g.hi = Math.max(g.hi, r);
+    }
+    for (const g2 of groups) {
+      g2.xs.sort((a, b) => a - b);
+      g2.lo = g2.xs[Math.floor(g2.xs.length * 0.027)];
+      g2.hi = g2.xs[Math.floor(g2.xs.length * 0.973)];
+    }
+    function score(g2, k) {
+      const x = g2.lo, y = g2.y, W = g2.hi - x + 1, H = g2.end - y + 1;
+      if (W < w * 0.035 || H < 4 || W / H > 12 || W / H < 1.35) return 0;
+      let fg = 0, bg = 0, hit = 0, blank = 0;
+      for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) {
+        const a = (Math.floor(y + H * (j + 0.5) / 12) * w + Math.floor(x + W * (i + 0.5) / 12)) * 4;
+        const v = data[a] > 234 && data[a + 1] > 234 && data[a + 2] > 229;
+        if (glyphs[k][j * 12 + i] === "1") {
+          fg++;
+          if (v) hit++;
+        } else {
+          bg++;
+          if (!v) blank++;
+        }
+      }
+      return (hit / fg + blank / bg) / 2;
+    }
+    for (let i = 2; i < groups.length; i++) {
+      const seq = groups.slice(i - 2, i + 1), a = seq[0], c = seq[2];
+      if (c.end - a.y < h * 0.086 || c.end - a.y > h * 0.5 || c.hi - c.lo < (a.hi - a.lo) * 0.92) continue;
+      const scores = seq.map(score);
+      if (Math.min(...scores) < 0.57 || scores.reduce((a2, b) => a2 + b, 0) < 1.98) continue;
+      const l = Math.min(...seq.map((g2) => g2.lo)), r = Math.max(...seq.map((g2) => g2.hi));
+      return [l, a.y, r - l + 1, c.end - a.y + 1];
+    }
+  }
+  function readMarkAdvice(s, pixels, items, normal) {
+    var _a2;
+    if (!s.sim || s.markDone || normal.key === "dark" || normal.key === "stale") return normal;
+    const rect2 = readTomare(pixels);
+    if (rect2) {
+      items.push({ kind: "sign", cue: "text-stop", bbox: rect2 });
+      if (!s.markHeld) {
+        s.markHeld = true;
+        s.world.brake();
+      }
+    }
+    if (!s.markHeld) return normal;
+    let say2 = "";
+    if (!((_a2 = s.narrator) == null ? void 0 : _a2.speaking)) {
+      if (s.voice && !s.audioPending && !s.voiceError && !s.markSpoken) {
+        say2 = tr("停止線の手前で止まり、左右を確認。", "Stop before the line and check both ways.");
+        s.markSpoken = true;
+      }
+    }
+    return { key: "text-stop", priority: 93, text: tr("路面に「とまれ」の文字候補\nいったん止まり、左右と周囲を確認。安全を確かめてからゆっくり進みましょう。", "Possible STOP marking\nStop and check both ways. Move slowly only when you have checked it is safe."), say: say2 };
+  }
   function checkOverlay(s, time, pan2 = 0) {
     if (active !== s || s.held || s.overlayAt == null) return;
     if (!overlayCurrent(time, s.overlayAt, pan2, s.overlayPan)) {
       s.overlayAt = null;
       boxes.style.opacity = "0";
+      paintRegions();
     }
   }
   function render(s, items, result, latency, width, height) {
@@ -4461,14 +5191,17 @@ void main(){
     const font = width < 600 ? 15 : 17, line2 = font + 6;
     ink2.font = "bold " + font + "px system-ui,sans-serif";
     ink2.textBaseline = "middle";
+    const regions = [];
     for (const item of show ? displayCandidates(items, width, height) : []) {
-      const label = item.rider ? tr("自転車・乗員", "Bike + rider") : item.tentative ? tr("人？", "Person?") : labels[item.kind];
+      const label = item.cue === "text-stop" ? tr("とまれ", "STOP") : item.kind === "sign" ? tr("標識候補", "Possible sign") : item.rider ? tr("自転車・乗員", "Bike + rider") : item.tentative ? tr("人？", "Person?") : labels[item.kind];
       if (!label || !Array.isArray(item.bbox) || !item.bbox.every(Number.isFinite)) continue;
       const [x, y, w, h] = item.bbox;
-      counts.set(label, (counts.get(label) || 0) + 1);
-      const color = colors2[item.kind];
+      const key = item.cue === "text-stop" ? tr("路面の「とまれ」", "STOP marking (とまれ)") : label;
+      counts.set(key, (counts.get(key) || 0) + 1);
+      const color = colors2[item.rider ? "bicycle" : item.kind];
+      if (s.sim && color && !item.tentative) regions.push([x / width, y / height, (x + w) / width, (y + h) / height, parseInt(color.slice(1), 16)]);
       ink2.strokeStyle = color;
-      ink2.lineWidth = 3;
+      ink2.lineWidth = item.kind === "sign" ? 4 : 3;
       if (item.tentative) ink2.setLineDash([5, 4]);
       ink2.strokeRect(x, y, w, h);
       if (item.tentative) ink2.setLineDash([]);
@@ -4485,6 +5218,10 @@ void main(){
       ink2.fillText(label, left + 5, top + line2 / 2);
     }
     boxes.style.opacity = "1";
+    if (s.sim) {
+      s.regions = regions;
+      paintRegions();
+    }
     s.overlayAt = s.sampleTime;
     s.overlayPan = s.samplePan;
     checkOverlay(s, s.sim ? s.world.time : feed.currentTime, s.sim ? s.world.pan : 0);
@@ -4504,6 +5241,8 @@ void main(){
         }
         still.getContext("2d").drawImage(s.frame, 0, 0);
         s.lastMatch = {
+          regions: s.regions,
+          pose: s.samplePose,
           time: s.sampleTime,
           text: result.text,
           priority: result.priority,
@@ -4625,6 +5364,8 @@ void main(){
     }
     s.analyzed = stamp;
     s.sampleTime = s.sim ? s.world.time : stamp;
+    if (s.sim) s.samplePose = s.world.pose;
+    if (s.sim) s.lensTicket = s.lookTicket;
     s.samplePan = s.sim ? s.world.pan : 0;
     s.lastGood = start;
     const originalW = s.sim ? source.width : feed.videoWidth, originalH = s.sim ? source.height : feed.videoHeight;
@@ -4637,7 +5378,8 @@ void main(){
         s.rules.reset(false);
       }
       paint2(s.ctx, source, w, h);
-      const dark = hasLowLight(s.ctx.getImageData(0, 0, w, h));
+      const pixels = s.ctx.getImageData(0, 0, w, h);
+      const dark = hasLowLight(pixels);
       const extra = dark ? [] : scanUpper(s, source, w, h);
       let items = [];
       if (!dark) {
@@ -4649,8 +5391,15 @@ void main(){
       }
       if (active !== s || document.hidden || generation !== s.generation || s.ended) return;
       const now = performance.now(), latency = now - start;
+      if (s.sim && s.lookTicket !== s.lensTicket) {
+        s.timer = setTimeout(() => analyze(s), 70);
+        return;
+      }
       const result = s.rules.update({ items, width: w, height: h, now, latency, dark, speaking: (_a2 = s.narrator) == null ? void 0 : _a2.speaking, looking: s.looking });
-      render(s, items, result, latency, w, h);
+      if (!dark) for (const p of discCandidates(pixels)) {
+        if (!items.some((q) => q.kind === "sign" && overlaps(q.bbox, p.bbox))) items.push({ kind: "sign", cue: p.kind, bbox: p.bbox });
+      }
+      render(s, items, readMarkAdvice(s, pixels, items, result), performance.now() - start, w, h);
       const period = s.eco ? 470 : 285;
       s.timer = setTimeout(() => analyze(s), Math.max(s.eco ? 150 : 60, period - latency));
     } catch {
@@ -4658,7 +5407,7 @@ void main(){
     }
   }
   async function begin(sample, sim = false, entry = "sample") {
-    var _a2, _b2, _c;
+    var _a2, _b2, _c, _d;
     if (active || document.hidden || !sample && !$("parked").checked) return;
     finishPreview();
     const frame = document.createElement("canvas");
@@ -4682,6 +5431,13 @@ void main(){
     document.body.classList.add("running");
     document.body.classList.toggle("demo", sample);
     document.body.classList.toggle("sim", sim);
+    wireOn = false;
+    gesture = null;
+    fingers.clear();
+    $("zoom").disabled = false;
+    updateWire(s);
+    if (sim) soundLabel(s);
+    $("view-volume").hidden = !sample;
     $("drive").hidden = !sim;
     document.body.classList.toggle("clip", sample && !sim);
     $("player").hidden = !(sample && !sim);
@@ -4711,7 +5467,13 @@ void main(){
     notice(s, sim ? tr("3Dの街と検出モデルを準備中…", "Preparing the 3D scene and detector…") : tr("映像と検出モデルを準備しています。", "Preparing the video and detection model."));
     $(sim ? "stage" : "stop").focus({ preventScroll: true });
     window.scrollTo(0, 0);
-    if (s.voice) s.narrator = clipAudio(english);
+    if (s.voice) {
+      s.narrator = clipAudio(english);
+      if (sim) (_a2 = s.narrator) == null ? void 0 : _a2.ready.then((ok) => {
+        if (ok && s === active && !s.changing && s.voice && !s.world)
+          say(s, tr("試作版です。周囲を直接確認してください。", "Demo only. Look around you."));
+      });
+    }
     s.loadTimer = setTimeout(() => stop(s, tr("準備がタイムアウトしました。保存データとカメラの設定を確認。", "Setup timed out. Check offline data and camera permissions.")), 6e4);
     try {
       if (sample && !sim) {
@@ -4727,7 +5489,7 @@ void main(){
           document.body.classList.add("shielded");
         }, 5e3);
         const track = s.camera.stream.getVideoTracks()[0];
-        if (!track || track.readyState === "ended" || ((_a2 = track.getSettings) == null ? void 0 : _a2.call(track).facingMode) === "user")
+        if (!track || track.readyState === "ended" || ((_b2 = track.getSettings) == null ? void 0 : _b2.call(track).facingMode) === "user")
           return stop(s, tr("前方を映せる背面カメラを確認してください。", "Check the rear camera and its direction."));
         track.addEventListener("ended", () => stop(s, tr("カメラが切断されました。", "Camera disconnected.")), { once: true });
       }
@@ -4737,7 +5499,7 @@ void main(){
       s.detector = await createDetector({ eco: s.eco });
       if (active === s) $("stage").dataset.backend = s.detector.backend;
       if (active !== s) return s.detector.dispose();
-      if (s.voice && !await ((_b2 = s.narrator) == null ? void 0 : _b2.ready)) audioFailed(s);
+      if (s.voice && !await ((_c = s.narrator) == null ? void 0 : _c.ready)) audioFailed(s);
       if (active !== s) return;
       if (sim) {
         clearTimeout(s.loadTimer);
@@ -4774,7 +5536,7 @@ void main(){
       await analyze(s);
     } catch (error) {
       if (active !== s) return;
-      const denied = ["NotAllowedError", "SecurityError"].includes((_c = error.cause) == null ? void 0 : _c.name);
+      const denied = ["NotAllowedError", "SecurityError"].includes((_d = error.cause) == null ? void 0 : _d.name);
       stop(s, denied ? tr("カメラが許可されていません。3D映像でも試せます。", "Camera blocked. Try the 3D clip.") : tr("準備できませんでした。カメラと保存データを確認してください。", "Setup failed. Check camera access and stored files."));
     }
   }
@@ -4825,6 +5587,8 @@ void main(){
   }
   function showDisabled(s) {
     boxes.hidden = true;
+    s.regions = [];
+    paintRegions();
     $("hold").disabled = true;
     $("advice").dataset.cue = "disabled";
     resetDisplay(tr("検知はオフです。", "Detection is off."));
@@ -4843,6 +5607,7 @@ void main(){
     if (s.held) {
       boxes.hidden = !boxes.hidden;
       compareLabel(s);
+      paintRegions();
       return;
     }
     const ticket = ++s.generation;
@@ -4882,9 +5647,11 @@ void main(){
         for (const btn of $("drive").children) btn.disabled = false;
         $("motion").disabled = false;
         s.world.hold(false);
+        scaleLabel(s);
         if (s.ended) nextStreet(s);
       }
       s.lastMatch = null;
+      if (s.sim) updateWire(s);
       $("hold").disabled = true;
       $("snapshot").hidden = true;
       boxes.hidden = false;
@@ -4921,11 +5688,18 @@ void main(){
       clearTimeout(s.seekTimer);
       feed.pause();
     }
+    if (s.sim) {
+      wireButton.disabled = false;
+      updateWire(s);
+      scaleLabel(s);
+    }
     const m = s.lastMatch;
     $("snapshot").hidden = false;
     boxes.style.opacity = "1";
     ink2.putImageData(m.ink, 0, 0);
+    s.regions = m.regions || [];
     boxes.hidden = false;
+    paintRegions();
     showAdvice(m.text, m.priority);
     $("advice").dataset.cue = m.cue;
     $("observed").textContent = m.observed;
@@ -5007,6 +5781,7 @@ void main(){
     const ticket = ++s.generation;
     const current = () => active === s && ticket === s.generation;
     $("quick-help").disabled = $("toggle").disabled = true;
+    s.markDone = s.markHeld = s.markSpoken = false;
     s.changing = true;
     s.ended = false;
     s.waiting = !auto;
@@ -5093,7 +5868,9 @@ void main(){
       $("quick-help").disabled = $("street").disabled = $("toggle").disabled = false;
       for (const b of $("drive").children) b.disabled = false;
       world.start();
-      $("cockpit").hidden = false;
+      updateWire(s);
+      soundLabel(s);
+      scaleLabel(s);
       $("stage").focus({ preventScroll: true });
       if (!s.detecting) {
         showDisabled(s);
@@ -5114,8 +5891,17 @@ void main(){
   }
   $("street").addEventListener("change", () => loadStreet(active, false));
   $("motion").addEventListener("click", () => {
+    var _a2;
     const s = active;
     if (!(s == null ? void 0 : s.world) || s.held || s.ended || s.changing) return;
+    if (s.markHeld) {
+      if (s.voice && !s.voiceError && (!s.markSpoken || ((_a2 = s.narrator) == null ? void 0 : _a2.speaking)) && s.detecting) {
+        notice(s, tr("音声のあと、周囲を確認して「進む」を押してください。", "After the prompt, check your surroundings before tapping Move."));
+        return;
+      }
+      s.markDone = true;
+      s.markHeld = false;
+    }
     s.world.toggle();
     if (s.waiting) {
       s.waiting = false;
@@ -5146,9 +5932,11 @@ void main(){
     const space = event.code === "Space" || event.key === " ";
     if (event.key === "ArrowUp" || space && s.looking) {
       event.preventDefault();
-      if (!event.repeat && s.looking) {
+      if (!event.repeat && (s.looking || s.world.scale !== 1)) {
         s.rules.reset(false);
         s.world.steer(0);
+        s.world.lens(1);
+        scaleLabel(s);
       }
       return;
     }
@@ -5165,6 +5953,166 @@ void main(){
   $("play-video").addEventListener("click", () => begin(true, false, "play-video"));
   var pan;
   var viewBox = document.querySelector(".view");
+  var meshLayer = $("mesh-view");
+  var wireButton = $("wire");
+  var sound = $("demo-sound");
+  var wireOn = false;
+  var gesture;
+  var rawMesh;
+  var displayMesh;
+  meshLayer.presentMesh = (image) => {
+    rawMesh = image;
+    paintRegions();
+  };
+  function paintRegions() {
+    if (!rawMesh || meshLayer.hidden) return;
+    const ctx = meshLayer.getContext("2d"), { width: w, height: h, data } = rawMesh;
+    const regions = active == null ? void 0 : active.regions;
+    if (boxes.hidden || boxes.style.opacity === "0" || !(regions == null ? void 0 : regions.length)) {
+      ctx.putImageData(rawMesh, 0, 0);
+      return;
+    }
+    if (!displayMesh || displayMesh.width !== w || displayMesh.height !== h) displayMesh = ctx.createImageData(w, h);
+    const dst = displayMesh.data;
+    dst.set(data);
+    for (const [l, t, r, b, c] of regions) {
+      const left = Math.max(0, Math.floor(l * w)), right = Math.min(w, Math.ceil(r * w)), end = Math.min(h, Math.ceil(b * h));
+      for (let y = Math.max(0, Math.floor(t * h)); y < end; y++) {
+        for (let j = (y * w + left) * 4, k = (y * w + right) * 4; j < k; j += 4) {
+          if (data[j + 2] < 100) continue;
+          const v = 0.76 + 0.24 * data[j + 1] / 255;
+          dst[j] = (c >> 16) * v;
+          dst[j + 1] = (c >> 8 & 255) * v;
+          dst[j + 2] = (c & 255) * v;
+        }
+      }
+    }
+    ctx.putImageData(displayMesh, 0, 0);
+  }
+  function updateWire(s) {
+    var _a2;
+    const enabled = wireOn && (s == null ? void 0 : s.sim) && s.world;
+    const pose = (s == null ? void 0 : s.held) ? (_a2 = s.lastMatch) == null ? void 0 : _a2.pose : void 0;
+    meshLayer.hidden = !enabled;
+    if (!enabled) rawMesh = displayMesh = null;
+    $("mesh-key").hidden = !enabled;
+    wireButton.setAttribute("aria-pressed", String(!!enabled));
+    wireButton.textContent = tr("ワイヤー", "Wireframe") + (enabled ? " ON" : " OFF");
+    if (s == null ? void 0 : s.world) s.world.wire(enabled ? meshLayer : null, pose);
+    if (s == null ? void 0 : s.sim) $("cockpit").hidden = !!enabled || !!s.held;
+  }
+  wireButton.addEventListener("click", () => {
+    if (!(active == null ? void 0 : active.world) || active.changing) return;
+    wireOn = !wireOn;
+    updateWire(active);
+    $("stage").focus({ preventScroll: true });
+  });
+  function soundLabel(s) {
+    sound.textContent = s.voiceError ? tr("音声を再試行", "Retry audio") : tr("音声 ", "Voice ") + (s.voice ? "ON" : "OFF");
+    sound.setAttribute("aria-pressed", String(s.voice && !s.voiceError));
+  }
+  sound.addEventListener("click", async () => {
+    var _a2, _b2;
+    const s = active;
+    if (!(s == null ? void 0 : s.sim) || s.changing || s.held || s.ended) return;
+    const retry = !!s.voiceError;
+    s.audioPending = false;
+    if (retry) {
+      (_a2 = s.narrator) == null ? void 0 : _a2.dispose();
+      s.narrator = null;
+    } else (_b2 = s.narrator) == null ? void 0 : _b2.stop();
+    const attempt = s.audioAttempt = (s.audioAttempt || 0) + 1;
+    s.voice = $("voice").checked = !s.voice || !!s.voiceError;
+    $("preview").disabled = !s.voice;
+    s.voiceError = "";
+    soundLabel(s);
+    if (s.voice) {
+      s.audioPending = true;
+      const player = s.narrator = s.narrator || clipAudio(english);
+      sound.textContent = tr("準備中", "Loading");
+      const ok = await (player == null ? void 0 : player.ready);
+      if (active !== s || player !== s.narrator || s.audioAttempt !== attempt) return;
+      s.audioPending = false;
+      if (!ok) return audioFailed(s);
+      say(s, tr("試作版です。周囲を直接確認してください。", "Demo only. Look around you."));
+      s.rules.reset(false);
+      soundLabel(s);
+    }
+    notice(s, s.label);
+  });
+  function canLook(s) {
+    return (s == null ? void 0 : s.world) && !s.held && !s.changing && !s.help && !s.ended && !document.body.classList.contains("zoomed");
+  }
+  function lookAt(s, x, y) {
+    s.lookTicket = (s.lookTicket || 0) + 1;
+    s.world.look(x, y);
+    s.rules.reset(false);
+    boxes.style.opacity = "0";
+    paintRegions();
+  }
+  $("center-view").onclick = () => {
+    if ((active == null ? void 0 : active.world) && !active.held && !active.changing) {
+      active.world.lens(1);
+      scaleLabel(active);
+      lookAt(active, 0, 0);
+      $("stage").focus({ preventScroll: true });
+    }
+  };
+  function scaleLabel(s) {
+    var _a2, _b2;
+    const n = s.held ? (_b2 = (_a2 = s.lastMatch) == null ? void 0 : _a2.pose) == null ? void 0 : _b2.args[6] : s.world.scale;
+    $("zoom").disabled = !!s.held;
+    $("zoom").textContent = (n || 1).toFixed(1) + "× " + (s.held ? "" : n >= 2 ? "↺" : "+");
+    $("zoom").setAttribute("aria-label", tr("画角の倍率", "Lens zoom") + " " + (n || 1).toFixed(1));
+  }
+  var fingers = /* @__PURE__ */ new Map();
+  function lens(s, n) {
+    if (!canLook(s)) return;
+    s.world.lens(n);
+    s.lookTicket = (s.lookTicket || 0) + 1;
+    boxes.style.opacity = "0";
+    paintRegions();
+    s.rules.reset(false);
+    scaleLabel(s);
+  }
+  var gap = () => {
+    const [a, b] = [...fingers.values()];
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+  function anchor() {
+    if (!canLook(active) || !fingers.size) {
+      gesture = null;
+      return;
+    }
+    gesture = {
+      world: active.world,
+      from: [...fingers.values()][0],
+      angles: active.world.direction,
+      dist: fingers.size === 2 ? Math.max(8, gap()) : 0,
+      base: active.world.scale
+    };
+  }
+  viewBox.addEventListener("pointerdown", (e) => {
+    if (!canLook(active) || e.button !== 0 || fingers.size >= 2) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    viewBox.setPointerCapture(e.pointerId);
+    anchor();
+  });
+  viewBox.addEventListener("pointermove", (e) => {
+    const g = gesture;
+    if (!g || !fingers.has(e.pointerId) || !canLook(active) || g.world !== active.world) return;
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (fingers.size === 2) {
+      lens(active, g.base * gap() / g.dist);
+      return;
+    }
+    const dx = e.clientX - g.from.x, dy = e.clientY - g.from.y;
+    if (Math.abs(dx) + Math.abs(dy) < 3) return;
+    lookAt(active, g.angles[0] - 4 * dx / viewBox.clientWidth / g.base, g.angles[1] - dy / viewBox.clientHeight / g.base);
+  });
+  for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) viewBox.addEventListener(event, (e) => {
+    if (fingers.delete(e.pointerId)) anchor();
+  });
   function zoom(on) {
     document.body.classList.toggle("zoomed", on);
     $("zoom").setAttribute("aria-pressed", String(on));
@@ -5175,6 +6123,11 @@ void main(){
   }
   $("zoom").addEventListener("click", () => {
     if (!(active == null ? void 0 : active.sample)) return;
+    if (active.sim && active.world && !active.held) {
+      lens(active, active.world.scale >= 2 ? 1 : active.world.scale + 0.5);
+      return;
+    }
+    if (active.sim) return;
     zoom(!document.body.classList.contains("zoomed"));
     if (active.sim) $("stage").focus({ preventScroll: true });
   });
@@ -5315,6 +6268,9 @@ void main(){
     const instructions = key === "demo" ? [
       tr("最初の場面は自動で前進。「止まる」「進む」で速度を切り替えます。", "The first scene moves automatically. Use Brake or Move to stop or start."),
       tr("左右のボタンで視点を変え、もう一度押すと正面へ。キーボードでは ← → で左右、↑ で正面。", "Tap Left or Right to look around, then tap again to face forward. On a keyboard use ← → and ↑."),
+      tr("1本指で上下左右、2本指で拡大・縮小。正面で向きと倍率を戻します。", "Drag to look around. Pinch to zoom. Center resets direction and zoom."),
+      tr("「駅前の商店街」で路面の「とまれ」を検出すると、赤枠が付き、デモが停止します。案内後に周囲を確認し「進む」で再開します。", "In Station, detecting the white STOP lettering pauses the demo and adds a red box. Check your surroundings and tap Move after the prompt."),
+      tr("ワイヤーは3Dモデルの三角形を表示します。検出には常にカラー映像を使用します。「見比べる」で同じコマを固定して切り替えられます。", "Wireframe shows mesh triangles. Detection always uses the color view. Tap Compare to switch views on the same detected frame."),
       tr("スペースは横を見ていれば正面へ。正面では進む・止まる。次の場面は音声の終了後に停止状態で始まります。", "Space looks forward from a side view, otherwise it toggles motion. Each new street starts stopped after the voice finishes.")
     ] : key === "video" ? [
       tr("自転車からの映像を再生し、画像から人や車などを探します。乗り物選択で案内の内容が変わります。", "Play a bicycle-view video and find people and vehicles in the image. Your selected mode changes the advice."),
@@ -5365,7 +6321,14 @@ void main(){
       else $("close-quick").focus();
     }
   });
-  $("stop").addEventListener("click", () => stop(active));
+  $("stop").addEventListener("click", () => {
+    var _a2;
+    stop(active);
+    if (pref.get("embed") === "1" && parent !== window) try {
+      (_a2 = parent.mmDemoHost) == null ? void 0 : _a2.end(window);
+    } catch {
+    }
+  });
   async function completeClip(s) {
     if (active !== s || s.ended) return;
     s.ended = s.waiting = true;
@@ -5592,7 +6555,7 @@ void main(){
     }
     if (["controls", "directory", "rules", "voices", "practice", "quiz"].includes(open)) {
       $("learn").open = true;
-      learning.draw(open);
+      learning.draw(open, false, open === "directory" && pref.get("topic") === "tomare" ? "tomare" : false);
       $("learn").scrollIntoView({ block: "start" });
     }
     saving = prepare().catch(() => {
@@ -5607,14 +6570,51 @@ void main(){
     const u = new URL(location.href);
     u.searchParams.delete("go");
     history.replaceState(null, "", u.href);
-    $("simulate").click();
+    let embedded = false;
+    if (pref.get("embed") === "1" && parent !== window) try {
+      if (parent.mmDemoHost) {
+        window.mmUnlocked = parent.mmDemoHost.take(window);
+        $("native-ja").checked = pref.get("tts") !== "0";
+        $("voice").checked = pref.get("voice") !== "0";
+        embedded = true;
+      }
+    } catch {
+    }
+    if (embedded) begin(true, true);
+    else {
+      let enter = function(voice) {
+        gate.hidden = true;
+        $("setup").inert = false;
+        if (voice == null) {
+          $("simulate").focus();
+          return;
+        }
+        $("voice").checked = voice;
+        $("preview").disabled = !voice;
+        begin(true, true);
+      };
+      const gate = $("gate");
+      gate.hidden = false;
+      $("setup").inert = true;
+      $("with-voice").onclick = () => enter(true);
+      $("without-voice").onclick = () => enter(false);
+      $("configure").onclick = () => enter(null);
+      gate.onkeydown = (e) => {
+        if (e.key === "Escape") enter(null);
+      };
+      $("with-voice").focus();
+    }
   }
 })();
 </script>
 <script>
 function navLanguage(){
 const en=document.documentElement.lang==='en',lang=en?'en':'ja';
-document.getElementById('backHub').href='./live.html?lang='+lang+'#demo';
+const from=new URLSearchParams(location.search).get('from');
+const back=document.getElementById('backHub');
+const target=['trial','phone','help','start'].includes(from)?from:'demo';
+back.href='./live.html?lang='+lang+'#'+target;
+back.textContent='← '+({trial:['自分の動画','My video'],phone:['スマホ','Phone'],help:['ヘルプ','Help'],start:['はじめに','Welcome'],demo:['機能紹介・デモ','Demos']})[target][Number(en)];
 document.getElementById('toRide').href='./ride-056.html?lang='+lang;
 }
 new MutationObserver(navLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});navLanguage();

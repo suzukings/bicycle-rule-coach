@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-18-local-056-v3`;
+const cacheName = `${cachePrefix}2026-12-19-local-056-v16`;
 
 // Atomic application snapshot. Only bundled assets enter this cache.
 const shellPaths = [
@@ -63,8 +63,12 @@ routes.set(new URL('training/', scope).pathname, new URL('training/index.html', 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    const requests = snapshotUrls.map((url) => new Request(url.href, {cache:url.pathname.includes('/runtime/')?'force-cache':'reload'}));
-    await cache.addAll(requests);
+    const requests = snapshotUrls.map((url) => new Request(url.href, {cache:'reload'}));
+    try{
+      const heavy=requests.filter(r=>r.url.includes('/runtime/'));
+      await cache.addAll(requests.filter(r=>!heavy.includes(r)));
+      for(let i=0;i<heavy.length;i+=2)await Promise.all(heavy.slice(i,i+2).map(r=>save(cache,r.url)));
+    }catch(e){await caches.delete(cacheName);throw e}
     await self.skipWaiting();
   })());
 });
@@ -83,13 +87,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin || request.headers.has('Range')) return;
   const snapshotUrl = routes.get(url.pathname);
-  if (snapshotUrl) event.respondWith(fromSnapshot(snapshotUrl));
-  else if (extras.has(url.pathname)) event.respondWith(optional(url));
+  if (snapshotUrl) event.respondWith(fromSnapshot(snapshotUrl,request));
+  else if (extras.includes(url.pathname)) event.respondWith(optional(url));
 });
 
-async function fromSnapshot(url){
-  const cache=await caches.open(cacheName);
-  return (await cache.match(url)) || Response.error();
+async function fromSnapshot(url,request){
+  try {
+    const saved=await (await caches.open(cacheName)).match(url);
+    if(saved && saved.ok && !saved.redirected)return decode(saved);
+  } catch {}
+  // A missing or evicted entry must not block an online navigation.
+  return fetch(request);
 }
 self.addEventListener('message',event=>{
   if(event.data!=='offline-version'||!event.ports[0])return;
@@ -100,15 +108,40 @@ self.addEventListener('message',event=>{
   })());
 });
 
-// Cache the heavy lab on first use. Do not intercept HTTP range requests,
-// blob: recordings, other websites or media preview streams.
-const extras=new Set(['ride-056.html','vision-056.html','michi-model-056.js'].map(p=>new URL(p,scope).pathname));
-async function optional(url){
- const c=await caches.open(cacheName);
- const key=new URL(url.pathname,scope).href;
- const saved=await c.match(key);
- if(saved)return saved;
- const res=await fetch(key);
- if(res.ok){try{await c.put(key,res.clone())}catch{}}
- return res;
+const extras=['ride-056.html','vision-056.html','michi-model-056.js'].map(p=>new URL(p,scope).pathname);
+async function save(c,key){
+ const res=await fetch(key,{cache:'no-store'});
+ if(!res.ok||res.redirected)throw Error('unavailable');
+ if(typeof CompressionStream==='function'&&typeof DecompressionStream==='function'&&res.body&&(/\/runtime\/.*\.js$/.test(key)||extras.includes(new URL(key).pathname))){
+  const headers=new Headers(res.headers);
+  for(const k of ['content-length','content-encoding','transfer-encoding'])headers.delete(k);
+  headers.set('x-mm-storage','gzip');
+  await c.put(key,new Response(res.body.pipeThrough(new CompressionStream('gzip')),{headers}));
+ }else await c.put(key,res);
 }
+function decode(res){
+ if(res.headers.get('x-mm-storage')!=='gzip')return res;
+ const headers=new Headers(res.headers);headers.delete('x-mm-storage');headers.delete('content-length');
+ return new Response(res.body.pipeThrough(new DecompressionStream('gzip')),{headers});
+}
+async function optional(url){
+ const key=new URL(url.pathname,scope).href;
+ try{const saved=await (await caches.open(cacheName)).match(key);if(saved)return decode(saved)}catch{}
+ return fetch(key,{cache:'no-store'});
+}
+let queue=Promise.resolve();
+self.addEventListener('message',event=>{
+ const cmd=event.data,port=event.ports[0];
+ if(!port||!['lab-status','lab-save','lab-remove'].includes(cmd))return;
+ event.waitUntil(queue=queue.then(async()=>{
+  const c=await caches.open(cacheName);
+  const keys=extras.map(p=>new URL(p,scope).href);
+  if(cmd==='lab-remove')await Promise.all(keys.map(k=>c.delete(k)));
+  if(cmd==='lab-save'){
+    try{for(const key of keys)if(!(await c.keys(key)).length)await save(c,key)}
+    catch(e){await Promise.all(keys.map(k=>c.delete(k)));throw e}
+  }
+  const names=new Set((await c.keys()).map(r=>r.url));
+  port.postMessage(keys.every(k=>names.has(k))?'saved':'empty');
+ }).catch(()=>port.postMessage('error')));
+});

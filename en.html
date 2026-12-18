@@ -14,7 +14,189 @@ if(!u.searchParams.has('lang'))u.searchParams.set('lang',"en");u.hash=location.h
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=camera-04">
   <link rel="stylesheet" href="./evidence.css">
-</head>
+<style>#mm-sim{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:10000;background:#102535;border:0}
+.mm-row,.mm-volume{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.mm-row{margin:8px auto}
+.mm-volume{background:#123845;color:#fff;border-radius:12px;gap:1px;flex-wrap:nowrap;font:600 14px system-ui;max-width:160px;padding:0 2px}
+.mm-volume output{min-width:42px;text-align:center;color:white;background:none;font:inherit;padding:0}
+.mm-volume button,body.sim #drive .mm-volume button{border:0;border-radius:10px;width:44px;height:44px;min-width:32px;padding:0;margin:0;background:#205164;color:white;font-size:20px;cursor:pointer}
+.mm-volume button:disabled{opacity:.5}
+body.sim #drive{grid-template-columns:repeat(12,minmax(0,1fr))}
+body.sim #drive>button,body.sim #drive #wire{grid-column:span 3}
+body.sim #drive #center-view,body.sim #drive #demo-sound{grid-column:span 2;font-size:12px}
+body.sim #drive #view-volume{grid-column:span 5;justify-self:center;width:100%}
+@media(min-width:740px),(orientation:landscape) and (max-height:510px){
+body.sim #drive{grid-template-columns:.85fr 1fr .85fr .9fr 1.4fr .9fr 1fr 128px}
+body.sim #drive>button,body.sim #drive #wire,body.sim #drive #center-view,body.sim #drive #demo-sound,body.sim #drive #view-volume{grid-column:auto}
+}
+.mm-status{position:absolute;pointer-events:none;left:8px;bottom:7px;z-index:5;color:#fff;background:#071e30de;border:1px solid #ffffff66;font:600 12px/1.4 system-ui;padding:3px 8px;border-radius:7px;letter-spacing:.02em}
+.mm-status:empty,.mm-status[hidden]{display:none!important}
+#viewer .player-bar{flex-wrap:wrap}
+#viewer .player-bar h2{flex:1;min-width:80px}
+#viewer .mm-status{position:static}
+.mm-film{position:relative}
+.mm-film .mm-status,.stage .mm-status{bottom:auto;top:7px}
+#stage #compare #demo-pace{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;padding:0 3px;line-height:normal;background:#163d48;color:white;-webkit-text-fill-color:white}
+#stage #compare #demo-pace option{color:white;background:#163d48}
+.mm-local{display:block;text-align:center;margin:4px auto;font:500 14px/1.5 system-ui}
+small.mm-local{font-size:12px;margin-bottom:10px}
+html[lang^=en] .mm-local{display:none!important}
+#road,#pace,#stage #street,#stage #compare #demo-pace{padding-block:0!important;line-height:1.25!important;font-family:system-ui,sans-serif!important}
+#stage #compare #demo-pace{font-size:14px!important;appearance:auto;-webkit-appearance:menulist;min-width:64px}
+@media(max-width:600px){
+ #viewer .player-bar{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:4px;padding:4px 10px 9px}
+ #viewer #vtitle{grid-column:1/3;margin:0;font-size:16px}
+ #viewer #close{grid-column:3;grid-row:1}
+ #viewer .mm-volume{grid-row:2;grid-column:2/4;justify-self:end}
+ #viewer #mm-state{grid-row:2;grid-column:1;justify-self:start}
+}
+.options .mm-local{grid-column:1/-1;margin:0}
+.mm-select{position:relative;display:flex;align-items:center;min-width:0;border-radius:11px;color:#103c39;background:white;border:1px solid #9bb9ae}
+.mm-select select{position:absolute!important;inset:0;opacity:0!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important;cursor:pointer}
+.mm-select:focus-within{outline:3px solid #218acc}
+.mm-select span{pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 7px;font:600 15px system-ui}
+.mm-select:after{content:"▾";margin-left:auto;padding-right:6px;pointer-events:none}
+.choose .mm-select{height:52px}
+#stage #compare .mm-select{flex:0 0 77px;background:#163d48;color:white;border-color:#628884;order:2;min-height:44px}
+#stage #compare .mm-select span{padding:0 4px;font-size:14px}
+/* Keep the volume control independent of navigation and player button rules. */
+.mm-volume,body.sim #drive #view-volume{
+ display:grid;grid-template-columns:minmax(34px,1fr) 48px minmax(34px,1fr);
+ width:138px;max-width:100%;gap:0;padding:0;border-radius:12px;overflow:hidden;
+ align-items:stretch;justify-content:center;font-variant-numeric:tabular-nums;
+}
+.mm-volume button,body.sim #drive #view-volume button,#viewer .mm-volume button,.mm-volume output{
+ display:grid;place-items:center;justify-content:center;align-content:center;
+ text-align:center;text-indent:0;line-height:1;width:100%;min-width:0;min-height:44px;
+ padding:0;margin:0;border:0;border-radius:0;box-sizing:border-box;
+}
+.mm-volume button,body.sim #drive #view-volume button,#viewer .mm-volume button{
+ background:#205164;color:white;font:600 21px/1 system-ui;touch-action:manipulation
+}
+.mm-volume button:focus-visible{outline:3px solid #ffd271;outline-offset:-4px}
+.mm-volume button:active{background:#007464}
+.mm-volume output{font:600 14px/1 system-ui;color:white}
+.mm-volume[hidden]{display:none!important}
+.mm-row:has(#hub-voice){max-width:390px;margin:12px auto 8px;justify-content:space-between;gap:6px;padding:8px 12px;background:#f1f7f5;border-radius:14px}
+.mm-row label:has(#hub-voice){display:flex;align-items:center;gap:6px;min-height:44px;font:600 15px/1.4 system-ui}
+#hub-voice,#native-ja{accent-color:#006755;margin:0;width:19px;height:19px;vertical-align:middle}
+html[lang=ja] label.mm-local{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;font-weight:600}
+@media(max-width:370px){.mm-row:has(#hub-voice){padding:6px}.mm-row .mm-volume{width:122px}}
+.mm-volume button svg,#stage #drive #view-volume button svg{display:block;width:22px;height:22px;margin:auto;padding:0;pointer-events:none;stroke:currentColor;stroke-width:2.6;fill:none}
+.mm-picker{display:block;grid-column:1/-1;width:100%;max-width:390px;min-width:0;margin:8px auto 14px;padding:10px 12px;border-radius:14px;background:#f1f7f5;color:#143e38;text-align:left}
+html[lang^=en] .mm-picker{display:none!important}
+.mm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font:600 15px system-ui}
+.mm-picker #mm-listen-now,.mm-picker #mm-voices button{display:block;width:auto;max-width:100%;min-height:42px;font:600 14px system-ui;color:#075d51;background:white;border:1px solid #9bb9ae;border-radius:10px;padding:6px 14px;text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.mm-choices{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:relative}
+.mm-choices input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.mm-picker .mm-choices label{display:grid;place-content:center;min-height:44px;margin:0;padding:5px;background:white;border:1px solid #9bb9ae;border-radius:10px;font:600 15px system-ui;color:#153d36;cursor:pointer}
+.mm-choices input:checked+label,.mm-picker #mm-voices button[aria-pressed=true]{background:#006755;border-color:#006755;color:white}
+.mm-choices input:disabled+label{opacity:.55;cursor:default}
+.mm-choices input:focus-visible+label{outline:3px solid #2876c2}
+#mm-voice-hint{font:400 13px/1.55 system-ui;margin:7px 0 0}
+#mm-voices:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;max-height:144px;overflow:auto}
+.mm-row label:has(#hub-voice){line-height:1;display:inline-flex;align-items:center}
+.mm-row #hub-voice{align-self:center}
+.mm-volume output{display:flex!important;align-items:center!important;justify-content:center!important;line-height:44px!important;height:44px!important;padding:0!important}
+.mm-volume output{line-height:1.2!important;align-self:center!important}
+.options label:has(#eco){grid-column:1/-1}
+.mm-row:has(#hub-voice),section.mm-picker{box-sizing:border-box;width:100%;max-width:none;margin-inline:0}
+section.mm-picker{padding:10px 12px 12px}
+.mm-picker .mm-choices{gap:8px}
+.mm-picker #mm-voices:not([hidden]){display:flex;position:relative;align-items:center;justify-content:space-between;flex-wrap:nowrap;max-height:none;min-width:0;width:100%;height:46px;margin-top:8px;padding:0 12px;background:white;border:1px solid #9bb9ae;border-radius:10px;overflow:hidden;box-sizing:border-box}
+.mm-picker #mm-voices[hidden]{display:none!important}
+.mm-picker #mm-voices span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;pointer-events:none;font:600 16px/1.4 system-ui}
+.mm-picker #mm-voices select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;font-size:16px;margin:0}
+.mm-picker #mm-voices:after{content:"▾";pointer-events:none}
+.mm-picker #mm-voices:focus-within{outline:3px solid #2583b5}
+.mm-picker .mm-head{margin:0 0 8px}
+.mm-picker #mm-voice-hint{text-align:left;line-height:1.5}
+</style><script>// Shared in-tab volume for guidance and media. Never changes system settings.
+(()=>{
+const key='mm-gain-v4',buses=new Map();
+let level=30;
+function read(){
+ try{const v=sessionStorage.getItem(key);if(v!==null&&Number.isFinite(+v))level=Math.max(0,Math.min(100,+v));}catch{}
+}
+function refresh(){
+ for(const el of document.querySelectorAll('.mm-volume')){
+   const en=document.documentElement.lang.startsWith('en');
+   el.setAttribute('aria-label',en?'App volume':'アプリ音量');
+   const out=el.querySelector('output');if(out.textContent!==level+'%')out.textContent=level+'%';
+   for(const btn of el.querySelectorAll('button')){
+     const up=+btn.dataset.delta>0;
+     btn.setAttribute('aria-label',en?(up?'Volume up':'Volume down'):(up?'音量を上げる':'音量を下げる'));
+     btn.disabled=up?level>=100:level<=0;
+   }
+ }
+ for(const [ctx,g] of buses){
+   if(ctx.state==='closed'){buses.delete(ctx);continue;}
+   g.gain.setTargetAtTime(level/100,ctx.currentTime,.012);
+ }
+}
+function bus(ctx){
+ if(buses.has(ctx))return buses.get(ctx);
+ const gain=ctx.createGain(),lim=ctx.createDynamicsCompressor();
+ gain.gain.value=level/100;lim.threshold.value=-5;lim.ratio.value=8;lim.knee.value=3;lim.attack.value=.003;lim.release.value=.18;
+ gain.connect(lim);lim.connect(ctx.destination);buses.set(ctx,gain);return gain;
+}
+read();
+window.mmSound={bus,forget:ctx=>buses.delete(ctx),level:()=>level/100,refresh};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.mm-volume button');if(!b)return;
+ level=Math.max(0,Math.min(100,level+Number(b.dataset.delta)));
+ try{sessionStorage.setItem(key,String(level))}catch{}
+ refresh();
+});
+addEventListener('storage',e=>{if(e.key===key){read();refresh()}});
+addEventListener('pageshow',()=>{read();refresh()});
+new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+let mediaCtx;
+const connected=new WeakSet();
+function attach(video){
+ if(connected.has(video)){mediaCtx.resume().catch(()=>{});return}
+ try{
+   const C=window.AudioContext||window.webkitAudioContext;
+   mediaCtx=mediaCtx||new C();
+   mediaCtx.resume().catch(()=>{});
+   const gain=bus(mediaCtx);
+   mediaCtx.createMediaElementSource(video).connect(gain);connected.add(video);
+ }catch{try{video.volume=level/100;if(video.volume>level/100)video.muted=true;}catch{video.muted=true}}
+}
+window.mmSound.attach=attach;
+document.addEventListener('DOMContentLoaded',()=>{
+ refresh();
+ for(const v of document.querySelectorAll('video[controls]:not([muted])')){
+  v.addEventListener('play',()=>attach(v));v.addEventListener('pointerdown',()=>attach(v));
+ }
+});
+})();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const v of document.querySelectorAll('video')){
+   const badge=document.getElementById('mm-state');if(!badge)continue;
+   function sync(){
+     const en=document.documentElement.lang.startsWith('en');
+     const sim=v.id==='feed'&&document.body.classList.contains('sim');
+     const camera=v.id==='feed'&&(!v.src||v.srcObject);
+     badge.textContent=sim?(en?'Interactive 3D':'操作できる3D'):camera||!v.currentSrc?'':v.ended?(en?'Video ended':'動画終了'):v.paused?(en?'Video paused':'動画一時停止中'):v.readyState<3?(en?'Loading video':'動画読込中'):(en?'Playing video':'動画再生中');
+   }
+   for(const type of ['playing','waiting','pause','ended','emptied','loadeddata','canplay','seeked'])v.addEventListener(type,sync);
+   new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync();
+ }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const el of document.querySelectorAll('#road,#pace,#demo-pace')){
+  if(el.tagName!=='SELECT')continue;
+  const group=document.createElement('div'), value=document.createElement('span');
+  group.className='mm-select';value.setAttribute('aria-hidden','true');
+  el.before(group);group.append(value,el);
+  const update=()=>{value.textContent=el.selectedOptions[0]?.textContent||''};
+  el.addEventListener('change',update);new MutationObserver(update).observe(el,{childList:true,subtree:true,characterData:true});update();
+ }
+});
+</script></head>
 <body>
   <header class="top">
     <div class="frame top-inner">
@@ -78,7 +260,7 @@ if(!u.searchParams.has('lang'))u.searchParams.set('lang',"en");u.hash=location.h
     <section id="learn" aria-label="Rule demos" hidden>
       <div class="heading">
         <div><p class="sub">Simulated intersections</p><h2 id="lesson-title">Which signal applies to me?</h2></div>
-        <label class="check"><input id="sound" type="checkbox"> Read aloud</label>
+        <label class="check"><input id="sound" type="checkbox"> Read aloud</label><div class="mm-volume" role="group"><button type="button" data-delta="-10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19"/></svg></button><output>30%</output><button type="button" data-delta="10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></div>
       </div>
       <div id="lesson-context-wrap" class="box lesson-context" hidden>
         <label for="lesson-context">Scenario</label>
