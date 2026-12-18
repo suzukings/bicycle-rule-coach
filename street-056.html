@@ -801,6 +801,16 @@ body.sim #street:disabled{opacity:.78}
 #stage #compare #zoom{flex:0 1 28%;padding-inline:3px}#stage #compare #hold{padding-inline:3px}
 @media(max-width:1080px){#stage #compare #demo-pace{flex-basis:74px;font-size:15px;padding:0}#stage #compare{gap:4px}}
 @media(orientation:landscape) and (max-height:500px){#stage #compare button{font-size:13px;line-height:1.1}#stage #compare #demo-pace{flex-basis:66px;font-size:14px}}
+
+#junction .jc-panel[data-case=rejoin]{grid-template-columns:minmax(248px,37%) minmax(0,1fr);max-width:920px}
+#junction .jc-panel[data-case=rejoin] svg{max-width:360px;border-radius:12px}
+#junction .jc-panel[data-case=rejoin] .jc-picture small{display:block;line-height:1.45;font-weight:650;font-size:14px;color:#34545b}
+#junction .jc-panel[data-case=rejoin] h3{line-height:1.46;line-break:strict;text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:720px){
+ #junction .jc-panel[data-case=rejoin]{grid-template-columns:minmax(0,1fr);gap:11px}
+ #junction .jc-panel[data-case=rejoin] .jc-picture svg{width:min(100%,320px)}
+ #junction .jc-panel[data-case=rejoin] .jc-answers{max-width:none}
+}
 </style></head>
 <body>
   <main id="setup">
@@ -1091,7 +1101,6 @@ body.sim #street:disabled{opacity:.78}
   var table = /* @__PURE__ */ new Map([
     ["hand-left", handSignal(true)],
     ["hand-right", handSignal(false)],
-    ["rear", back + rect(22, 1, 56, 98, road, 7) + line("M50 4V20M50 40V56M50 76V94", paint, 2) + rect(26, 61, 19, 31, "#ffbd45", 6) + rect(28, 67, 15, 8, ink, 2) + rect(28, 82, 15, 6, ink, 2) + dot(34, 26, 10, "#fff") + dot(34, 26, 7, "#007062") + line("M11 30Q4 42 14 55", ink, 3, "round") + solid("M6 55 18 59 16 47Z", ink)],
     ["ped-cross", solid("M5 93V67L46 6Q50 1 54 6L95 67V93Z", "#145faa") + line("M10 88V68L50 10 90 68V88Z", paint, 2) + dot(49, 32, 6, paint) + line("M34 51 47 41 63 51 M48 43V56L35 75M48 56 62 75", paint, 6, "round") + line("M19 69H30 M69 69H80 M16 81H84", paint, 4)],
     ["cycle-path", dot(50, 50, 48, "#145faa") + '<circle cx="50" cy="50" r="44" stroke="white" stroke-width="2"/>' + bike(11, 26, 1.76)],
     // Diagram of warning sign 202. Educational only, never a camera label.
@@ -1113,7 +1122,49 @@ body.sim #street:disabled{opacity:.78}
     ["signals", back + rect(6, 50, 6, 50, "#6a858a") + rect(11, 51, 22, 5, "#6a858a") + rect(3, 30, 94, 39, ink, 9) + lamp(19, 49.5, false) + lamp(50, 49.5, false) + lamp(81, 49.5, true)],
     ["signal-walk", back + rect(20, 9, 6, 91, "#6a858a") + rect(20, 20, 22, 5, "#6a858a") + rect(30, 5, 45, 89, ink, 7) + rect(34, 9, 37, 37, "#07191e", 4) + rect(34, 53, 37, 37, "#07191e", 4) + dot(52.5, 15.5, 4, red) + rect(48, 21, 9, 12, red, 2) + line("M45 31V24Q45 22 48 22H57Q60 22 60 24V31 M50 31V42 M55 31V42", red, 3.6, "round") + dot(53, 60, 4, "#354a54") + line("M42 73 50 66 61 73 M51 66V75L43 85 M51 75 60 85", "#354a54", 4, "round")]
   ]);
-  function markingSVG(id) {
+  function rearDiagram(en) {
+    const title = en ? "A cyclist has stopped past the crosswalk. A car is coming from behind on the right." : "横断歩道の先で、自転車を押していた人が歩道に止まっています。右後ろの車道から車が近づいています。";
+    const label = (x, y, ja, us, ink3 = "#183949", size = 16) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${ink3}" style="stroke:none;fill:${ink3};font:700 ${size}px system-ui,sans-serif">${en ? us : ja}</text>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238" role="img" aria-label="${title}" style="stroke:none;fill:none">
+    <title>${title}</title>
+    <rect width="360" height="238" fill="#435666"/>
+    <path d="M0 0H169V118Q169 132 154 132H0Z" fill="#f5ecdb" stroke="#fff" stroke-width="3"/>
+    <path d="M0 25H169 M0 64H169 M0 104H169 M32 25V64 M66 64V104 M87 25V64" stroke="#dbd2c1"/>
+    <path d="M310 0V238" stroke="#fff" stroke-width="3" stroke-dasharray="21 13"/>
+    <path d="M173 1V112" stroke="#fff" stroke-width="2"/>
+    <path d="M20 147H98 M20 166H98 M20 185H98 M20 204H98 M20 223H98" stroke="#fff" stroke-width="11"/>
+    ${label(57, 19, "歩道", "Sidewalk", "#4d5245", 16)}
+    ${label(239, 21, "車道", "Road", "#fff", 17)}
+    <rect x="5" y="170" width="110" height="30" rx="6" fill="#243d4d"/>
+    ${label(60, 191, "横断歩道", "Crosswalk", "#fff", 16)}
+    <path d="M239 152V57M224 72L239 54 254 72" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(239 190)">
+      <rect x="-25" y="-30" width="50" height="60" fill="#142f39" rx="9"/>
+      <rect x="-22" y="-38" width="44" height="76" rx="10" fill="#ffc14a" stroke="#312f24" stroke-width="2"/>
+      <path d="M-17 -32H-9 M9 -32H17" stroke="#fffcda" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-18 -18Q0 -23 18 -18L15 -6H-15ZM-15 17H15L17 26Q0 31 -17 26Z" fill="#1e4355"/>
+      <path d="M-17 34H-11M11 34H17" stroke="#c63b24" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(119 64)">
+      <path d="M20 -35V-12 M20 12V35" stroke="#183848" stroke-width="6" stroke-linecap="round"/>
+      <path d="M8 -16H32M20 -13V15" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <rect x="14" y="7" width="12" height="12" rx="4" fill="#142d3c"/>
+      <path d="M-17 6L-15 -9M3 5L11 -15" stroke="#116d60" stroke-width="10" stroke-linecap="round"/>
+      <path d="M-15 -9V-13M11 -15V-17" stroke="#f0af72" stroke-width="7" stroke-linecap="round"/>
+      <rect x="-18" y="-5" width="24" height="22" rx="7" fill="#006957"/>
+      <circle cx="-7" cy="0" r="12" fill="#fff" stroke="#17423f" stroke-width="2"/>
+      <path d="M-9 -7L0 -1M-14 0L-5 6" stroke="#159d84" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <rect x="5" y="42" width="86" height="44" rx="7" fill="#006453"/>
+    ${label(48, 60, "自転車", "Cyclist", "#fff", 15)}${label(48, 79, "停止中", "Stopped", "#fff", 15)}
+    <path d="M121 77L213 160" stroke="#0b2830" stroke-width="6" stroke-dasharray="7 5"/>
+    <path d="M121 77L213 160" stroke="#49ebd6" stroke-width="3.6" stroke-dasharray="7 5"/>
+    <g transform="translate(171 119)"><path d="M-21 0Q0 -23 21 0Q0 23 -21 0Z" fill="#fff" stroke="#003e40" stroke-width="3"/>
+    <circle r="8" fill="#007565"/><circle r="4" cx="2" cy="2" fill="#0e3842"/></g>
+  </svg>`;
+  }
+  function markingSVG(id, en = false) {
+    if (id === "rear") return rearDiagram(en);
     const picture = table.get(id);
     return picture ? `<svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;fill:none">${picture}</svg>` : "";
   }
@@ -1146,9 +1197,10 @@ body.sim #street:disabled{opacity:.78}
         id: "rejoin",
         icon: "rear",
         label: t("車道に戻る", "Rejoin"),
-        title: t("渡り終えた。車道に出る前に、後ろも見る？", "After crossing, check behind before entering the road?"),
-        lead: t("車道へ急に出ない。後ろも自分の目で確認。", "Do not swerve out. Look behind yourself."),
-        action: t("歩く人のじゃまにならない場所で、前後左右を見ます。車道の左側へ安全に入れる場所を選びます。後ろの車が急にブレーキをかけたり、よけたりしそうなら、進路を変えずに待ちます。", "Avoid swinging out after crossing. Wait somewhere safe, clear of pedestrians. Find a safe entry to the left side of the road. Look all around. Do not change course if traffic behind you would have to brake or swerve suddenly."),
+        title: t("横断歩道を渡ったあと、車道に戻る前にどこを確認しますか？", "You’ve crossed at a crosswalk. Where should you look before rejoining the road?"),
+        choices: [t("前後左右", "All around"), t("前だけ", "Only ahead")],
+        lead: t("後ろから車や自転車が来ていないか、自分の目で確かめましょう。", "Look behind you for cars and bicycles."),
+        action: t("歩く人のじゃまにならない場所で止まり、前後左右を見ます。図のように右後ろから車が近づいていたら、通り過ぎるまで待ちます。もう一度周りを見て、安全な場所から車道の左端に入ります。", "Stop clear of pedestrians and look ahead, behind and to both sides. In this example a car is approaching from behind on your right. Wait for it to pass. Check again before joining the left edge of the road where it is safe to do so."),
         answer: true,
         voice: t("急に車道に出ないで。後ろから来る車を確認。", "Do not swerve into the road. Look behind you for traffic.")
       },
@@ -1219,10 +1271,15 @@ body.sim #street:disabled{opacity:.78}
       const panel = el("article", "", "jc-panel");
       panel.dataset.case = r.id;
       const image = el("div", "", "jc-picture");
-      image.innerHTML = markingSVG(r.icon);
+      image.innerHTML = markingSVG(r.icon, english2);
+      if (r.icon === "rear") image.append(el("small", t("点線は目線、白い矢印は車の動き", "Dotted line = gaze. Arrow = car movement.")));
       if (r.icon.startsWith("hand-")) image.append(el("small", t("後ろから見た図", "Rear view")));
       if (r.icon === "signals") image.append(el("small", t("信号待ち", "Waiting")));
       const title = el("h3", r.title), answers = el("div", "", "jc-answers");
+      if (r.id === "rejoin" && !english2) {
+        const parts = r.title.split("、");
+        title.replaceChildren(parts[0] + "、", document.createElement("br"), parts[1]);
+      }
       const response = el("div", "", "jc-answer");
       response.hidden = true;
       const status2 = el("p");
@@ -1235,7 +1292,7 @@ body.sim #street:disabled{opacity:.78}
       const next = button2(current === lessons.length - 1 ? t("初めに戻る", "Start over") : t("次の場面へ", "Next scene"), () => change((current + 1) % lessons.length), "jc-next");
       response.append(el("p", r.action), hear, output, next);
       for (const value of [true, false]) {
-        const b = button2(value ? t("はい", "Yes") : t("いいえ", "No"), () => {
+        const b = button2(r.choices ? r.choices[value ? 0 : 1] : value ? t("はい", "Yes") : t("いいえ", "No"), () => {
           for (const choice of answers.children) choice.setAttribute("aria-pressed", String(choice === b));
           status2.textContent = (value === r.answer ? t("正解。", "Correct. ") : t("ここを確認。", "Take another look. ")) + r.lead;
           response.hidden = false;
