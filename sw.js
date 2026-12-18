@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `bicycle-rule-coach:${scope.pathname}:`;
-const cacheName = `${cachePrefix}2026-12-18-local-056-v1`;
+const cacheName = `${cachePrefix}2026-12-18-local-056-v3`;
 
 // Atomic application snapshot. Only bundled assets enter this cache.
 const shellPaths = [
