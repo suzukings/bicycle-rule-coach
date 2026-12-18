@@ -1,3 +1,49 @@
+# ミチミミ ｜ MichiMimi
+
+**自転車・電動キックボード・電動車いすの交通サポートアプリ**  
+パーソナルモビリティ交通サポート　0.5.6　2026-12-18
+
+[日本語デモ](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=ja) · [English demo](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=en) · [安全上の注意](safety.html#ja) · [Privacy](privacy.html#en)
+
+> **現段階は公開プロトタイプです。実走時の安全性、事故防止効果、旧端末の電池消費は未検証です。** 安全な場所に停まってお試しください。走行中は画面を見たり操作したりしないでください。アプリに頼りすぎず、いつもご自身の目で周囲を確かめ、安全運転を心がけてください。
+
+## 青信号。隣の車が左折しそうなとき、どうする？
+
+車の左脇に入らずに待つ判断や、横断後に車道へ急に出ず後方を確認する動作を、出かける前に練習します。[交差点の練習](https://suzukings.github.io/bicycle-rule-coach/street-056.html?lang=ja&mode=bicycle&help=junction)は設問と音声の教材です。車の意図、後方の状況、自分に適用される信号、安全に発進できるかを前方カメラで決めることはできません。
+
+| 入口 | 試せること |
+| --- | --- |
+| [はじめに](live.html?lang=ja) | [事故の起きやすい場面・60秒](MichiMimi_Intro_056.mp4)、[操作・40秒](MichiMimi_Howto_056.mp4)。日英字幕とピアノ。ナレーションなし |
+| [機能紹介・デモ](live.html?lang=ja#demo) | 乗り物3種類と6つの街。3D描画をカメラと共通の検出処理で解析。検知スイッチと「見比べる」で同じコマを確認 |
+| [実体験](live.html?lang=ja#trial) | 実写8場面、端末内の動画を0.25秒刻みで点検。前方カメラは停車確認後にのみ試す |
+| [ヘルプ](live.html?lang=ja#help) | 交差点・標識・音声・自治体資料、乗り物別の違い |
+| [録画画面](index.html#capture) | 停車中の録画・プレビュー。保存や圧縮の可否はブラウザに依存 |
+
+3Dは最初のみ自動で前進します。正面でスペースは停止・前進。左右キーで視点変更。上キーまたは横を向いたままスペースで正面に戻ります。次のシーンは停止から始めます。0.5倍、0.75倍、等速に対応。駅前と住宅街は、歩幅と手足の動きを一緒に調整しました。速度変更でアプリの案内音声やカメラ入力は変わりません。音声付きの従来の講習映像は等速で開始します。
+
+3D・ビデオ・カメラはYOLOX系を共通で使います。別画面の実写検証と固定視点の実験ではNanoDetとYOLOX Nanoを組み合わせ、候補の照合と確認を行います。掲載した映像には見逃しや誤検出もあります。検出時間はその端末での1回の処理時間です。事故防止率や認識率を示しません。
+
+初回表示や静的教材の取得には通信が必要です。録画ファイルやカメラの解析は端末内で行います。端末のオフライン保存状況を3D画面で確認してください。動画と外部の資料は別途読み込みが必要です。ローカルではこのリポジトリのルートで `python3 -m http.server 8000 --bind 127.0.0.1` を実行し、[ブラウザで開く](http://127.0.0.1:8000/live.html?lang=ja)。他の端末からカメラを試すにはHTTPSを使います。
+
+## 参考資料と利用条件
+
+- [警察庁の事故・違反の発生状況](https://www.npa.go.jp/bureau/traffic/bicycle/portal/accident.html) / [自転車のルール](https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html)。中央区・港区・品川区・目黒区・渋谷区の資料はヘルプに掲載。各機関による監修や公認はありません。
+- 本プロジェクトの独自コードは[MIT](LICENSE)。著作権表示と許諾文を残し、自由に改良・再配布していただけます。より安全な移動につながる改善を歓迎します。
+- 学習済みモデル、音声、実写素材、外部ライブラリにはそれぞれの利用条件があります。[出典・ライセンス](NOTICE-056.txt)を確認してください。映像は4K Japan Walk、cycyclistの公開作品を短縮・縮小・消音し、一部マスク、枠や説明を追加したものです。CC BY 3.0。
+- 無保証です。法令上認められる範囲で、利用に伴う事故、損害等への責任を負いません。
+
+## English
+
+MichiMimi is a public prototype for practising road awareness in Japan before using a bicycle, e-scooter or powered wheelchair. Try the interactive 3D demo without a camera. Pause and compare a frame with the actual detection overlay, or review a recorded ride locally. The intersection quiz is a teaching example. A front camera cannot infer a driver's intention, check behind you or tell you it is safe to go.
+
+**Use only when safely stopped.** Do not operate or watch a screen in motion. Field safety, crash prevention and battery use on older devices have not been verified. There may be missed or incorrect detections. Initial loading requires network access. The application processes camera images and selected local recordings on the device.
+
+The original code is available under the [MIT license](LICENSE). Keep the copyright and permission notice when modifying or sharing it. See [separate notices](NOTICE-056.txt) for media, model and third-party terms. No warranty or endorsement. To the extent permitted by law, contributors accept no liability for loss or harm arising from use.
+
+## Earlier releases and project materials
+
+<details><summary>旧版の開発記録と技術資料 / Historical notes</summary>
+
 # 自転車・電動キックボード・電動車いすの交通サポートアプリ
 
 **交通ルールを学び、違反や事故の予防につなげるための試作アプリです。** 3Dデモと停車中の前方カメラテストで、映像から人、自転車、車両、信号などの候補を探し、状況に応じた行動を音声で伝えます。日本語・英語対応。
@@ -88,3 +134,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Run `node --test` from the repository root. All engine and prompt assets are bundled. Install or update the hosted app online. Read [program licensing](LICENSE), [voice credits](training/HTS-Voice-Mei-LICENSE.txt) and [footage credits](ride-footage.html) before redistributing.
 
 ウェブ版の初回保存と更新には配信サイトへの接続が必要です。再配布の際はコード、音声、映像素材それぞれの利用条件を確認してください。
+
+
+</details>

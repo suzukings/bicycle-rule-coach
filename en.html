@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>
+(()=>{const u=new URL('./live.html',location.href);u.search=location.search;
+if(location.hash==='#capture'||location.hash==='#classic'||location.hash==='#record')return;
+if(!u.searchParams.has('lang'))u.searchParams.set('lang',"en");u.hash=location.hash;location.replace(u.href)})();
+</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#122838">
   <meta name="description" content="A cycling safety prototype for Japan. Live camera detection and spoken traffic rules aim to help prevent violations and crashes. No field testing or deployment.">
-  <title>Bicycle Rule Coach</title>
+  <title>MichiMimi</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css?v=camera-04">
@@ -16,12 +20,12 @@
     <div class="frame top-inner">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div><h1>Bicycle Rule Coach</h1><p class="sub">JAPAN TRAFFIC RULES</p></div>
+        <div><h1>MichiMimi</h1><p class="sub">JAPAN TRAFFIC RULES</p></div>
       </div>
       <div class="locale-actions">
         <span class="local">On-device</span>
         <nav aria-label="Language">
-          <a id="language-link" href="./index.html" lang="ja" hreflang="ja">日本語</a>
+          <a id="language-link" href="./index.html#capture" lang="ja" hreflang="ja">日本語</a>
           <span aria-current="page">English</span>
         </nav>
       </div>
