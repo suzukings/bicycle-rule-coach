@@ -171,12 +171,12 @@ def home(x,y,w,d,sz):
   rod((x,y,sz+1.7),(x,y,sz+3.66),.019,dark)
   box(x,y,sz+3.44,1.44,.03,.025,dark)
   for j in range(6):box(x-.54+j*.21,y,sz+3.44,.026,.67,.032,dark)
-for i,x in enumerate((20.4,33.6,-29,-43)):
+for i,x in enumerate((28.6,40.6,-29,-43)):
  group('Homes %d'%i)
  for y in range(-10,113,11):
   if abs(y-48.5)<11:continue
   home(x+U(-1,1),y+U(-.8,.8),U(6.5,8.65),U(7.,9.85),U(5.7,6.7))
-for i,x in enumerate((48,-35,26,-20,62,7)):
+for i,x in enumerate((60,-35,60,-20,62,7)):
  group('Apartment %d'%i)
  y=[66,74,102,98,18,137][i];levels=[5,6,8,4,5,5][i];w=23
  box(x,y,levels*1.54,w,11,levels*3.08,'d3c4af')
@@ -325,7 +325,7 @@ def car(name,coat,pose,van=False):
  for i in range(3):box(0,2,.425+i*.09,1.07,.018,.011,silver)
  for s in [-1,1]:box(0,s*2.008,.46,.363,.041,.185,'efeace')
 for i,y in enumerate([10,16,24,30,36,60,65,71,77,82]):
- car('Parked %d'%i,pick([white,'354153','cbcdd1','88483c','9bb4bb']),lambda t,y=y:tr(16.9,y,0,pi/2),i%2)
+ car('Parked %d'%i,pick([white,'354153','cbcdd1','88483c','9bb4bb']),lambda t,y=y:tr(19.3,y,0,pi/2),i%2)
 car('Local van','e8e8de',lambda t:tr(10.46,31-6*min(t,8),0,pi),True)
 car('Cross traffic','becacc',lambda t:tr(-30+6.6*max(0,min(8.1,t-8.48)),50.56,.01,-pi/2))
 car('East curb','c9c7c3',lambda t:tr(10.27,59.58,.01,pi),True)
