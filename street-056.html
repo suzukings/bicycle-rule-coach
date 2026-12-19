@@ -1154,7 +1154,7 @@ body.check18 .guidance{display:none}
       </button>
     </div>
 <section id="trial18" hidden aria-labelledby="trial-title18">
- <div class="eyebrow18"><span data-en="Pilot · r24">実証実験版　r24</span><span data-en="Camera-free lesson">自転車の教材・カメラ不要</span></div>
+ <div class="eyebrow18"><span data-en="Pilot · r25">実証実験版　r25</span><span data-en="Camera-free lesson">自転車の教材・カメラ不要</span></div>
  <h1 id="trial-title18" data-en="Automatic junction guidance">交差点の自動音声案内</h1>
  <p class="sub18" data-en="No direction selection. Listen to how guidance changes as traffic moves.">交差点ごとの方向選択は不要です。周囲の動きに応じた案内を、音声で確認できます。</p>
 <details id="self18" class="more18">
@@ -1523,7 +1523,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         <h2 data-en="Try the local voice">音声案内を試す</h2>
         <button id="preview" disabled type="button" data-en="Preview voice">案内の声を聞く</button>
         <span id="preview-note" role="status"></span>
-        <p class="small" data-en="v0.5.6 r24 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6 r24　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
+        <p class="small" data-en="v0.5.6 r25 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6 r25　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
       </section>
     </div>
     <details class="tutorial" id="install">
@@ -4049,6 +4049,8 @@ function pedestrianKit(gl){
         xLook += (aim * 0.53 - xLook) * (1 - Math.exp(-Math.min(0.18, wall * 1e-3) * 12));
         if (junction17 && atLine && !released && old<18 && elapsed>=18) onChange({moving,ended:false,look:aim||aimY,distance:travel,limit,refreshSignal:true});
         if (dirty || !frame || speed > 0 || before > 0 || old !== elapsed || Math.abs(beforeLift - lift) > 1e-4 || Math.abs(xLook - panBefore) > 1e-4) draw();
+        if(junction17&&atLine&&!released&&old<23&&elapsed>=23)
+          onChange({moving,ended:false,look:aim||aimY,distance:travel,limit});
         dirty = false;
         notify();
       }
@@ -4094,6 +4096,9 @@ function pedestrianKit(gl){
       },
       get atLine(){return atLine&&!released},
       get demoPhaseReady(){return elapsed>=18},
+      // The scripted crossing stops animating at 23. Never depend on
+      // recognising a frozen image again to leave this exercise.
+      get reviewComplete(){return junction17&&atLine&&!released&&elapsed>=23},
       toggle() {
         if(atLine&&!released){
           if(elapsed<18)return;
@@ -5902,7 +5907,7 @@ async function open18(s){
   }
   function readMarkAdvice(s, pixels, items, normal) {
     var _a2;
-    if (!s.sim || s.markDone || normal.key === "dark" || normal.key === "stale") return normal;
+    if (!s.sim || s.world?.reviewComplete || s.markDone || normal.key === "dark" || normal.key === "stale") return normal;
     const rect2 = readTomare(pixels);
     if (rect2) {
       items.push({ kind: "sign", cue: "text-stop", bbox: rect2 });
@@ -5967,11 +5972,13 @@ function tinyHeads({data:d,width:w,height:h},ped){
 }
 function lineState24(s,now){
  const a=s.cross17;
- if(!s.detecting)return 'off';
+ const scripted=s.sim&&s.world.reviewComplete;
+ if(!s.detecting&&!scripted)return 'off';
  if(s.looking)return 'center';
  if(!s.world.demoPhaseReady)return 'red';
  if(s.narrator?.speaking)return 'voice';
- if(s.markHeld)return 'mark';
+ if(s.markHeld&&!scripted)return 'mark';
+ if(scripted)return 'move';
  if(!a.ready||!(now-a.checkedAt<1300)){
   if(s.world.scale!==1&&s.world.scale!=null)return 'center';
   if(['wait17','blocked17','cut17','stop','text-stop','no-entry'].includes(s.cue)||s.cue?.startsWith('path-'))return 'traffic';
@@ -5984,7 +5991,13 @@ function lineUI24(s){
  if(!a||active!==s||!s.world?.atLine||s.held||s.help||s.ended||s.changing)return;
  const b=$('motion'),now=performance.now();
  let k=lineState24(s,now);
- if(k==='voice'){a.voiceAt??=now;if(now-a.voiceAt>10000)k='audio'}else delete a.voiceAt;
+ if(k==='voice'){
+  a.voiceAt??=now;
+  if(now-a.voiceAt>10000){
+   if(s.sim&&s.world.reviewComplete){silence(s);k=lineState24(s,now)}
+   if(k==='voice')k='audio';
+  }
+ }else delete a.voiceAt;
  const enabled=k==='move'||k==='mark';
  const label=k==='move'?tr('進む','Move'):k==='mark'?tr('確認','Check'):tr('待機','Wait');
  if(b.textContent!==label)b.textContent=label;
@@ -6003,11 +6016,18 @@ function lineUI24(s){
    }[k]);a.hint=k;
  }
  clearTimeout(a.uiTimer);
- a.uiTimer=setTimeout(()=>{if(s.cross17===a)lineUI24(s)},k==='move'?Math.max(1,Math.ceil(a.checkedAt+1300-now)):k==='voice'||k==='audio'?100:500);
+ a.uiTimer=setTimeout(()=>{if(s.cross17===a)lineUI24(s)},k==='move'&&!s.world.reviewComplete?Math.max(1,Math.ceil(a.checkedAt+1300-now)):k==='voice'||k==='audio'?100:500);
 }
 function crossingGuide(s,pixels,items,result){
  const a=s.cross17,w=s.world;
  if(!a)return result;
+ if(s.sim&&w.reviewComplete&&!a.passed){
+  return {key:'demo-review',priority:65,
+    text:tr('3D練習・青信号','3D practice · Green light')+'\n'+
+    (s.looking?tr('「正面」に戻してください。','Tap Center to face forward.'):
+     s.narrator?.speaking?tr('音声案内が終わるまでお待ちください。','Wait for the voice prompt to finish.'):
+     tr('周囲を確認し「進む」かスペースで再開。','Check all around, then tap Move or press Space.'))};
+ }
  if(a.passed)return result.priority>=70?result:{key:"traverse",priority:45,text:tr("交差点を直進中。曲がる車と横断者に注意。","Crossing. Watch for turning vehicles and people.")};
  const heads=items.filter(i=>i.kind==='signal');
  const light=heads[0];
@@ -6890,6 +6910,7 @@ function crossingGuide(s,pixels,items,result){
     var _a2;
     const s = active;
     if (!(s == null ? void 0 : s.world) || s.held || s.ended || s.changing) return;
+    if (s.sim && s.world.reviewComplete) s.markHeld=false;
     if (s.markHeld) {
       if (s.voice && !s.voiceError && (!s.markSpoken || ((_a2 = s.narrator) == null ? void 0 : _a2.speaking)) && s.detecting) {
         notice(s, tr("音声のあと、周囲を確認して「進む」を押してください。", "After the prompt, check your surroundings before tapping Move."));
@@ -6900,14 +6921,15 @@ function crossingGuide(s,pixels,items,result){
       if(s.cross17&&s.world.atLine){s.cross17.ready=false;s.cross17.count=0;lineUI24(s);return}
     }
     if(s.cross17&&s.world.atLine){
-      if(!s.detecting){
+      if(!s.detecting&&!s.world.reviewComplete){
         notice(s,tr("検出をオンにして、信号と周囲を確認してください。","Turn detection on and check the signal and your surroundings."));
         return;
       }
-      if(!s.world.demoPhaseReady||!s.cross17.ready||!(performance.now()-s.cross17.checkedAt<1300)||s.narrator?.speaking||s.looking){
+      if(lineState24(s,performance.now())!=='move'){
         notice(s,tr("停止中。正面を向き、信号と周囲を確認。案内が終わるまで待ちましょう。","Stopped. Face forward, check the light and surroundings and wait for the prompt to finish."));
         return;
       }
+      clearTimeout(s.cross17.uiTimer);
       s.cross17.passed=true;
       notice(s,tr("交差点を直進中。曲がる車と横断者に注意。","Crossing. Watch for people and turning vehicles."));
     }

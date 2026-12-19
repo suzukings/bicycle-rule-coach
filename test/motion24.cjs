@@ -95,3 +95,16 @@ for(const color of ['green','red'])for(const d of [4,6,8,10,12,14,16])for(const 
  data.fill(225);assert.equal(tinyHeads(frame,false).length,0);pixels++;
 }
 console.log('PASS synthetic signal/blank pixel cases',pixels);
+// A stationary scripted frame can stay ambiguous or expire indefinitely.
+// Reproduce that condition instead of supplying a perfect green detection.
+for(const lang of ['ja','en'])for(const key of ['ambiguous','stale','blocked17','wait17','no-entry','idle']){
+ let moves=0,now=0,button={};
+ const s={sim:true,detecting:true,world:{atLine:true,demoPhaseReady:false,reviewComplete:false,toggle(){moves++}},cross17:{},narrator:{speaking:false}};
+ const fn=compile(s,()=>button,()=>{},(ja,en)=>lang==='ja'?ja:en,{now:()=>now},()=>{},()=>{});
+ const step=(allowed)=>{fn.guide(s,null,[],{key,text:'',priority:0});fn.paint(s);assert.equal(button.disabled,!allowed);fn.go(s);assert.equal(moves,+allowed)};
+ step(false);s.world.demoPhaseReady=true;step(false);
+ s.world.reviewComplete=true;s.sim=false;step(false);
+ s.sim=true;s.looking=true;step(false);s.looking=false;s.narrator.speaking=true;step(false);
+ s.narrator.speaking=false;now+=65000;step(true);
+}
+console.log('PASS delayed manual restart with frozen demo frames, both languages');
