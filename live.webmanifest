@@ -4,7 +4,7 @@
   "description": "自転車・電動キックボード・電動車いすの3D体験と停車中のカメラテスト",
   "lang": "ja",
   "id": "./live.html",
-  "start_url": "./live.html",
+  "start_url": "./device-check.html",
   "scope": "./",
   "background_color": "#fffefa",
   "theme_color": "#006b57",

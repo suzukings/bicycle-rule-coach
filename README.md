@@ -1,11 +1,17 @@
 # ミチミミ ｜ MichiMimi
 
 **自転車・電動キックボード・電動車いすの交通サポートアプリ**  
-パーソナルモビリティ交通サポート　0.5.6　2026-12-18
+パーソナルモビリティ交通サポート　0.5.6 r24　2026-12-19
 
 [日本語デモ](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=ja) · [English demo](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=en) · [安全上の注意](safety.html#ja) · [Privacy](privacy.html#en)
 
 > **現段階は公開プロトタイプです。実走時の安全性、事故防止効果、旧端末の電池消費は未検証です。** 安全な場所に停まってお試しください。走行中は画面を見たり操作したりしないでください。アプリに頼りすぎず、いつもご自身の目で周囲を確かめ、安全運転を心がけてください。
+
+## はじめての方へ
+
+安全な場所に停止して[端末診断](https://suzukings.github.io/bicycle-rule-coach/device-check.html?lang=ja)を開きます。利用条件を確認後、「カメラなしで3D体験へ」を選びます。録画テストは任意です。
+
+[信号のある交差点を試す](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=ja&mode=bicycle&scene=crossing&pace=1#demo)を開き、「3Dデモを開始」を押します。赤で自動停止します。左右を見たら「正面」か ↑ で戻ります。青になっても音声案内中や再確認中は「待機」です。「進む」に変わったら周囲と信号を確認し、ボタンかスペースで再開してください。この操作は仮想の街の中だけで使えます。
 
 ## 青信号。隣の車が左折しそうなとき、どうする？
 
@@ -14,10 +20,12 @@
 | 入口 | 試せること |
 | --- | --- |
 | [はじめに](live.html?lang=ja) | [事故の起きやすい場面・60秒](MichiMimi_Intro_056.mp4)、[操作・40秒](MichiMimi_Howto_056.mp4)。日英字幕とピアノ。ナレーションなし |
-| [機能紹介・デモ](live.html?lang=ja#demo) | 乗り物3種類と6つの街。3D描画をカメラと共通の検出処理で解析。検知スイッチと「見比べる」で同じコマを確認 |
-| [実体験](live.html?lang=ja#trial) | 実写8場面、端末内の動画を0.25秒刻みで点検。前方カメラは停車確認後にのみ試す |
+| [3D体験](live.html?lang=ja#demo) | 乗り物3種類と6つの街。3D描画をカメラと共通の検出処理で解析。検知スイッチと「見比べる」で同じコマを確認 |
+| [自分の動画](live.html?lang=ja#trial) | 実写8場面、端末内の動画を0.25秒刻みで点検。前方カメラは停車確認後にのみ試す |
 | [ヘルプ](live.html?lang=ja#help) | 交差点・標識・音声・自治体資料、乗り物別の違い |
-| [録画画面](index.html#capture) | 停車中の録画・プレビュー。保存や圧縮の可否はブラウザに依存 |
+| [録画の動作確認](device-check.html?lang=ja&step=real) | 停車中の外カメラだけで確認。30秒の試験後に3分間の循環試験へ進めます。10分・30分の利用には、それぞれ同じ時間の試験が必要です。 |
+
+3分の測定から表示する長時間の容量は推計です。30秒ごとに区切り、先頭と直近4本のみを一時保持します。全編の保存、写真への書き出し、内外同時録画には対応していません。公開デモの技術結果はこのブラウザ内だけに保存します。
 
 3Dは最初のみ自動で前進します。正面でスペースは停止・前進。左右キーで視点変更。上キーまたは横を向いたままスペースで正面に戻ります。次のシーンは停止から始めます。0.5倍、0.75倍、等速に対応。駅前と住宅街は、歩幅と手足の動きを一緒に調整しました。速度変更でアプリの案内音声やカメラ入力は変わりません。音声付きの従来の講習映像は等速で開始します。
 
@@ -33,6 +41,10 @@
 - 無保証です。法令上認められる範囲で、利用に伴う事故、損害等への責任を負いません。
 
 ## English
+
+[Check this device](https://suzukings.github.io/bicycle-rule-coach/device-check.html?lang=en), review the terms, then choose **Try 3D without a camera**. Recording tests are optional. [Try the intersection](https://suzukings.github.io/bicycle-rule-coach/live.html?lang=en&mode=bicycle&scene=crossing&pace=1#demo). After looking around, tap **Center** or press ↑. The demo stops at red. Wait for the voice prompt and signal check to finish. When **Wait** changes to **Move**, check the surroundings and press Space or tap **Move**.
+
+Rear recording is for stationary testing. A three-minute pass gives storage estimates only for longer runs. Ten and thirty minutes each require a separate test. Only the first and four most recent clips are held temporarily. There is no export. Test summaries stay in this browser.
 
 MichiMimi is a public prototype for practising road awareness in Japan before using a bicycle, e-scooter or powered wheelchair. Try the interactive 3D demo without a camera. Pause and compare a frame with the actual detection overlay, or review a recorded ride locally. The intersection quiz is a teaching example. A front camera cannot infer a driver's intention, check behind you or tell you it is safe to go.
 

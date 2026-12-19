@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
-<head><script>
+<head>
+<script src="./runtime/entry19.js"></script>
+<script>
 (()=>{const u=new URL('./live.html',location.href);u.search=location.search;
 if(location.hash==='#capture'||location.hash==='#classic'||location.hash==='#record')return;
 if(!u.searchParams.has('lang'))u.searchParams.set('lang',"en");u.hash=location.hash;location.replace(u.href)})();
@@ -221,7 +223,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <nav class="row navigation" aria-label="App views">
       <button type="button" class="selected" aria-pressed="true" data-page="demo">Ride demo</button>
       <button type="button" aria-pressed="false" data-page="learn">Rule demos</button>
-      <button type="button" aria-pressed="false" data-page="capture">Record</button>
+      <button type="button" aria-pressed="false" data-page="capture">Device check</button>
       <button type="button" aria-pressed="false" data-page="review">Review</button>
     </nav>
     <fieldset class="panel mobility-selector">
@@ -467,7 +469,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="row"><a class="button" href="https://github.com/suzukings/bicycle-rule-coach">Source (MIT)</a><a class="button" href="https://github.com/suzukings/bicycle-rule-coach/issues/new">Suggest an improvement on GitHub</a><a class="button" href="./privacy.html#en">Recording and privacy</a></div>
     </footer>
   </main>
-  <script type="module" src="./src/app.mjs?v=camera-04"></script>
+  <script type="module" src="./src/app.mjs?v=19"></script>
   <script type="module" src="./src/evidence-ui.mjs?v=bilingual-20261217"></script>
 </body>
 </html>

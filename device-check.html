@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#f6f8f4">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>端末診断と録画テスト｜ミチミミ</title>
+<link rel="apple-touch-icon" href="./icons/traffic-192.png">
+<link rel="manifest" href="./live.webmanifest">
+<link rel="icon" href="./icons/traffic-192.png">
+<link rel="stylesheet" href="./runtime/check19.css?v=24">
+<script type="module" src="./runtime/check19-ui.mjs?v=24"></script>
+</head>
+<body>
+<div id="shell">
+<header>
+ <div class="brand"><img src="./icons/traffic-192.png" alt="" width="38" height="38"><b data-en="MichiMimi">ミチミミ</b></div>
+ <span class="private" data-en="Web demo">Web体験版</span>
+ <a id="lang" href="?lang=en" lang="en">English</a>
+</header>
+<main>
+ <ol id="steps">
+  <li aria-current="step"><b>1</b><span data-en="Check">端末診断</span></li>
+  <li><b>2</b><span data-en="Consent">利用同意</span></li>
+  <li><b>3</b><span data-en="Explore">体験する</span></li>
+ </ol>
+ <h1 tabindex="-1" id="pageTitle" class="sr" data-en="Device check and recording test">端末診断と録画テスト</h1>
+ <noscript>このデモの利用にはJavaScriptが必要です。</noscript>
+ <section id="intro" class="card zero">
+  <div class="hero">
+   <div class="lead">
+    <span class="tag" data-en="Practice while stopped">停車中の練習用</span>
+    <h2 data-en="Practice checking an intersection in 3D">3Dの街で、交差点の安全確認を練習</h2>
+    <p data-en="MichiMimi helps you practice spotting people, vehicles and signals with voice guidance. The 3D demo needs no camera or recording.">ミチミミは、自転車などで移動するときの安全確認を音声と映像で練習できるアプリです。3D体験にカメラや録画は必要ありません。</p>
+   </div>
+   <svg class="art" aria-hidden="true" viewBox="0 0 320 258" fill="none">
+    <defs>
+     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8dfd6"/><stop offset="1" stop-color="#f6fcdf"/></linearGradient>
+     <clipPath id="screen"><rect x="107" y="29" width="108" height="194" rx="15"/></clipPath>
+    </defs>
+    <ellipse cx="160" cy="234" rx="117" ry="12" fill="#b0dbcd"/>
+    <circle cx="162" cy="133" r="111" fill="#c3eadd"/>
+    <path d="M53 218c-6-29-47-27-42-50 6-25 32 3 40 12-9-23-25-69-4-71 20-3 22 28 26 53 13-35 32-22 31-2l-8 50" fill="#56b79e"/>
+    <path d="M219 211c17-23 33-87 61-83 20 4-5 42-22 56 30-16 48-13 45 1-4 19-27 21-30 35Z" fill="#84c991"/>
+    <g transform="rotate(8 161 126)">
+     <rect x="99" y="20" width="124" height="212" rx="24" fill="#112f33"/>
+     <g clip-path="url(#screen)">
+      <path fill="url(#sky)" d="M107 29h108v194H107z"/>
+      <circle cx="181" cy="93" r="23" fill="#ffcb53"/>
+      <path d="M95 92q17-24 31-9 9-26 31-6 20-1 21 15Z" fill="white"/>
+      <path d="m88 126 46-26 40 31 27-30 25 21v59H88Z" fill="#79bca6"/>
+      <path d="M96 140q51 19 121-19v110H98Z" fill="#28866b"/>
+      <path d="M108 226q11-52 77-67 17-8-29-16 65 5 41 20-48 38-3 68" fill="#36575b"/>
+      <path d="M151 219q-17-34 37-56" stroke="#fffdeb" stroke-width="4" stroke-dasharray="12 9"/>
+      <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M122 72V61h11M199 72V61h-11M122 177v11h11M199 177v11h-11"/></g>
+      <rect x="139" y="35" width="44" height="8" rx="4" fill="#112f33"/>
+     </g>
+     <rect x="138" y="216" width="46" height="3" rx="1.5" fill="#fff"/>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round">
+     <circle cx="55" cy="205" r="28" fill="#dfefe0" stroke="#173f40" stroke-width="6"/>
+     <circle cx="139" cy="205" r="28" fill="#dfefe0" stroke="#173f40" stroke-width="6"/>
+     <path d="m55 205 25-38 20 38H55m45 0 25-38H80l-10-17m69 55-20-56h20" stroke="#d66e29" stroke-width="6"/>
+     <path d="M61 150h21m42-1h17" stroke="#183934" stroke-width="7"/>
+     <circle cx="100" cy="205" r="6" fill="#173f40"/>
+     <circle cx="236" cy="164" r="35" fill="#03705b" stroke="#fff" stroke-width="5"/>
+     <path d="m220 164 11 11 20-22" stroke="#fff" stroke-width="7"/>
+
+    </g>
+   </svg>
+  </div>
+  <div class="pad">
+   <p class="center" data-en="Check your device, review the terms, then choose what to try.">まず端末を診断します。利用条件を確認したら、体験を選べます。</p>
+   <button id="scan" disabled class="main"><span data-en="Check this device">この端末で使える機能を調べる</span></button>
+   <p class="center minor" data-en="No camera, microphone or location access during this check.">この診断ではカメラ・マイク・位置情報を使いません。</p>
+   <p id="wait" class="center" role="status">準備中…</p>
+  </div>
+ </section>
+ <section class="card" id="matrix" hidden>
+  <div class="titleLine"><h2 id="summary" data-en="Device report">端末診断の結果</h2><button class="text" id="redo" data-en="Recheck">再診断</button></div>
+  <div id="results"></div>
+  <p class="minor" data-en="Recording is optional. You can try 3D even if recording is unavailable.">録画テストは任意です。録画に対応していなくても、3D体験は選べます。</p>
+  <button class="main" id="next" data-en="Review terms">利用条件を確認する</button>
+ </section>
+ <section class="card" id="terms" hidden>
+  <h2 data-en="Before you start">ご利用の前に</h2>
+  <p data-en="Read and select each item to use this demo.">検証用デモの利用条件を読み、同意する項目にチェックしてください。</p>
+  <label class="choice"><input type="checkbox" autocomplete="off"><span data-en="I understand this is an experimental aid. It cannot guarantee crash prevention, detection accuracy or successful recording.">ミチミミは検証中の安全確認支援アプリです。事故防止、検知の正確さ、録画の成功は保証されないことを理解しました。</span></label>
+  <label class="choice"><input type="checkbox" autocomplete="off"><span data-en="I am responsible for checking my surroundings. I will never look at or use the screen while riding. I will only test while safely stopped.">周囲の安全は自分で確認し、運転の判断と操作は自分の責任で行います。走行中は画面を見たり操作したりせず、安全な場所に停止してテストします。</span></label>
+  <label class="choice"><input type="checkbox" autocomplete="off"><span data-en="I will obtain permission, including from family. No covert filming, surveillance, tracking or abuse. I am responsible for handling and deleting images and location data.">家族を含め、撮影に必要な許可を得ます。盗撮・無断監視・追跡・虐待に使いません。映像や位置情報の保存・共有・削除は自分の責任で行います。</span></label>
+  <p class="minor" data-en="After consent, test results are stored only in this browser. No footage, audio or coordinates are uploaded.">同意後、技術結果はこのブラウザにだけ保存します。映像、音声、位置情報は送信しません。</p>
+  <p class="minor" data-en="This does not replace permission from others or limit statutory rights or non-waivable liability. The MIT license covers the code separately.">この確認は他の人の同意に代わるものではありません。法令上免除できない責任や利用者の権利は制限しません。コードのMITライセンスは別に適用されます。</p>
+  <button id="accept" class="main" disabled data-en="Agree and continue">利用条件に同意して進む</button>
+  <button id="back" class="text block" data-en="Return to results without agreeing">同意せずに診断結果に戻る</button>
+ </section>
+ <section id="hub" hidden>
+  <section class="card zero" id="realCard" hidden>
+   <div class="cap20">
+    <div>
+     <span class="tag" data-en="Stationary only">停止中・物の撮影専用</span>
+     <h2 id="title21" data-en="Rear camera · 30 seconds">外カメラで30秒録画</h2>
+     <p id="format21" data-en="Target 1080p · HEVC preferred">1080p目標・HEVC優先</p>
+    </div>
+    <svg viewBox="0 0 122 118" fill="none" aria-hidden="true">
+     <circle cx="61" cy="59" r="54" fill="#b6e1ce"/>
+     <g stroke="#104d48" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M26 97h75" />
+      <rect x="21" y="31" width="80" height="56" rx="10" fill="#fffdf6"/>
+      <path d="M36 31l5-10h34l6 10" fill="#fffdf6"/>
+      <circle cx="59" cy="59" r="21" fill="#64b896"/>
+      <circle cx="59" cy="59" r="13" fill="#124d48"/>
+      <path d="M51 57q2-6 9-6" stroke="white" stroke-width="3"/>
+      <path d="M30 41h8"/>
+     </g>
+     <circle cx="94" cy="32" r="15" fill="#fdf9e7"/>
+     <circle cx="94" cy="32" r="10" fill="#cf483c"/>
+    </svg>
+   </div>
+   <div class="body20">
+    <div id="realAnchor"></div>
+    <div class="gate21" id="gate21" aria-live="polite"><strong id="state21"></strong><p id="next21"></p></div>
+    <div id="memory" hidden>
+     <label class="field" id="pickRow" hidden><span data-en="Play a retained segment">再生する区間</span><select id="pick21"></select></label>
+     <video id="play20" muted playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback nofullscreen" x-webkit-airplay="deny"></video>
+     <div class="actions20"><button id="watch" class="outline" data-en="Play on this device">端末で再生</button><button id="discard" class="outline" data-en="Discard video">映像を破棄</button></div>
+     <p id="left20" class="center minor"></p>
+    </div>
+    <div id="setup20">
+     <label class="field" id="periodRow" hidden><span data-en="Choose recording or a longer test">録画・テストを選択</span><select id="period23" autocomplete="off" aria-describedby="next21"></select></label>
+     <p class="how20" data-en="Fix the phone in a bright place. Point it at an object such as a mug on a desk. Keep people, documents and screens out of view. Never use while riding.">明るい机にマグカップなどを置き、スマホを固定します。人・書類・画面は映さず、走行中には使用しないでください。</p>
+     <div class="rules20">
+      <p id="ring21" hidden data-en="Only the first and latest four clips are kept temporarily. An announcement repeats about every minute. Stopping early discards all clips.">1本目と最新4本のみ一時保持します。約1分ごとに告知します。中止すると全区間を破棄します。</p>
+      <p data-en="No front camera, microphone or location access. Test results stay in this browser.">内カメラ・マイク・GPSは使いません。技術結果は端末内に残ります。</p>
+      <p data-en="Encrypted storage is temporary. All playback copies expire together 60 seconds after results appear or when you leave the page.">端末内の暗号化データは確認後に削除します。再生用の映像は結果表示の60秒後、または画面を離れると一括で破棄します。</p>
+     </div>
+     <details><summary data-en="When the recording stops">録画を中止する条件</summary>
+      <p class="minor" data-en="The device checks for possible faces, low visibility and interruptions. Detection can fail. Switching apps, locking the screen or stopping discards the sample. No automatic restart or export.">顔の候補や視界不良、映像の途切れを検出したら中止します。見逃しや誤検出もあります。画面切替やロック、中止でも動画を破棄し、自動再開しません。外部への書き出し機能はありません。</p>
+     </details>
+     <label class="choice"><input type="checkbox" id="safe20" autocomplete="off"><span data-en="I am safely stopped, have permission, and agree to record only objects for my own test. No covert filming or surveillance, including of family.">安全な場所で停止し、必要な許可を得ました。自分の責任で物だけを録画し、家族を含め盗撮や監視には使いません。</span></label>
+     <label class="choice"><input type="checkbox" id="sound20" autocomplete="off"><span data-en="I have disconnected headphones and external speakers, disabled mirroring and set phone volume to at least 30%. The browser cannot verify this.">イヤホン・外部出力・画面共有をオフにし、本体音量を30％以上にしました。自動確認はできません。</span></label>
+     <button class="main" id="announce20" disabled data-en="Play recording notice in Japanese">録画の告知を再生</button>
+     <p id="realHint" class="minor center" role="status"></p>
+    </div>
+    <div id="ready20" hidden>
+     <h3 id="heard20" tabindex="-1" data-en="Check the audio notice">開始前の確認</h3>
+     <p id="prompt20" role="status"></p>
+     <button id="capture20" class="main" disabled data-en="I heard it · Record for 30 s">聞こえました。30秒録画する</button>
+     <button id="abort20" class="text block" data-en="Cancel">中止する</button>
+    </div>
+   </div>
+  </section>
+  <section class="card" id="choice24">
+   <h2 data-en="What would you like to try?">どれを試しますか？</h2>
+   <a class="main" id="enter" href="./live.html#demo" data-en="Try 3D without a camera">カメラなしで3D体験へ</a>
+   <a class="outline" id="go20" href="./device-check.html?lang=ja&amp;v=24&amp;step=real" data-en="Set up a stationary recording test">停車中の録画テストを準備</a>
+   <a class="text block" id="tour24" href="./live.html#start" data-en="Watch the introduction and learn the controls">紹介動画と操作方法を見る</a>
+  </section>
+  <details class="card" id="chartCard">
+   <summary data-en="Optional · Record a test pattern without a camera">図形で録画をテストする（カメラ不要）</summary>
+   <p data-en="Record a moving test pattern for 30 seconds. Check temporary storage and playback at three points. It is automatically removed after testing.">動くテスト図形を30秒録画し、端末内の一時保存と、冒頭・中間・末尾の再生を確認します。テスト動画は確認後に自動削除します。</p>
+   <div id="chartAnchor" hidden></div>
+   <div id="latest" hidden aria-live="polite"></div>
+   <p class="minor" id="sync" role="status" hidden></p>
+   <p class="minor" id="retest" hidden></p>
+   <div class="fields">
+    <label><span data-en="Target quality">目標画質</span><select id="size"><option value="1080">1080p · 30 fps</option><option value="720">720p · 30 fps</option></select></label>
+    <label><span data-en="Format">録画形式</span><select id="type"></select></label>
+   </div>
+   <label class="choice"><input type="checkbox" id="safe" autocomplete="off"><span data-en="I am safely stopped. I agree to a test-pattern recording without camera, microphone or location access.">安全な場所に停止しています。カメラ・マイク・位置情報を使わず、図形だけを録画するテストに同意します。</span></label>
+   <button id="chart" disabled class="main" data-en="Record the chart for 30 seconds">図形で30秒の録画テストを開始</button>
+   <button class="text block" id="tryOuter" hidden data-en="Next, check just the rear camera">続けて外カメラだけを確認する</button>
+   <p id="hint" class="minor"></p>
+   <details id="longer" hidden>
+    <summary data-en="Optional segment rotation test">追加の循環保存テスト</summary>
+    <p data-en="Six separate 30 s samples. Keep the first and four newest samples. Verify deletion of the second, then clear all. Gaps between tests are not measured.">図形を30秒ずつ6本録画。最初の1本を保護し、通常枠は最新4本だけが残るか確認して全て消去します。区間の継ぎ目や連続録画は評価しません。</p>
+    <p id="capacity" class="note" hidden data-en="Free up more room before testing six samples.">6本のテストには推定空き容量が不足しています。</p>
+    <button class="outline" id="cycle" disabled data-en="Test 6 samples · 3+ min">6本の循環保存を試す（約3分半）</button>
+   </details>
+  </details>
+  <details class="card" id="camera">
+   <summary data-en="Check live cameras · 10 seconds, no recording">カメラの映像更新を確認（10秒・録画なし）</summary>
+   <div id="cameraAnchor" hidden></div>
+   <p id="motion192" class="note" data-en="Keep the phone still in a bright place. Slowly move a plain card in the camera’s view during the 10-second test. Keep people and personal information out of view.">明るい場所で端末を固定します。10秒の計測中は、カメラの前で無地の紙をゆっくり動かしてください。人や個人情報は映さないでください。</p>
+   <p data-en="After a Japanese audio announcement, the app checks for fresh frames. No video is displayed, recorded or sent.">音声案内のあとに映像の更新だけを確認します。映像の表示・録画・送信はしません。</p>
+   <label class="field"><span data-en="Cameras to check">確認するカメラ</span><select id="mode"><option value="dual" data-en="Both cameras">内外カメラを同時に</option><option value="outer" data-en="Rear camera only">外カメラのみ</option><option value="inner" data-en="Front camera only">内カメラのみ</option></select></label>
+   <label class="choice"><input type="checkbox" id="camSafe" autocomplete="off"><span data-en="I am safely stopped in a bright place. No people or private documents are in view, and I have permission to test. I understand my responsibility even without a front camera.">安全な場所に停止し、必要な許可を得ました。内カメラを使わない場合も自分の責任で実証実験に参加します。</span></label>
+   <button class="outline" id="tryCam" disabled data-en="Start live check with audio notice">音声案内のあとカメラを確認</button>
+   <p id="camHint" class="minor"></p>
+  </details>
+  <a class="text block" id="other20" href="./device-check.html?lang=ja&amp;v=24" hidden data-en="Other tests and consent settings">ほかのテスト・利用同意の設定へ</a>
+  <div class="card" id="otherCard">
+   <h2 data-en="More options">その他の機能と設定</h2>
+   <a class="text block" id="oldTest" href="./street-056.html?view=camera&amp;test=1" data-en="Stationary junction test">交差点の静止テストへ</a>
+   <details id="install"><summary data-en="Add to Home Screen">ホーム画面に追加する方法</summary>
+    <p data-en="iPhone · In Safari, choose Share, Add to Home Screen and then Add. Enable Open as Web App if shown.">iPhoneはSafariの共有メニューから「ホーム画面に追加」を選び、表示された場合は「Webアプリとして開く」をオンにして「追加」を押します。</p>
+    <p data-en="Android · In Chrome, choose Add to Home screen or Install from the menu.">AndroidはChromeのメニューから「ホーム画面に追加」または「インストール」を選びます。</p>
+    <p class="minor" data-en="If this check or agreement is missing after installation, repeat them on first launch.">ホーム画面から開いたときに診断・同意を確認できない場合は、もう一度確認してください。</p>
+   </details>
+   <details><summary data-en="Saved results and consent">保存した結果と利用同意</summary>
+    <div id="history"></div>
+    <button class="text block" id="reset" data-en="Withdraw consent and clear local reports">同意を取り消し、端末の診断履歴を消去</button>
+
+   </details>
+   <button id="report" class="text block" data-en="View device report">端末診断の結果を見る</button>
+  </div>
+ </section>
+ <section class="card" id="running" hidden>
+  <span class="tag live" id="liveLabel"></span><h2 id="status" tabindex="-1" role="status"></h2>
+  <canvas id="drawing" width="960" height="540" aria-hidden="true"></canvas>
+  <video id="live20" hidden muted playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
+  <video id="review" muted playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video><div id="feeds" aria-hidden="true"></div>
+  <div class="titleLine"><span id="stage"></span><b id="timer"></b></div>
+  <progress id="progress" max="100" value="0"></progress>
+  <p data-en="Leave the page open and the screen unlocked. Switching apps stops the session.">このページを開いたまま、画面をロックせずにお待ちください。別の画面に移ると中止します。</p>
+  <button id="stop" class="stop" data-en="Stop test">テストを中止</button>
+ </section>
+ <p class="center" role="status" id="message"></p>
+</main>
+<footer><a id="privacy" href="./privacy.html#ja" data-en="Privacy and data">データの扱い</a><span>MichiMimi · Web r24</span></footer>
+</div></body></html>

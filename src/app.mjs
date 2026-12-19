@@ -1,4 +1,3 @@
-import { openCamera, startRecording } from './capture.mjs?v=review-beta-20261217';
 import { drawScene } from './scene.mjs';
 import { sampleTimes } from './scenarios.mjs';
 import { getProfileStatus, profileReviewPrompts } from './mobility-rules.mjs';
@@ -375,6 +374,7 @@ $('toggle-guide').addEventListener('click', () => {
 });
 
 function selectPage(nextPage) {
+  if(nextPage==='capture')return startCapture();
   if (nextPage === page) return;
   stopDemo();
   closeExpandedMedia();
@@ -662,87 +662,7 @@ async function compressCurrentClip() {
   }
 }
 
-async function startCapture() {
-  if (opening || finalizing) return;
-  if (!camera) {
-    if (!window.MediaRecorder) {
-      renderCapture(pick('このブラウザでは録画できません。ルールデモは利用できます。', "Recording is unavailable in this browser. You can still use the rule demo."));
-      return;
-    }
-    const request = ++cameraRequest;
-    const permission = new AbortController();
-    cameraPermission = permission;
-    opening = true;
-    renderCapture(pick('カメラの利用を許可すると映像を表示します。', "Allow camera access to open a preview."));
-    $('camera').hidden = false;
-    try {
-      const opened = await openCamera($('camera'), { signal: permission.signal });
-      if (request !== cameraRequest || page !== 'capture' || document.hidden) {
-        opened.close();
-        return;
-      }
-      camera = opened;
-      opened.stream.getVideoTracks().forEach((track) => track.addEventListener('ended', () => {
-        if (camera === opened) closeCapture(pick('カメラが切断されました。', "The camera was disconnected."));
-      }, { once: true }));
-      renderCapture(pick('カメラの向きを確認し、停車した状態で録画を開始してください。', "Check the camera angle and start recording while stopped."));
-    } catch (error) {
-      if (request === cameraRequest) renderCapture(cameraErrorMessage(error));
-    } finally {
-      if (cameraPermission === permission) {
-        cameraPermission = undefined;
-        opening = false;
-        renderCapture();
-      }
-    }
-    return;
-  }
-  if (clip && !window.confirm(pick('前の一時録画は新しい録画の確定時に置き換わります。続けますか？', "The new recording will replace the previous temporary clip. Continue?"))) return;
-  const useLight = $('phone-light')?.checked;
-  if (useLight) {
-    const activeCamera = camera;
-    opening = true;
-    renderCapture(pick('録画用の補助ライトを確認しています。', 'Checking the recording light.'));
-    const showedLight = await setRecordingLight(activeCamera.stream, true);
-    opening = false;
-    if (camera !== activeCamera || page !== 'capture' || document.hidden) {
-      if (showedLight && camera === activeCamera) closeCapture();
-      renderCapture();
-      return;
-    }
-    if (!showedLight) {
-      // An application error or interruption can leave the physical state
-      // unknown; release the track to extinguish any active light.
-      closeCapture(pick('補助ライトを確認できませんでした。ライトの設定を見直してカメラを開き直してください。', 'The light could not be confirmed. Check the light setting and reopen the camera.'));
-      return;
-    }
-  }
-  const recordedProfile = profileAppliesToRecording();
-  try {
-    recording = startRecording(camera.stream, {
-      onState(state) {
-        if (state === 'inactive') {
-          finalizing = true;
-          recording = undefined;
-          closeCapture(pick('録画を終了しました。', "Recording ended."));
-        }
-      },
-      onError(error) {
-        finalizing = false;
-        renderCapture(cameraErrorMessage(error));
-      },
-      onClip(result) { receiveClip(result, recordedProfile); },
-    });
-    $('camera').pause();
-    const recordingMessage = useLight
-      ? pick('補助ライトをつけて録画中。終了時に消灯します。', 'Recording with the phone light. The light turns off when recording ends.')
-      : pick('録画中。止まってから操作してください。最大2分で終了します。', 'Recording. Stop before using the controls. The recording ends after two minutes.');
-    renderCapture(recordingMessage);
-  } catch (error) {
-    closeCapture(error.message);
-  }
-}
-
+function startCapture(){location.assign('./device-check.html?lang='+document.documentElement.lang)}
 $('start').addEventListener('click', startCapture);
 $('stop').addEventListener('click', () => closeCapture(pick('カメラを終了しました。', "The camera is off.")));
 $('map').addEventListener('click', () => closeCapture(pick('地図を開くためカメラを終了しました。', "The camera was turned off before opening the map.")));

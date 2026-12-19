@@ -2,7 +2,9 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src blob:; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; img-src 'self' data: blob:; media-src blob:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="./runtime/entry19.js"></script>
+
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -276,7 +278,8 @@ body.sim #stage {grid-template-areas:"tools" "view" "drive" "guide";grid-templat
 #shield strong {font-size:clamp(18px,3vw,28px);margin-bottom:6px}
 body.shielded .guidance {display:none}
 body.shielded #stage {grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "view"}
-body.shielded .view :is(#feed,#boxes) {opacity:0}
+body.shielded .view #boxes {opacity:0!important}
+#clock181{margin-top:12px;font-variant-numeric:tabular-nums;color:#9ce2d5}
 body.shielded #status {color:#b3c1c4}
 body.sim #guidance {flex:0 1 auto;font-weight:650}
 @media(max-width:470px),(max-height:520px){
@@ -777,21 +780,6 @@ body.sim #street:disabled{opacity:.78}
 #mm-guide #junction button[aria-pressed=true],#mm-guide #junction .jc-next{background:#075f58;color:#fff}
 #mm-guide #junction .jc-next:hover{background:#004a43}
 #mm-guide #junction button:disabled{opacity:.65}
-#intent-box{margin:14px 0 10px;padding:15px 16px;background:white;border:1px solid #c3dcd8;border-radius:16px}
-#intent-box h3{margin:0 0 10px;font-size:18px;line-height:1.3}
-#intent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#intent-box button{min-height:48px;padding:7px 3px;line-height:1.28;background:#eff6f5;color:#104b48;border:1px solid #acccc8;font-size:16px;border-radius:11px}
-#intent-box button[aria-pressed=true],#intent-box #intent-hear{background:#00665d;color:white}
-#intent-box p{font-size:15px;line-height:1.52;color:#395a64;margin-top:9px}
-#intent-review,#intent-box #intent-result{border-top:1px solid #cadee1;margin-top:10px;padding-top:10px}
-#intent-box #intent-tip{font-weight:600;color:#173a48;font-size:17px}
-#intent-box #intent-hear{width:100%;margin-top:10px}
-@media(max-width:365px){
- #intent-box{padding:12px 10px}
- #intent{gap:4px}
- #intent-box button{font-size:15px}
-}
-
 .model-note {margin:8px 0 4px; color:#164843; font-size:15px;line-height:1.55}
 .model-note > summary {font-weight:700;cursor:pointer;min-height:44px;padding:10px 4px}
 .model-note > p {margin:0 0 8px;padding:0 4px}
@@ -814,7 +802,7 @@ body.sim #street:disabled{opacity:.78}
 
 body.sim .view{touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 #mesh-view{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#mesh-key{position:absolute;top:6px;left:50%;transform:translateX(-50%);pointer-events:none;border:1px solid #6992a7;border-radius:8px;padding:5px 8px;background:#071e30ed;color:#f6fcff;font-size:12px;max-width:98%;width:max-content;text-align:center}
+#mesh-key[hidden]{display:none!important}#mesh-key{position:absolute;top:6px;left:50%;transform:translateX(-50%);pointer-events:none;border:1px solid #6992a7;border-radius:8px;padding:5px 8px;background:#071e30ed;color:#f6fcff;font-size:12px;max-width:98%;width:max-content;text-align:center}
 body.sim #drive{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px 8px}
 body.sim #drive button{width:100%;max-width:none;min-height:44px;font-size:clamp(13px,3.55vw,16px);padding:4px 1px;line-height:1.15}
 body.sim #drive #wire{grid-column:span 2}
@@ -1014,7 +1002,127 @@ document.addEventListener('DOMContentLoaded',()=>{
   el.addEventListener('change',update);new MutationObserver(update).observe(el,{childList:true,subtree:true,characterData:true});update();
  }
 });
-</script></head>
+</script><style>#trial18{padding-top:22px;scroll-margin:8px}
+#trial18 h1{font-size:clamp(23px,3vw,33px);font-weight:790;margin:8px 0;letter-spacing:-.03em;line-height:1.32;text-wrap:balance}
+.eyebrow18,.intro18,.info18,.legend18,.actions18,.list18{display:flex;align-items:center;gap:12px}
+.eyebrow18,.intro18{font-size:14px;font-weight:700;color:#386361}
+.eyebrow18 span:first-child{color:#005e51;background:#d6f0e9;padding:4px 10px;border-radius:6px}
+.sub18{line-height:1.6;color:#395763;font-size:16px}
+.player18{border:1px solid #c1d7d5;border-radius:20px;background:white;overflow:hidden;display:grid;grid-template-columns:1.08fr 1fr;margin:18px 0 5px;box-shadow:0 6px 20px #102a3610;min-width:0}
+#map18{position:relative;min-width:0;min-height:302px;background:#526675;overflow:hidden}
+#scene18{display:block;position:absolute;inset:0;width:100%;height:100%}
+.legend18{position:absolute;bottom:12px;left:12px;color:white;background:#113343f2;padding:6px 11px;border-radius:10px;font-size:14px;gap:6px}
+.legend18 i{height:11px;width:11px;border:2px solid white;border-radius:50%;background:#3ce1b9}
+.legend18 i:nth-of-type(2){background:#ff864d;border-radius:3px;margin-left:7px}
+.copy18{min-width:0;padding:clamp(17px,2.4vw,26px);display:flex;flex-direction:column}
+.intro18{justify-content:space-between;font-variant-numeric:tabular-nums}
+.intro18 :first-child{font-size:16px;color:#006259;letter-spacing:.05em}
+#trial18 h2{font-size:clamp(20px,2.2vw,24px);margin:7px 0 4px;line-height:1.35;letter-spacing:-.02em}
+#sceneDetail18{color:#49616b;line-height:1.5;min-height:3em;font-size:16px}
+#voice18{border-radius:11px;display:flex;align-items:flex-start;gap:11px;background:#e8f5f1;color:#004d46;font-size:17px;font-weight:700;line-height:1.55;padding:14px;margin:14px 0 17px}
+#voice18[data-caution]{background:#fff2da;color:#6c3a08}
+#voice18 svg{flex:0 0 24px;width:24px;height:24px}
+.actions18{margin-top:auto;gap:9px;align-items:stretch}
+.actions18 button{font-size:16px;line-height:1.3;min-height:49px;padding:9px 12px;gap:7px}
+#run18,#accept18{background:#00665d;color:white;flex:1.6}
+#run18[data-playing]{background:#983e2c}
+#run18::before{content:'';width:0;height:0;border:7px solid transparent;border-right:none;border-left:11px solid currentColor}
+#run18[data-playing]::before{width:11px;height:11px;border:0;background:currentColor}
+#skip18,#cancel18{background:#f5faf9;color:#064f4b;border:1px solid #9ebfbb;flex:1}
+.list18{justify-content:space-between;margin-top:13px;font-size:14px;color:#385962;gap:9px}
+.list18 label{flex-shrink:0}
+#pick18{appearance:none;padding:8px 29px 8px 11px;border-color:#aec5c6;border-radius:9px;background:#fff url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%231d514d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 8px center/16px;margin:0;min-width:0;min-height:44px;font-size:16px;color:#113847;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.info18{font-size:14px;color:#475d65;justify-content:space-between}
+#toTest18,#sampleConsent18{background:transparent;text-decoration:underline;text-underline-offset:4px;color:#00665d;font-size:15px;min-height:44px;padding:8px 0;line-height:1.55}
+#toTest18{flex-shrink:0}
+#camera-panel{padding:20px;gap:8px;box-shadow:none;border-color:#bfd5d4}
+#camera-panel #mount{font-size:16px;line-height:1.55;color:#203d48}
+#camera-panel .confirm{font-weight:700;display:flex;align-items:center;gap:11px;background:#edf6f4;padding:12px;border-radius:11px;line-height:1.5;font-size:16px;cursor:pointer;margin:3px 0}
+#camera-panel input,#consent18 input{flex:none;min-height:23px;width:23px;margin:1px 0;accent-color:#00665d}
+#camera-panel #start{min-height:53px;font-size:18px}
+#camera-panel h2{margin:0;font-size:21px}
+.guide18{list-style:none;margin:0;padding:0}
+.guide18 li{display:grid;grid-template-columns:5.1em 1fr;gap:8px;border-top:1px solid #daebe7;padding:9px 0;line-height:1.5;font-size:16px;color:#254855}
+.guide18 b{color:#006259}
+.limit18{font-size:14px;color:#455c68;line-height:1.55}
+#trial18:not([hidden])+.launch{align-items:start;padding-top:14px;scroll-margin:10px}
+#trial18:not([hidden])+.launch #pick{padding-top:7px}
+#intent-box{margin:15px 0 10px}
+#intent-result:not([hidden]){border:1px solid #accdc9;line-height:1.6;padding:15px;background:#fff;border-radius:12px;margin:10px 0;font-weight:650;white-space:pre-line}
+.more18{border:1px solid #c3dcd8;border-radius:14px;background:#fff;margin:10px 0;overflow:hidden;line-height:1.6}
+.more18 summary{cursor:pointer;padding:13px 16px;min-height:48px;color:#005e55;font-weight:750}
+.more18>div{padding:2px 17px 15px;overflow-wrap:anywhere}
+.more18 p{margin:6px 0 12px}
+.more18 a,#terms18{color:#006258;text-underline-offset:3px}
+.more18 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+.more18 th,.more18 td{border-bottom:1px solid #d7e6e4;padding:8px 5px;text-align:right}
+.more18 th:first-child,.more18 td:first-child{text-align:left}
+.more18 h3{margin:15px 0 4px;line-height:1.45;font-size:18px}
+#consent18{background:white;color:#153845;padding:clamp(16px,3vw,28px);border:0;border-radius:18px;width:min(94vw,540px);max-height:88vh;max-height:88dvh;overscroll-behavior:contain;box-shadow:0 22px 90px #00172650}
+#consent18::backdrop{background:#0b2436bd}
+#consent18 h2{font-size:21px;line-height:1.36;margin:0 0 12px}
+#consent18 p{line-height:1.53;margin:8px 0}
+#consent18 label{display:flex;gap:12px;padding:13px 11px;border-radius:10px;background:#ebf4f3;margin:10px 0;font-size:16px;line-height:1.57;cursor:pointer}
+#consent18>div:last-child{display:flex;gap:9px;margin-top:12px}
+#consent18 button{font-size:16px;line-height:1.4;min-height:48px;padding:10px}
+#consent18 #sampleTag18{border-radius:8px;background:#fff1d5;color:#674319;padding:9px 12px;font-weight:650;font-size:15px}
+#terms18{font-size:15px}
+#guard18{position:absolute;inset:0;background:#102d3b;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:5;text-align:center;padding:16px 5%;gap:12px;overflow:auto;color:#fff}
+#guard18 strong{font-size:clamp(18px,3.6vw,28px);max-width:640px;line-height:1.5}
+#guard18 p{max-width:560px;color:#bbdadd;font-size:16px;line-height:1.55}
+#guard18[data-warn] strong{color:#ffdb98}
+body.check18 .view :is(#feed,#boxes){opacity:0!important}
+body.check18 #stage{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "view"}
+body.check18 .guidance{display:none}
+@media(max-width:770px){
+ #trial18{padding-top:14px}.player18{grid-template-columns:minmax(0,1fr);margin-top:12px}
+ #map18{min-height:0;aspect-ratio:2.02}
+ .copy18{padding:14px 15px 15px}.legend18{font-size:13px;left:8px;bottom:8px;padding:4px 8px}
+ #sceneDetail18{min-height:0;font-size:15px}#trial18 h2{margin:4px 0}
+ #voice18{font-size:16px;padding:11px;margin:10px 0 12px;gap:7px}
+ .actions18 button{padding-inline:6px;min-height:46px}.list18{margin-top:10px}
+ .info18{display:block}.info18 span{display:block;margin-top:10px}
+ #camera-panel{padding:15px}.guide18 li{display:block}.guide18 b{display:block;margin-bottom:3px}
+ .sub18{font-size:15px}
+ .more18>div{padding-inline:12px}
+}
+@media(max-width:375px){.list18{display:block}#pick18{margin-top:6px;width:100%}.eyebrow18{gap:7px;font-size:13px}.actions18 button{font-size:15px}}
+@media(orientation:landscape) and (max-height:500px){#guard18{gap:5px;padding:9px}#guard18 strong{font-size:18px}#guard18 p{font-size:14px}}
+.jump18,.one18{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.jump18 button,.one18 button{border-radius:10px;padding:8px 13px;min-height:44px;font-size:15px;font-weight:650;line-height:1.45;color:#125b56;background:#f3faf8;border:1px solid #a9cbc6}
+.jump18 button[aria-pressed=true]{background:#075953;color:#fff;border-color:#075953}
+.one18{justify-content:space-between;margin-top:5px;font-size:15px}
+.one18 label{display:flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+.one18 input{accent-color:#00665d;width:20px;height:20px}
+.one18 button{background:none;text-decoration:underline;text-underline-offset:4px;border:none;padding-inline:2px}
+#why18,#off18{border-radius:12px;background:#eaf4ef;padding:14px 16px;color:#254851;line-height:1.65}
+#why18 p{margin:4px 0 7px}
+#why18 a{color:#056559;text-underline-offset:4px}
+.switches18{margin:14px 0;border-radius:14px;border:1px solid #aad3cb;padding:0 13px;color:#184949;background:#f3faf8}
+.switches18 label{display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.5;cursor:pointer;padding:12px 0}
+.switches18 small{display:block;color:#45636c;font-size:14px;margin-top:3px}
+.switches18 label+label{border-top:1px solid #c4e0d9}
+.switches18 input[role=switch]{appearance:none;width:49px;height:29px;min-width:49px;border-radius:20px;display:block;background:#607583;border:0;cursor:pointer;padding:4px}
+.switches18 input[role=switch]:checked{background:#00665d}
+.switches18 input[role=switch]:before{content:'';display:block;border-radius:50%;width:21px;height:21px;background:white}
+.switches18 input[role=switch]:checked:before{transform:translateX(20px)}
+.switches18 input:disabled{opacity:.45;cursor:default}
+:is(.jump18,.switches18,.player18,#camera-panel,#consent18) :focus-visible{outline:3px solid #286fe0;outline-offset:3px}
+@media(max-width:770px){.jump18{gap:5px}.jump18 button{font-size:14px;padding:7px 10px}.player18{margin-top:10px}.eyebrow18{flex-wrap:wrap}.list18{margin-top:4px}}
+@media(max-width:395px){.one18{font-size:14px}.one18 button{font-size:14px}}
+#self18{margin:12px 0 9px;background:#fff}
+#self18 summary{background:#e2f2ee}
+#self18 .note18,#testHistory18,#sync18{font-size:14px;line-height:1.6}
+#self18 button{min-height:46px;border:1px solid #9bbeb7;background:#f7fbfa;color:#0a5751;font-size:16px;line-height:1.4;padding:10px 12px}
+#self18 #diagnose18{background:#00645b;color:white;width:100%;border:none}
+.steps18{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px}
+.steps18 button{flex:auto}
+#testOutput18,#testHistory18{white-space:pre-line;color:#163d45;line-height:1.65;margin-top:9px}
+#testOutput18:not(:empty),#testHistory18:not(:empty){padding:12px;background:#eff5f3;border-radius:10px}
+#export18{max-width:100%;width:100%;height:128px;font-size:16px}
+#sync18{font-weight:700;color:#005c53}
+#sync18[data-pending]{color:#8e490b}
+</style><style>#optSpeed19[hidden]{display:none!important}</style></head>
 <body>
   <main id="setup">
     <header>
@@ -1045,6 +1153,119 @@ document.addEventListener('DOMContentLoaded',()=>{
         <span data-en="Help">ヘルプ</span>
       </button>
     </div>
+<section id="trial18" hidden aria-labelledby="trial-title18">
+ <div class="eyebrow18"><span data-en="Pilot · r24">実証実験版　r24</span><span data-en="Camera-free lesson">自転車の教材・カメラ不要</span></div>
+ <h1 id="trial-title18" data-en="Automatic junction guidance">交差点の自動音声案内</h1>
+ <p class="sub18" data-en="No direction selection. Listen to how guidance changes as traffic moves.">交差点ごとの方向選択は不要です。周囲の動きに応じた案内を、音声で確認できます。</p>
+<details id="self18" class="more18">
+ <summary data-en="Device test · Auto-save">端末テスト・結果の自動保存</summary>
+ <p><a id="check19" href="./device-check.html" data-en="Device check and recording test">端末診断・録画テストへ</a></p>
+ <div>
+ <p data-en="While stopped somewhere safe, run the checks below. When finished, tap Camera settings and confirm you are stopped.">安全な場所に止まったまま、まず自動テストを実行してください。次に「カメラ設定へ」を押し、停車確認後にカメラを開始します。</p>
+ <p class="note18" data-en="Only technical results are stored in this browser. No footage, face features, sound or location are sent.">技術結果だけをこのブラウザに保存します。映像・顔の特徴・音声・位置情報は送信しません。</p>
+ <button type="button" id="diagnose18" data-en="Run checks without camera">カメラなしで自動テスト</button>
+ <div id="testOutput18" role="status"></div>
+ <div class="steps18"><button id="voiceTest18" type="button" data-en="Check sound">音声を確認</button><button id="toCamera18" type="button" data-en="Camera settings">カメラ設定へ</button></div>
+ <span id="heard18" role="status"></span>
+ <p id="timed181" hidden data-en="Secure the phone and keep your face out of view. The 30-second test starts with the first road analysis. Stay stopped. The preview hides after five seconds. Keep this page open until it ends automatically.">端末を固定し、顔を内カメラの範囲から外してください。前方の解析開始から30秒で自動終了します。5秒で映像が隠れても、停車したままこのページを開いておいてください。</p>
+<p id="manual181" data-en="Keep the phone fixed. Detection pauses while a face is visible. When the face leaves view the road check can begin. End the test while stopped.">端末を固定してください。顔が映ると前方の解析が一時停止します。前方の解析が始まったら、停車したまま「終了」を押してください。</p>
+ <div id="testHistory18"></div><p id="sync18" aria-live="polite"></p>
+ <div class="steps18"><button id="retry18" data-en="Retry saving">保存を再試行</button><button id="copy18" data-en="Copy results">結果をコピー</button></div>
+ <textarea readonly id="export18" hidden aria-label="Test results"></textarea>
+ </div>
+</details>
+ <nav class="jump18" aria-label="Scenarios">
+ <button data-id="approach" data-en="Junction">交差点</button><button data-id="bothCar" data-en="Person + car">歩行者と車</button><button data-id="bothMoto" data-en="Person + motorcycle">歩行者とバイク</button><button data-id="lane" data-en="Cycle lane">自転車通行帯</button><button data-id="phone" data-en="Phone">スマホ</button>
+ </nav>
+ <article class="player18">
+  <div id="map18">
+   <svg id="scene18" viewBox="0 0 520 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+     <pattern id="pave18" width="13" height="13" patternUnits="userSpaceOnUse"><rect width="13" height="13" fill="#e0e5df"/><path d="M13 0H0V13" fill="none" stroke="#cad2cb"/></pattern>
+     <pattern id="zebra18" width="14" height="28" patternUnits="userSpaceOnUse"><path d="M4 0v28" stroke="#fafbf1" stroke-width="8"/></pattern>
+     <g id="tree18"><ellipse cx="6" cy="7" rx="20" ry="19" fill="#173f3c" opacity=".19"/><circle r="18" fill="#367f5c"/><circle cx="-3" cy="-4" r="15.5" fill="#509f69"/><circle cx="-7" cy="-8" r="9" fill="#78bc79"/><path d="M-9 -7q6 -7 11 -3" fill="none" stroke="#99cd87" stroke-width="3" stroke-linecap="round"/></g>
+     <g id="plot18">
+      <path d="M0 0H199V86Q199 108 177 108H0Z" fill="url(#pave18)" stroke="#f5f7ec" stroke-width="4"/>
+      <path d="M0 0H174V65Q174 81 158 81H0Z" fill="#add295"/>
+      <rect x="-6" y="-14" width="138" height="76" rx="3" fill="#749889" opacity=".46"/>
+      <rect x="-11" y="-19" width="135" height="71" rx="3" fill="#fbf2dc"/>
+      <path d="M0 6L107 6L124 0V48H0" fill="#dfaa79"/><path d="M0 6H107L124 48H0" fill="#ca805e"/>
+      <path d="M0 9H108M0 44H116" stroke="#eaab7d" stroke-width="2"/>
+      <rect x="48" y="16" width="40" height="19" rx="1" fill="#425c6b" stroke="#ffd6ac" stroke-width="2"/>
+      <path d="M48 25H88M61 16V35M75 16V35" stroke="#acc0bf" stroke-width="1.5"/>
+      <use href="#tree18" transform="translate(150 20) scale(.82)"/><use href="#tree18" transform="translate(157 61)"/><use href="#tree18" transform="translate(37 73) scale(.73)"/>
+      <path d="M188 0V75M0 97H158" stroke="#f4c365" stroke-width="5" stroke-dasharray="2 2"/>
+     </g>
+     <g id="light18"><rect x="-19" y="-8" width="38" height="16" rx="5" fill="#142b37" stroke="#edf6f8" stroke-width="2"/><circle id="green18" cx="-11" r="4" fill="#3f6068"/><circle r="4" fill="#3f6068"/><circle id="red18" cx="11" r="4" fill="#ff6b56"/></g>
+     <g id="car18">
+      <rect x="-16" y="-30" width="38" height="70" rx="9" fill="#0d2736" opacity=".27"/><rect x="-18" y="-35" width="36" height="70" rx="9" fill="#f16a37" stroke="#963d2e" stroke-width="1.7"/>
+      <rect x="-15" y="-23" width="30" height="49" rx="5" fill="#243e49"/>
+      <path d="M-13 -22H13L11 -12H-11Z" fill="#81a4b0"/><rect x="-12" y="-13" width="24" height="30" rx="4" fill="#ff9656"/>
+      <path d="M-14 -31h8m12 0h8" stroke="#fff3a4" stroke-width="4"/>
+      <path d="M-14 31h8m12 0h8" stroke="#b83523" stroke-width="4"/>
+      <path d="M-18 -10h-4M18 -10h4" stroke="#ffa475" stroke-width="4"/>
+     </g>
+     <g id="person18"><ellipse rx="7" ry="11" cx="4" cy="4" fill="#122e37" opacity=".24"/><rect x="-9" y="-5" width="18" height="11" rx="5" fill="#d16b8e"/><circle r="5.8" fill="#593e2e" stroke="#ffcda7" stroke-width="1.8"/></g>
+    </defs>
+    <rect width="520" height="330" fill="#516674"/>
+    <path d="M260 0V81M260 250V330M0 165H168M352 165H520" stroke="#f4e7a4" stroke-width="3" stroke-dasharray="20 14"/>
+    <path d="M206 0V73M314 0V73M206 257V330M314 257V330M0 115H162M358 115H520M0 215H162M358 215H520" stroke="#e5e9e6" stroke-width="2" fill="none"/>
+    <path d="M204 330V249" stroke="#6dbeca" stroke-width="10"/>
+    <use href="#plot18"/><use href="#plot18" transform="translate(520 0) scale(-1 1)"/>
+    <use href="#plot18" transform="translate(0 330) scale(1 -1)"/><use href="#plot18" transform="translate(520 330) scale(-1 -1)"/>
+    <g id="stripes18"><rect x="204" y="79" width="112" height="26" fill="url(#zebra18)"/><rect x="204" y="225" width="112" height="26" fill="url(#zebra18)"/>
+     <g transform="rotate(90 260 165)"><rect x="211" y="79" width="98" height="26" fill="url(#zebra18)"/><rect x="211" y="225" width="98" height="26" fill="url(#zebra18)"/></g>
+     <path d="M203 258h54m6-186h54M160 115v47m200 6v47" stroke="#f2f6f4" stroke-width="5"/>
+    </g>
+    <g id="plain18" visibility="hidden">
+     <path d="M0 0H520V330H0Z" fill="#add295"/>
+     <path d="M124 0H391V330H124Z" fill="url(#pave18)"/>
+     <rect x="176" y="0" width="168" height="330" fill="#526775"/>
+     <path d="M180 0V330M340 0V330" stroke="#efefdf" stroke-width="3"/>
+     <path d="M281 0V330" stroke="#ffe9ac" stroke-width="3" stroke-dasharray="21 14"/>
+     <g id="cycleLane18"><path d="M202 0V330" stroke="#477d98" stroke-width="40"/><path d="M222 0V330" stroke="#f5f1dd" stroke-width="2"/><path d="M194 220L202 208L210 220M194 236L202 224L210 236" fill="none" stroke="#7fc4d9" stroke-width="4"/></g>
+     <use href="#tree18" x="89" y="30"/><use href="#tree18" x="84" y="189"/><use href="#tree18" x="412" y="104"/><use href="#tree18" x="421" y="272"/>
+     <g id="roadZebra18" visibility="hidden"><rect x="180" y="75" width="161" height="39" fill="url(#zebra18)"/><path d="M181 135h94" stroke="white" stroke-width="5"/></g>
+    </g>
+    <g id="tee18" visibility="hidden"><rect x="175" y="0" width="170" height="110" fill="url(#pave18)"/><path d="M174 0H346V78H174Z" fill="#add295"/><use href="#tree18" x="222" y="45"/><use href="#tree18" x="291" y="40"/></g>
+    <g id="lamps18"><use href="#light18" transform="translate(177 93)"/><use href="#light18" transform="translate(343 237) rotate(180)"/><g transform="translate(335 86) rotate(90)"><rect x="-19" y="-8" width="38" height="16" rx="5" fill="#142b37" stroke="white" stroke-width="2"/><circle id="otherGreen18" cx="-11" r="4" fill="#536772"/><circle r="4" fill="#536772"/><circle id="otherRed18" cx="11" r="4" fill="#ff665e"/></g></g>
+    <use href="#person18" x="366" y="236"/><use href="#person18" x="136" y="90"/>
+    <path id="track18" d="M215 330V280" stroke="#53efcf" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+    <g id="rider18" transform="translate(215 281)"><circle r="25" fill="#38d7b1" opacity=".32"/><circle r="17" fill="#00796a" stroke="white" stroke-width="3"/><path d="M0 -11L9 8L0 4L-9 8Z" fill="white"/></g>
+    <g id="vehicle18" transform="translate(289 34) rotate(180)"><use href="#car18" transform="scale(.83)"/></g>
+    <g id="walker18" visibility="hidden"><use href="#person18" transform="scale(1.6)"/></g>
+    <g id="otherBike18" visibility="hidden"><circle r="14" fill="#8c4c99" stroke="white" stroke-width="2"/><path d="M0 -9L7 6L0 3L-7 6Z" fill="#fff"/></g>
+    <g id="alert18" visibility="hidden"><circle r="19" fill="#ffc04d" stroke="#fff" stroke-width="3"/><path d="M0 -9v10M0 9v-1" stroke="#4e2a11" stroke-width="5" stroke-linecap="round"/></g>
+    <g id="moto18" visibility="hidden">
+     <path d="M0 -19V19" stroke="#152c35" stroke-width="9" stroke-linecap="round"/>
+     <rect x="-9" y="-15" width="18" height="30" rx="7" fill="#ff8144" stroke="#762f27" stroke-width="2"/>
+     <path d="M-13 -9H13" stroke="#192a37" stroke-width="4"/><ellipse rx="6" ry="8" fill="#213f50"/><circle r="5" cy="-4" fill="#fae8c9"/><circle cy="-14" r="3" fill="#fff3ba"/>
+    </g>
+    <g id="hazards18" visibility="hidden">
+     <circle cx="213" cy="95" r="23" fill="none" stroke="#f8ca6a" stroke-width="2.5" stroke-dasharray="5 5"/>
+     <path d="M236 292l12 -10 12 10m-24 13 12 -10 12 10" fill="none" stroke="#ffd371" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <g id="rain18" visibility="hidden"><rect width="520" height="330" fill="#153349" opacity=".28"/><path d="M138 18l-7 24m55 16-7 24m148 74-7 24m66-153-7 24M243 260l-7 24m38-205-7 24m-112 65-7 24m230-6-7 24" stroke="#aff2ff" stroke-width="3" opacity=".75"/></g>
+    <g id="night18" visibility="hidden"><path d="M0 0H520V330H0Z" fill="#041c31" opacity=".5"/><path d="M216 197l-52-137h103Z" fill="#fdf4ba" opacity=".48"/></g>
+    <g id="crowd18" visibility="hidden"><use href="#person18" x="158" y="70"/><use href="#person18" x="138" y="109"/><use href="#person18" x="151" y="125"/></g>
+    <g id="bus18" visibility="hidden" transform="translate(209 78)"><rect x="-24" y="-64" width="48" height="128" rx="8" fill="#fdb452" stroke="#fff" stroke-width="2"/><path d="M-19 -55H19V-39H-19ZM-17 58H17V52H-17Z" fill="#2a4552"/><rect x="-17" y="-25" width="34" height="57" rx="3" fill="#ffe2a2"/><circle cx="18" cy="57" r="6" fill="#fff371"/></g>
+    <g id="openDoor18" visibility="hidden"><path d="M222 66L245 86" stroke="#ffbf79" stroke-width="7" stroke-linecap="round"/></g>
+    <g id="phone18" visibility="hidden"><rect width="520" height="330" fill="#102b3b" opacity=".82"/><rect x="185" y="43" width="150" height="248" rx="24" stroke="#f6fcfc" stroke-width="7" fill="#183d4a"/><circle cx="260" cy="60" r="5" fill="#40eac7"/><path d="M239 273H281" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#81e5ce" stroke-width="5" stroke-linecap="round"><ellipse cx="260" cy="158" rx="43" ry="54"/><path d="M212 236Q260 191 308 236M245 179Q260 186 275 179"/></g><circle cx="244" cy="149" r="6" fill="#ffc454"/><circle cx="276" cy="149" r="6" fill="#ffc454"/></g>
+   </svg>
+   <div class="legend18"><i></i><span data-en="You">自分</span><i></i><span data-en="Vehicle">車</span></div>
+  </div>
+  <div class="copy18">
+   <div class="intro18"><span id="step18">01</span><span data-en="Simulated">模擬データ</span></div>
+   <h2 id="sceneTitle18"></h2><p id="sceneDetail18"></p>
+   <div id="voice18" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q7 7 0 14" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span id="words18"></span></div>
+   <div class="actions18"><button type="button" id="run18"></button><button type="button" id="skip18" data-en="Next scene">次の場面</button></div>
+   <div class="one18"><label><input type="checkbox" id="loop18" autocomplete="off"><span data-en="Play scenes continuously">続けて再生</span></label><button type="button" id="source18" data-en="Why this advice?">案内の根拠</button></div>
+   <div class="list18"><label for="pick18" data-en="Review a scene">場面を選んで復習</label><select id="pick18"></select></div>
+  </div>
+ </article>
+ <div id="why18" hidden><strong data-en="While stopped">停車中の振り返り</strong><p id="whyBody18"></p><a id="whyLink18" target="_blank" rel="noopener noreferrer"></a></div>
+ <div class="info18"><span data-en="A training diagram using simulated observations. No live camera or route prediction.">図は模擬入力を使った教材です。実際の映像認識や進路の予知を示すものではありません。</span><button type="button" id="toTest18" data-en="Camera setup">実機テストの設定</button></div>
+</section>
     <div class="launch">
       <section id="pick" aria-labelledby="mode-title">
         <div class="choose-label"><span id="mode-title" data-en="Travel mode">乗り物</span><span data-en="Tap or slide">タップ・左右にスライド</span></div>
@@ -1065,8 +1286,8 @@ document.addEventListener('DOMContentLoaded',()=>{
           <div class="mm-volume" role="group"><button type="button" data-delta="-10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19"/></svg></button><output>30%</output><button type="button" data-delta="10"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12H19M12 5V19"/></svg></button></div><section class="mm-picker" aria-label="日本語の声">
 <div class="mm-head"><strong>日本語の声</strong><button type="button" id="mm-listen-now">▶ 試聴</button></div>
 <div class="mm-choices">
-<input type="radio" name="mm-ja" id="native-ja" checked><label for="native-ja">端末の声</label>
-<input type="radio" name="mm-ja" id="bank-ja"><label for="bank-ja">アプリの声</label>
+<input type="radio" name="mm-ja" id="native-ja"><label for="native-ja">端末の声</label>
+<input type="radio" name="mm-ja" id="bank-ja" checked><label for="bank-ja">アプリの声</label>
 </div>
 <div id="mm-voices" role="group" aria-label="この端末の日本語音声"></div>
 <div id="mm-voice-hint" role="status"></div>
@@ -1119,9 +1340,9 @@ function localJapanese(bank){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  const id=x=>document.getElementById(x),native=id('native-ja'),bank=id('bank-ja'),list=id('mm-voices'),label=id('mm-voice-hint'),play=id('mm-listen-now'),enabled=id('hub-voice')||id('voice');
- let preferred=true,selected='',playing,ctx,src;
- try{preferred=sessionStorage.getItem('mm-local')!=='off';selected=sessionStorage.getItem('mm-voice')||''}catch{}
- if(parent!==window&&location.search.includes('embed=1'))preferred=new URLSearchParams(location.search).get('tts')!=='0';
+ let preferred=false,selected='',playing,ctx,src;
+ try{preferred=sessionStorage.getItem('mm-local')==='on';selected=sessionStorage.getItem('mm-voice')||''}catch{}
+ if(parent!==window&&location.search.includes('embed=1'))preferred=new URLSearchParams(location.search).get('tts')==='1';
  const voices=()=>{try{return speechSynthesis.getVoices().filter(v=>v.localService===true&&/^ja(?:[-_]|$)/i.test(v.lang))}catch{return []}};
  function save(){try{sessionStorage.setItem('mm-local',preferred?'on':'off');sessionStorage.setItem('mm-voice',selected)}catch{}}
  function stop(){
@@ -1172,7 +1393,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     current.play('試作版です。周囲を直接確認してください。',()=>{if(playing===current){playing=null;play.textContent='▶ 試聴'}});
    }catch{stop();label.textContent='試聴できませんでした。'}
  };
- document.addEventListener('click',e=>{if(e.target.closest('#launch,#start,#simulate,#play-video,#sample,#preview,[data-film],#language'))stop()},true);
+ document.addEventListener('click',e=>{if(e.target.closest('#launch,#start,#simulate,#play-video,#sample,#preview,#run18,[data-film],#language'))stop()},true);
  addEventListener('pagehide',stop);addEventListener('hashchange',stop);draw();
 });
 })();</script><label><input type="checkbox" id="eco" checked><span data-en="Save power">省電力</span></label>
@@ -1200,38 +1421,54 @@ document.addEventListener('DOMContentLoaded',()=>{
         </button>
         <p class="how" data-en="Watch a recorded bicycle ride through six virtual streets. The selected mode changes guidance. The app analyzes the video as it plays.">自転車視点の3D映像を再生しながら、アプリが人や車などを検出します。選んだ乗り物に合わせて案内が変わります。</p>
       </section>
-      <section class="settings" id="camera-panel" aria-labelledby="ready" hidden>
-        <h2 id="ready" data-en="Camera · Parked only">前方カメラの停車テスト</h2>
-        <p id="mount" data-en="Fix the rear camera facing forward. View hides in 5 s. Never watch while moving.">背面カメラを前に向けて固定。映像は5秒で隠れます。移動中は画面を見ないでください。</p>
-        <label class="confirm"><input type="checkbox" id="parked"><span data-en="I am stopped in a safe place.">安全な場所に停まっています</span></label>
-        <button type="button" id="start" aria-describedby="mount" disabled>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span data-en="Try camera">カメラを試す</span>
-        </button>
-      </section>
+<section class="settings" id="camera-panel" aria-labelledby="ready" hidden>
+ <h2 id="ready" data-en="Camera test while stopped">停車中の実機テスト</h2>
+ <p id="mount" data-en="Secure the phone with the rear camera facing the road. Stay stopped. Never rely on the app to decide when to move.">安全な場所で停止し、外カメラを前方に向けて端末を固定してください。公道での走行判断には使えません。</p>
+ <p id="auto181" hidden class="limit18" data-en="30 s stationary test · Ends automatically after road analysis starts. Leave this tab open. You may stop early.">静止テストは前方の解析開始から30秒で自動終了します。画面を閉じずにお待ちください。途中でも「終了」を押せます。</p>
+<div class="switches18">
+ <label><span><b data-en="Front camera">内カメラ</b><small data-en="Checks for a face without showing it. Starts on by default.">顔の映像は表示しません。初期設定はオンです。</small></span><input type="checkbox" role="switch" id="selfie18" autocomplete="off" checked></label>
+ <label id="optSpeed19"><span><b data-en="Screen reminder on movement · optional">移動時の画面注意（任意）</b><small data-en="Request location permission to use speed and accuracy only. No coordinates stored or sent. Off while stopped, during interaction or if speed is unclear.">位置情報の許可を求め、速度と精度だけを端末内で使用。座標の記録・送信はありません。停止時・操作中・速度不明時は鳴りません。</small></span><input type="checkbox" role="switch" id="speed19" autocomplete="off"></label>
+ <label><span><b data-en="Traffic approaching from behind">後方の車・バイクの接近通知</b><small data-en="Needs both cameras and an unobstructed view behind.">両方のカメラを同時に使え、後方が見える場合のみ。</small></span><input type="checkbox" role="switch" id="backCheck18" autocomplete="off" checked></label>
+ </div>
+ <p id="off18" role="status" hidden data-en="Front camera off. Face checks and rear traffic detection are off. Two confirmations are required.">内カメラはオフです。顔の確認と後方通知は使えません。開始前に2項目の同意が必要です。</p>
+ <ol class="guide18" id="how18">
+ <li><b data-en="Front camera">内カメラ</b><span data-en="Road analysis pauses when a face is visible. The stationary test is quiet.">顔が映ると前方の解析を保留します。静止テストでは画面への注意音声は流れません。</span></li>
+ <li><b data-en="Rear camera">外カメラ</b><span data-en="After several clear frames, road detection starts. The preview hides after five seconds.">顔が映らない状態が続くと前方の検知を始めます。映像は5秒で隠れます。</span></li>
+ </ol>
+ <p class="limit18" id="blind18" data-en="A body, bag or darkness may block the rear view. Silence does not mean the road is clear. Never use this demo in traffic.">体や荷物で後方が隠れると、車やバイクを見落とします。通知がなくても安全とは限りません。実走には使わないでください。</p>
+ <p class="limit18" data-en="On single-camera browsers, the front check runs only at startup. Rear traffic alerts will be off. Video stays on this device and is not recorded.">同時に使えない端末では内カメラの確認は開始時のみで、後方通知は使えません。映像は端末内で処理し、録画・送信しません。</p>
+ <label class="confirm"><input type="checkbox" id="parked" autocomplete="off"><span data-en="I am stopped in a safe place and allow the camera check.">安全な場所に停止し、カメラの使用に同意します</span></label>
+ <button type="button" id="start" aria-describedby="mount" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h3l1.4-2h5.2L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span data-en="Start camera check">カメラの確認を開始</span></button>
+ <button type="button" id="sampleConsent18" data-en="Preview consent without a front camera">内カメラがない場合の同意画面を見る</button>
+</section>
     </div>
-    <section id="intent-box" hidden aria-labelledby="intent-title">
-      <h3 id="intent-title" data-en="Junction reminder · Optional">交差点の案内（任意）</h3>
-      <div id="intent" role="group" aria-labelledby="intent-title">
-        <button type="button" data-intent="none" aria-pressed="true" data-en="Off">なし</button>
-        <button type="button" data-intent="straight" aria-pressed="false" data-en="Straight">直進</button>
-        <button type="button" data-intent="left" aria-pressed="false" data-en="Left">左折</button>
-        <button type="button" data-intent="right" aria-pressed="false" data-en="Right">右折</button>
-      </div>
-      <p data-en="Choose before starting. With voice on, a stable red light candidate can trigger one reminder after the stop alert. Check your signal yourself.">停車中に方向を選びます。音声案内がオンで、赤信号の候補が続くと、停止の注意の後に一度だけ案内します。従う信号は自分で確認してください。</p>
-      <p id="intent-result" hidden></p>
-      <div id="intent-review" hidden>
-        <strong id="intent-label"></strong>
-        <p id="intent-tip"></p>
-        <button type="button" id="intent-hear" data-en="▶ Listen while stopped">▶ 停車中に音声を聞く</button>
-        <p id="intent-spoken" role="status"></p>
-      </div>
-    </section>
+<section id="intent-box" hidden>
+ <p id="intent-result" hidden aria-live="polite"></p>
+ <details class="more18"><summary data-en="What the camera can and cannot tell">カメラでわかること・わからないこと</summary>
+ <div>
+ <p data-en="Repeated signals, stop signs, crosswalk patterns or road edges suggest a junction. Motion across the frame helps estimate direction. A side street, shadow or driveway may be mistaken for a junction.">信号・一時停止標識・横断歩道のしま模様・道路の端の変化を複数の画像で確認し、交差点の候補を探します。映像の動きから直進や右左折を推定します。影や駐車場の出入口を交差点と誤ることがあります。</p>
+ <p data-en="A vehicle moving toward the middle of the image can trigger a warning. When both cameras can run, the selfie camera can flag one approaching vehicle in view. No reliable distance, blind spot or intent detection.">車の位置や大きさの変化から、進路を横切りそうな動きを探します。後方は内外同時に使え、内カメラの視野で車両1台を追える場合のみ接近を推定します。死角、運転者の意図、正確な距離はわかりません。見落としや誤った案内があります。</p>
+ <p data-en="The front camera estimates face and eye positions. It cannot determine your gaze, identity, or whether you are riding. No face or no alert does not mean it is safe.">顔の確認では両目の位置を推定します。本人の識別や、画面を注視しているか、走行中かの判定はできません。顔の未検出や音声がないことは安全を意味しません。</p>
+ <p data-en="If the front camera is off or unavailable, two confirmations are required for every rear-only test. Permission denial and camera errors stop setup.">内カメラがない場合やオフにした場合は、毎回2項目に同意した後に外カメラだけで試せます。カメラの許可を拒否した場合や、正常に確認できない場合は開始しません。</p>
+ </div></details>
+ <details class="more18"><summary data-en="Accident data and sources · 2023–2026">事故統計と案内の根拠　2023〜2026年</summary><div>
+ <h3 data-en="Japan · Jan–Nov 2026">2026年1〜11月の全国集計</h3>
+ <p data-en="247 cyclist deaths (29 fewer than a year earlier) and 768 pedestrian deaths (21 more). These totals cover all counterparts.">自転車乗用中の死者は247人（前年同期比29人減）、歩行中は768人（21人増）。それぞれ相手を問わない集計で、自転車と歩行者の衝突だけを数えたものではありません。</p>
+ <p data-en="Tokyo only · Jan–Jun 2026. 597 person–bicycle collisions, down 35. No national full-year figure yet.">東京都の2026年1〜6月は人対自転車597件（前年同期比35件減）。全国の通年値は未確定です。</p>
+ <h3 data-en="Crashes involving bicycles across Japan">全国の自転車関連事故（件）</h3>
+ <table><thead><tr><th data-en="Year">年</th><th data-en="All">全体</th><th data-en="Pedestrian">対歩行者</th><th data-en="Bicycle">自転車同士</th></tr></thead><tbody>
+ <tr><th>2023</th><td>72,339</td><td>3,208</td><td>3,109</td></tr><tr><th>2024</th><td>67,531</td><td>3,043</td><td>2,938</td></tr><tr><th>2025</th><td>67,470</td><td>3,269</td><td>3,017</td></tr></tbody></table>
+ <p data-en="Of 9,520 pedestrian cases, 62.5% were on road sections outside junctions. Of 4,995 bicycle–bicycle junction cases, 75.1% had no signals. These informed pedestrian and side-street exercises.">3年間で対歩行者9,520件のうち単路は5,953件（62.5%）。自転車同士の交差点事故4,995件のうち信号機なしは3,749件（75.1%）。交差点以外でも人に注意し、脇道でも左右を確認する教材に反映しました。</p>
+ <p data-en="In 2025, 51,065 incidents involved passenger or freight vehicles, and 2,900 involved motorcycles or mopeds. Rear approaches cannot be isolated. Collision location alone does not identify a bike lane.">2025年は対乗用・貨物車51,065件、対バイク・一般原付2,900件。後方からの接近に限った数字ではありません。単路には歩道の事故も含まれ得ます。自転車専用通行帯と歩道の通行別の危険度はこの集計ではわかりません。</p>
+ <p data-en="National Police Agency microdata, primary parties A and B. Counts informed scenarios only. No estimate of personal risk, accuracy or prevention rate.">警察庁の本票で当事者A・Bを独自集計。事故の発生確率や検知精度、予防効果を示すものではありません。音声は資料を参考にした独自の案内です。</p>
+ <p><a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040545449&amp;fileKind=2#page=5" target="_blank" rel="noopener noreferrer" data-en="National monthly counts">警察庁月報</a>　<a href="https://www.keishicho.metro.tokyo.lg.jp/about_mpd/jokyo_tokei/tokei_jokyo/vta.files/bicycle.pdf#page=4" target="_blank" rel="noopener noreferrer" data-en="Tokyo police">警視庁</a>　<a href="https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html" target="_blank" rel="noopener noreferrer" data-en="National open data">全国データ</a>　<a href="https://www.mlit.go.jp/road/ir/ir-council/bicycle-safe/pdf5/bicycle-safe5_shiryo1.pdf#page=8" target="_blank" rel="noopener noreferrer" data-en="MLIT bike lanes">国交省の通行帯資料</a>　<a href="https://jaf.or.jp/common/safety-drive/car-learning/user-test/mobile-phone/cycling" target="_blank" rel="noopener noreferrer" data-en="JAF phone test">JAFの実験</a></p>
+ </div></details>
+</section>
     <div class="shortcuts">
       <button id="view-help" type="button" data-en="How to use this screen">この画面の使い方</button>
       <button id="find-rule" type="button" data-en="Look up signs &amp; rules">標識・ルールを調べる</button>
     </div>
-    <p class="trial" data-en="This is a public prototype. On-road safety, crash prevention and battery use on older devices have not been verified. Try it only when stopped in a safe place.">現段階は公開プロトタイプです。実走時の安全性、事故防止効果、旧端末の電池消費は未検証です。安全な場所に停まってお試しください。</p>
+    <p class="trial" data-en="This is an experimental demo. On-road safety, crash prevention and battery use on older devices have not been verified. Try it only when stopped in a safe place.">検証用デモです。実走時の安全性、事故防止効果、旧端末の電池消費は未検証です。安全な場所に停まってお試しください。</p>
     <details class="model-note"><summary data-en="How detection works · Power options">検知の仕組みと省電力の設定</summary>
       <p data-en="Power saving uses YOLOX Nano. Turn it off to try Tiny on supported devices. Tiny needs more processing time and may miss objects.">省電力がオンなら軽い「YOLOX Nano」、オフなら対応端末で「Tiny」を使います。Tinyは処理に時間がかかります。どちらも見逃しがあります。</p>
       <p data-en="MichiMimi compares frames and selects a reminder on this device. Camera footage stays here. Silence does not mean it is safe.">ミチミミが端末内で複数のコマを比べ、伝える内容を選びます。カメラ映像は外に送りません。案内がなくても安全とは限りません。</p>
@@ -1286,12 +1523,12 @@ document.addEventListener('DOMContentLoaded',()=>{
         <h2 data-en="Try the local voice">音声案内を試す</h2>
         <button id="preview" disabled type="button" data-en="Preview voice">案内の声を聞く</button>
         <span id="preview-note" role="status"></span>
-        <p class="small" data-en="v0.5.6 r4 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6 r4　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
+        <p class="small" data-en="v0.5.6 r24 · Possible misses and false alarms. Scenery does not indicate where riding is permitted. Image analysis and voice run locally.">v0.5.6 r24　見落としや誤検出があります。通行の可否を示すものではありません。映像の判定と音声再生は端末内で行います。</p>
       </section>
     </div>
     <details class="tutorial" id="install">
-      <summary data-en="Add to Home Screen · offline use">ホーム画面に保存してオフラインで使う</summary>
-      <p id="storage" role="status"></p><div id="mm-lab" hidden style="margin:12px 0"><button type="button" id="lab-save" style="min-height:44px;width:100%;white-space:normal;height:auto;padding:10px"></button><p id="lab-text" role="status"></p></div>
+      <summary data-en="Home Screen and saved lessons">ホーム画面に追加する・教材を保存する</summary>
+      <p id="storage" role="status"></p><a id="mm-manage" href="./live.html#phone" target="_top" data-en="Manage app">アプリの管理</a><div id="mm-lab" hidden style="margin:12px 0"><button type="button" id="lab-save" style="min-height:44px;width:100%;white-space:normal;height:auto;padding:10px"></button><p id="lab-text" role="status"></p></div>
 <script>
 addEventListener('DOMContentLoaded',()=>{
  const panel=document.getElementById('mm-lab'),btn=document.getElementById('lab-save'),info=document.getElementById('lab-text');
@@ -1305,9 +1542,10 @@ addEventListener('DOMContentLoaded',()=>{
  function ask(cmd){
  const sw=navigator.serviceWorker.controller;if(!sw||pending)return;
  const ch=new MessageChannel();pending=true;failed=false;draw();
- ch.port1.onmessage=e=>{ch.port1.close();pending=false;panel.hidden=false;failed=e.data==='error';if(!failed)saved=e.data==='saved';draw()};
+ ch.port1.onmessage=e=>{ch.port1.close();pending=false;panel.hidden=e.data==='paused';failed=e.data==='error';if(!failed)saved=e.data==='saved';draw()};
  sw.postMessage(cmd,[ch.port2]);
  }
+ navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='mm17-status'){panel.hidden=true;if(!e.data.off)ask('lab-status')}});
  btn.onclick=()=>ask(saved?'lab-remove':'lab-save');
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  if('serviceWorker'in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{pending=false;ask('lab-status')});ask('lab-status')}
@@ -1315,7 +1553,7 @@ addEventListener('DOMContentLoaded',()=>{
 </script>
 
       <p data-en="Android · In Chrome, open ⋮, Add to Home screen, then Install. On iPhone, open Share in Safari and choose Add to Home Screen.">Android は Chrome の︙から「ホーム画面に追加」→「インストール」。iPhone は Safari の共有から「ホーム画面に追加」を選びます。</p>
-      <p class="small" data-en="Open the new icon online once and wait for the saved message. Check offline at a standstill in airplane mode. If storage is cleared, save again.">初回だけ回線につないで追加したアイコンを開き、「保存済み」を確認。安全な場所に停まって機内モードで起動を確認してください。保存領域の消去後は再取得が必要です。</p>
+      <p class="small" data-en="The first visit requires a connection. Open Manage app to check or remove offline data.">初回は通信が必要です。「アプリの管理」でオフライン用データを確認・削除できます。</p>
     </details>
     <details id="help" class="tutorial">
       <summary data-en="Practice · Try the original 3D footage">映像で練習　軽量3D映像で試す</summary>
@@ -1347,13 +1585,24 @@ addEventListener('DOMContentLoaded',()=>{
 
     <p class="scope" data-en="Scooter mode covers specified small motorized bicycles only. Wheelchair mode covers models subject to pedestrian rules. Confirm the vehicle category before use.">キックボードは特定小型原動機付自転車、電動車いすは歩行者扱いの基準に適合するものが対象です。車両区分を確認してから選んでください。</p>
     <nav>
-      <a id="record" href="./index.html#capture" data-en="Record and review">停車中の録画・振り返り</a>
+      <a id="record" href="./device-check.html" data-en="Device check">端末診断・録画テスト</a>
       <a id="lesson" href="./training/index.html?lang=ja" data-en="3D cycling lesson">3D自転車講習</a>
       <a id="privacy" href="./privacy.html#ja" data-en="Privacy">プライバシー</a>
     </nav>
     <noscript>カメラと映像の解析には JavaScript が必要です。 / Enable JavaScript to analyze video.</noscript>
   </main>
 
+<dialog id="consent18" aria-labelledby="ctitle18" aria-describedby="cwhy18">
+ <h2 id="ctitle18" data-en="Before using only the rear camera">外カメラだけで試す前に</h2>
+ <div id="sampleTag18" data-en="Preview only. The camera stays off and no consent is saved.">確認用の見本です。カメラは起動せず、同意も記録しません。</div>
+ <p id="cwhy18"></p>
+ <p data-en="The app may miss hazards or give incorrect or late warnings. Stay stopped in a safe place.">実証実験中のため、見落とし・誤検出・音声の遅れがあります。安全な場所に停止した状態でお試しください。</p>
+ <label><input type="checkbox" id="participate18" autocomplete="off"><span data-en="I understand the limitations and agree to participate in this stationary test.">機能の限界を理解し、停車中の実証実験への参加に同意します。</span></label>
+ <label><input type="checkbox" id="responsibility18" autocomplete="off"><span data-en="I will check my surroundings and accept responsibility under the law for accidents or damage caused by my own actions.">安全は自分で確認し、自分の行為で起こした事故や損害について、法令に従い自ら責任を負うことに同意します。</span></label>
+ <p class="limit18" data-en="This does not waive your legal rights or any liability the provider must bear by law. Both choices reset after each test.">提供者が法令上負う責任や、利用者の権利は変わりません。同意は今回のテストに限ります。</p>
+ <a id="terms18" href="./safety.html#ja" target="_blank" rel="noopener noreferrer" data-en="Read safety and liability terms">利用上の注意と責任の範囲を読む</a>
+ <div><button type="button" id="cancel18" data-en="Cancel">同意せず戻る</button><button type="button" id="accept18" disabled></button></div>
+</dialog>
   <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden><article>
     <h2 id="gate-title" data-en="Explore the 3D street">3Dの街を見てみよう</h2>
     <p data-en="Drag to look up, down, left or right. Wireframe shows the 3D mesh. Boxes come from the color image. Voice plays when a cue is triggered.">画面を上下左右にドラッグして視点を変えます。「ワイヤー」で立体の形を確認できます。検出枠はカラー映像から判定し、案内が必要なときに声で知らせます。</p>
@@ -1363,14 +1612,15 @@ addEventListener('DOMContentLoaded',()=>{
   </article></div>
   <section tabindex="-1" id="stage" hidden aria-labelledby="guidance">
     <div class="view">
-      <div id="shield" hidden><strong data-en="Keep your eyes on the road">移動中は画面を見ない</strong><p data-en="For stationary tests only. Stop safely before any operation.">停車テスト専用<br>操作は安全な場所に停まってから</p></div>
+<div id="guard18" role="status" hidden><strong id="guardText18"></strong><p id="guardSub18"></p></div>
+      <div id="shield" hidden><strong data-en="Keep your eyes on the road">移動中は画面を見ない</strong><p data-en="For stationary tests only. Stop safely before any operation.">停車テスト専用<br>操作は安全な場所に停まってから</p><span id="clock181"></span></div>
       <canvas id="world" width="800" height="450" hidden aria-hidden="true"></canvas>
       <canvas id="cockpit" width="1" height="1" hidden aria-hidden="true"></canvas>
       <video id="feed" muted playsinline></video>
       <canvas id="snapshot" hidden aria-hidden="true"></canvas>
       <canvas id="mesh-view" hidden aria-hidden="true"></canvas>
       <span id="mm-state" class="mm-status"></span><canvas id="boxes" aria-hidden="true"></canvas>
-      <span id="mesh-key" hidden data-en="Lines = mesh · Boxes = detections on the color view">線は3Dモデル ・ 枠はカラー映像の検出候補</span>
+      <span id="mesh-key" hidden style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span data-en="Boxes">検出枠</span><b style="color:#39ff9b" data-en="Person">人</b><b style="color:#ff75da" data-en="Bike">自転車</b><b style="color:#ffab42" data-en="Vehicle">車</b><b style="color:#fff06b" data-en="Light">信号</b><b style="color:#ff6969" data-en="Sign">標識</b></span>
     </div>
     <div class="tools">
       <div id="guidance"><span data-en="Test only · Check ahead yourself">試作中・目視で確認</span></div>
@@ -1379,7 +1629,7 @@ addEventListener('DOMContentLoaded',()=>{
       <button type="button" id="quick-help" aria-controls="quick" disabled>?</button>
       <button type="button" id="stop">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-        <span data-en="Stop">終了</span>
+        <span data-en="Exit">終了</span>
       </button>
     </div>
     <div id="drive" hidden>
@@ -1416,10 +1666,16 @@ addEventListener('DOMContentLoaded',()=>{
     </div>
   </section>
   <p id="status" role="status" aria-atomic="true"></p>
-  <p id="boot" role="status">3Dと音声を準備中… / Preparing offline data…</p>
+  <p id="boot" role="status">3Dと音声を準備中… / Preparing 3D and audio…</p>
   <script src="./runtime/engine-051.js" defer></script>
   <script src="./runtime/maps-051.js" defer></script>
   <script src="./runtime/voice-051.js" defer></script>
+<script defer src="./runtime/clips18.js?v=19"></script>
+<script defer src="./runtime/junction18.js"></script>
+<script defer src="./runtime/front18.js?v=19"></script>
+<script defer src="./runtime/movement19.js"></script>
+<script defer src="./runtime/safety18.js"></script>
+<script defer src="./runtime/samples18.js?v=19"></script>
   <!-- offline-packs -->
   <script type="module">(() => {
   // marking-diagrams.mjs
@@ -1666,50 +1922,6 @@ addEventListener('DOMContentLoaded',()=>{
       english2 = en;
       render2();
     };
-  }
-
-  // turns.mjs
-  var actions = { straight: "approach", left: "left-at-light", right: "right-at-light" };
-  function chosenLesson(mode, choice, en = false) {
-    if (!["bicycle", "scooter"].includes(mode) || !Object.hasOwnProperty.call(actions, choice)) return null;
-    const lesson = junctionLessons(en).find((row2) => row2.id === actions[choice]);
-    const t = (a, b) => en ? b : a;
-    const text = {
-      straight: t("前後左右を確認。曲がる車と進路が重なりそうなら手前で待ちます。", "Check all around. Wait back if a turning vehicle might cross your path."),
-      left: t("左端に沿って徐行し、横断する人を先に通します。", "Turn slowly along the left edge and let people cross first."),
-      right: t("右折は二段階。正面の青で安全を確認し左端を直進。向こう側で止まり、右を向いて次の信号を確認します。", "Turn in two stages. On your green, check first and ride straight on the left. Stop across the junction, face right and check the new light.")
-    };
-    return { choice, label: lesson.label, voice: lesson.voice, text: text[choice] };
-  }
-  function turnReminder(mode, choice, en = false) {
-    const prompt = chosenLesson(mode, choice, en);
-    if (!prompt) return null;
-    let first, last, anchor2, frames = 0, used = false;
-    function clear() {
-      first = last = anchor2 = void 0;
-      frames = 0;
-    }
-    function update({ items, result, at, busy = false }) {
-      if (used) return null;
-      const signals = items.filter((i) => i.kind === "signal");
-      const head = signals[0];
-      if (!Number.isFinite(at) || result.key !== "red" || signals.length !== 1 || !head || head.color !== "red" || head.multipleColors || head.multipleHeads || head.signalContext && head.signalContext !== "single" || !Array.isArray(head.bbox) || head.bbox.length !== 4 || !head.bbox.every(Number.isFinite) || head.bbox[2] <= 0 || head.bbox[3] <= 0 || items.some((i) => ["person", "vehicle", "bicycle"].includes(i.kind))) {
-        clear();
-        return null;
-      }
-      const [x, y, w, h] = head.bbox, center = [x + w / 2, y + h / 2];
-      if (anchor2 && (at <= last || at - last > 1050 || Math.abs(center[0] - anchor2[0]) > w * 0.3 || Math.abs(center[1] - anchor2[1]) > h * 0.4 || w / anchor2[2] < 0.72 || w / anchor2[2] > 1.38)) clear();
-      if (!anchor2) {
-        first = at;
-        anchor2 = [...center, w];
-      }
-      last = at;
-      frames++;
-      if (frames < 3 || at - first < 1500 || busy || result.say) return null;
-      used = true;
-      return prompt;
-    }
-    return { update, clear, prompt };
   }
 
   // speech-text.mjs
@@ -2100,12 +2312,140 @@ addEventListener('DOMContentLoaded',()=>{
     personBike: "person",
     personVehicle: "person"
   };
+// A fitted prototype for each shape of a track. Features are displacement
+// toward the centre, change in apparent height and second difference in x.
+// Only a single unambiguous track per class is eligible.
+const paths17=[["inward", 0.14036, 0.05049, -8e-05], ["closing", 0.0143, 0.47852, -4e-05], ["diagonal", 0.14498, 0.47988, 0.00045], ["accelerating", 0.16011, 0.16087, 0.0898]];
+function readPath17(track){
+ const [a,b,c]=track;
+ if(!c||c.t-a.t<190||c.t-a.t>1750||a.t>=b.t||b.t>=c.t||Math.min(a.h,b.h,c.h)<.065)return;
+ const side=a.x<.5?'left':'right',dir=side==='left'?1:-1;
+ const x=(c.x-a.x)*dir,y=c.h/a.h-1,z=(c.x-2*b.x+a.x)*dir;
+ if(Math.max(Math.abs(b.x-a.x),Math.abs(c.x-b.x))>.19||Math.abs(y)>.9||
+    Math.abs(c.x-.5)>.36||x<-.015||x<.06&&y<.23||Math.min((b.x-a.x)*dir,(c.x-b.x)*dir)<-.025)return;
+ let best=Infinity,key;
+ for(const [name,u,v,w] of paths17){
+  const d=((x-u)/.07)**2+((y-v)/.18)**2+((z-w)/.058)**2;
+  if(d<best){best=d;key=name}
+ }
+ return best<4?{side,key,scale:c.h>=.21?'large':'small'}:null;
+}
+// Observation of a blocked path. No motor control, time-to-green estimate
+// or clearance output. Must be evaluated before the ordinary green cue.
+function startGuard17(){
+ let last=-Infinity,red=-Infinity,reds=0,greens=0,held=false,until=0,clearSince=0,clearCount=0,busyAt=-Infinity,anchor,changed=false;
+ function forgetHead(){
+  red=-Infinity;reds=greens=clearCount=clearSince=0;anchor=null;changed=false;
+ }
+ function reset(){
+  last=busyAt=-Infinity;until=0;held=false;forgetHead();
+ }
+ function update(items,w,h,t,base){
+  if(t<=last||base==='dark'){reset();return null}
+  if(t-last>1300)forgetHead();
+  last=t;
+  const heads=items.filter(o=>o.kind==='signal');
+  const lamp=heads.length===1?heads[0]:null;
+  const bb=lamp&&box(lamp,w,h);
+  const valid=bb&&!lamp.multipleColors&&!lamp.multipleHeads&&(!lamp.signalContext||lamp.signalContext==='single');
+  // A lost or ambiguous head cancels colour history. It never counts as
+  // a clear road sample or erases an outstanding post-traffic hold.
+  if(!valid||!['red','green'].includes(lamp.color)){forgetHead();return null}
+  if(anchor&&(Math.abs(bb.x-anchor.x)>Math.min(.09,.75*Math.max(bb.r-bb.l,anchor.r-anchor.l))||
+     Math.abs(bb.top-anchor.top)>Math.min(.10,.8*Math.max(bb.size,anchor.size))))forgetHead();
+  anchor=bb;
+  const road=items.filter(o=>['person','bicycle','vehicle'].includes(o.kind)).map(o=>box(o,w,h)).filter(Boolean);
+  const ahead=road.filter(o=>o.l<.63&&o.r>.37&&o.bottom>.36);
+  const block=ahead.find(o=>o.item.kind==='person'||o.item.kind==='bicycle');
+  const traffic=ahead.length>0||road.filter(o=>o.bottom>.38&&o.size>.09&&o.r>.18&&o.l<.82).length>=3;
+  if(traffic)busyAt=t;
+  if(lamp.color==='red'){
+   if(greens)reds=0;
+   greens=0;changed=false;clearCount=0;red=t;reds++;return null;
+  }
+  if(!greens++){
+   changed=reds>=2&&t-red<1300;
+   if(t-busyAt<3300){held=true;until=Math.max(until,t+2100)}
+  }
+  if(traffic){
+   held=true;clearCount=0;until=Math.max(until,t+1400);
+   return block?'blocked17':'wait17';
+  }
+  if(!held)return null;
+  if(!clearCount++)clearSince=t;
+  if(t<until||clearCount<3||t-clearSince<1400)return 'wait17';
+  held=false;return 'recheck17';
+ }
+ return {update,reset,get changed(){return changed&&greens>=2}};
+}
+
+function watch17(mode,en,cues){
+ const tracks=new Map(),t=(ja,us)=>en?us:ja;
+ const kinds=['person','bicycle','vehicle'];
+ const chair=mode==='wheelchair';
+ const text={
+  person:t('減速し、横断する人を先に通してください。','Slow down and let people cross first.'),
+  vehicle:chair?t('横断前に止まって、曲がる車を確認。','Wait before crossing. Check for turning vehicles.'):t('減速し、車の横に入らず手前で待ってください。','Slow down. Stay behind the vehicle, away from its side.'),
+  bicycle:t('減速し、すれ違う幅がなければ手前で待ってください。','Slow down. Wait if there is too little space to pass.')
+ };
+ for(const [i,k] of kinds.entries())for(const dir of ['left','right']){
+  const side=dir==='left'?t('左','left'):t('右','right');
+  const voice=k==='person'?cues[dir==='left'?'crossingLeft':'crossingRight'].voice:cues[k].voice;
+  const obj=[t('人','Person'),t('自転車','Bicycle'),t('車','Vehicle')][i];
+  cues['path-'+k+dir]={priority:93,text:t(side+'側に'+obj+'の動き',obj+' moving on the '+side)+'\n'+text[k],voice};
+ }
+ cues.mixed={priority:92,text:t('人と車で混雑の可能性\nすり抜けず、手前で待ってください。','People and vehicles ahead\nWait back. Do not squeeze through.'),voice:t('間を通らず、手前で待ってください。','Slow down. Stay behind and do not pass between them.')};
+ const wait=t('間を通らず、手前で待ってください。','Slow down. Stay behind and do not pass between them.');
+ cues.blocked17={priority:93,text:t('進路に人や自転車の候補\n発進せず、手前で待ってください。','Person or bike in your path\nWait back. Do not move off.'),voice:wait};
+ cues.wait17={priority:92,text:t('進路の混雑に注意\n発進は待って。信号と周囲を再確認。','Traffic in your path\nWait. Recheck the light and your surroundings.'),voice:wait};
+ cues.recheck17={priority:70,text:t('信号と周囲を再確認してください。','Check your signal and surroundings again.'),voice:''};
+ cues.cut17={priority:93,text:t('進路に車が入る可能性\n発進は待って。走行中は安全に減速。','Vehicle moving into your path\nWait before starting. If moving, slow down safely.'),voice:t('加速をやめて、手前で待ってください。','Slow down. Wait back if there is not enough room to pass.')};
+ cues['path-person-approach']={priority:93,text:t('正面の人が近づく可能性','Person may be approaching')+'\n'+text.person,voice:cues.larger?.voice||cues.crossingLeft.voice};
+ const guard=startGuard17();
+ return {get changed(){return guard.changed},clear:()=>{tracks.clear();guard.reset()},step(items,w,h,at,base){
+  const gate=guard.update(items,w,h,at,base);
+
+  const all=items.map(i=>box(i,w,h)).filter(o=>o&&o.size>=.065&&o.bottom>.3&&o.item.score!==0&&!(o.item.score<.36));
+  const people=all.filter(o=>o.item.kind==='person'),cars=all.filter(o=>o.item.kind==='vehicle');
+  const mix=people.length&&cars.length&&people.length+cars.length>=4&&people.some(o=>o.x>.2&&o.x<.8)&&cars.some(o=>o.size>.1);
+  if(cues[base].priority>=94||base==='dark'||signs.includes(base)){tracks.clear();return base}
+  if(mix){tracks.clear();return gate||'mixed'}
+  const signal=items.some(i=>i.kind==='signal'&&i.color==='green');
+  const context=signal?'light':new Set(all.map(o=>o.item.kind).filter(k=>kinds.includes(k))).size>=2?'shared':'single';
+  let winner=null,rank=-1;
+  for(const k of kinds){
+   const objects=all.filter(o=>o.item.kind===k);
+   if(objects.length!==1){tracks.delete(k);continue}
+   const o=objects[0],q=tracks.get(k)||[];
+   if(q.length&&at-q[q.length-1].t>950)q.length=0;
+   q.push({t:at,x:o.x,h:o.size});if(q.length>3)q.shift();tracks.set(k,q);
+   const v=readPath17(q);
+   if(!v)continue;
+   // Image-space projection only. Far tracks are prepared silently.
+   const dt=q[2].t-q[0].t;
+   const horizon=v.scale==='large'?300:600;
+   const dx=(q[2].x-q[0].x)*Math.min(1.3,horizon/dt);
+   const future=o.x+dx,near=o.bottom>=.54||o.size>=.21;
+   const inside=Math.abs(future-.5)<(near?.30:.21);
+   const closing=v.key==='closing'||v.key==='diagonal';
+   if(!inside||!near&&(!closing||o.bottom<.41))continue;
+   const score=(near?2:0)+(closing?1:0)-Math.abs(future-.5);
+   if(score>rank){
+    rank=score;
+    winner={key:k==='vehicle'&&closing&&Math.abs(dx)>.035?'cut17':k==='person'&&v.key==='closing'?'path-person-approach':'path-'+k+v.side,pattern:[mode,k,v.side,v.key,context,v.scale].join('/')};
+   }
+  }
+  return gate?{key:gate,pattern:winner?.pattern}:winner&&cues[base].priority<90?winner:base;
+ }};
+}
+
   function createLiveRules({ mode = "bicycle", english: english2 = false, interrupt = true } = {}) {
     const cues = { ...messages(mode, english2), ...signMessages(mode, english2) }, spoken = /* @__PURE__ */ new Map(), history2 = [];
+    const watch=watch17(mode,english2,cues);
     let previous, lastCapture, lastNow, lastSpeech;
     function reset(clearSpeech = true) {
       history2.length = 0;
-      previous = lastCapture = lastNow = void 0;
+      watch.clear();previous = lastCapture = lastNow = void 0;
       if (clearSpeech) {
         lastSpeech = void 0;
         spoken.clear();
@@ -2114,7 +2454,11 @@ addEventListener('DOMContentLoaded',()=>{
     function output(id, say2 = "", count = 0) {
       const { text, priority } = cues[id];
       const key = id === "greenPeople" ? count >= 2 ? "crowd" : "person" : types[id] || id;
-      return { key, text, say: say2, priority };
+      // A repeated green at the same signal after confirmed red is a
+      // candidate change, never an instruction to move or a brake command.
+      const changed=watch.changed;
+      const caption=changed&&id==="green"?(english2?"Possible red to green":"赤から青に変化した可能性")+"\n"+text.split("\n").pop():text;
+      return { key, text:caption, say: say2, priority, signalChanged:changed };
     }
     function update(frame) {
       const { items, width, height, now, latency, dark, speaking = false } = frame ?? {};
@@ -2122,13 +2466,23 @@ addEventListener('DOMContentLoaded',()=>{
       if (!Number.isFinite(capture) || now < 0 || latency < 0 || latency > MAX_AGE || lastNow !== void 0 && now <= lastNow || lastCapture !== void 0 && capture <= lastCapture || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0 || !Array.isArray(items)) {
         previous = void 0;
         history2.length = 0;
-        return output("stale");
+        watch.clear();return output("stale");
       }
       lastCapture = capture;
       lastNow = now;
       if (dark || frame.looking) history2.length = 0;
       const group = { count: 0 };
-      const id = dark ? "dark" : classify(items, width, height, history2, capture, group, frame.looking, cues);
+      const base = dark ? "dark" : classify(items, width, height, history2, capture, group, frame.looking, cues);
+      if(frame.looking||frame.pan||dark)watch.clear();
+      const decision=dark?base:watch.step(frame.tracked||items,width,height,capture,base);
+      let id=decision.key||decision;
+      // A confirmed regulatory sign must not disappear behind an ordinary
+      // object cue. Preserve stronger stop-light, crossing and hold advice.
+      if(!dark&&cues[id].priority<91){
+       for(const stop of ['stop','no-entry']){
+        if(cues[stop]?.priority>cues[id].priority&&items.some(i=>i?.kind==='sign'&&i.cue===stop&&!i.tentative&&box(i,width,height)))id=stop;
+       }
+      }
       if (id === "idle") {
         previous = void 0;
         return output(id);
@@ -2141,17 +2495,22 @@ addEventListener('DOMContentLoaded',()=>{
         previous = { id, family, first: capture };
       previous.at = capture;
       previous.pair = group.pair;
-      if (capture - previous.first < CONFIRM && !id.startsWith("crossing")) {
+      if (id!=="recheck17" && capture - previous.first < CONFIRM && !id.startsWith("crossing")) {
         if (id === "spread" || id === "dense") return output("pair");
         if (signs.includes(id)) return output("pending");
         return output(priority >= 90 || same ? id : "pending", "", n);
       }
       const elapsed = now - ((lastSpeech == null ? void 0 : lastSpeech.at) ?? -Infinity);
       const escalate = priority >= 90 && priority > ((lastSpeech == null ? void 0 : lastSpeech.priority) ?? 0);
-      const urgent = priority >= 94 && escalate;
-      const recent = now - (spoken.get(id) ?? -Infinity) < REPEAT_GAP;
-      if (recent || speaking && (!interrupt || !urgent) || elapsed < (urgent ? 900 : escalate ? 2500 : VOICE_GAP)) return output(id, "", n);
-      spoken.set(id, now);
+      // An inward cut or pedestrian crossing can appear just after an
+      // ordinary warning. Escalate on confirmed motion, never over a stop cue.
+      const motionAlert=id==='cut17'||id.startsWith('crossing')||id.startsWith('path-');
+      const motionEscalation=interrupt&&motionAlert&&escalate&&(lastSpeech?.priority||0)<90&&(!speaking||(frame.activePriority||0)<90);
+      const urgent = motionEscalation||priority >= 94 && (escalate||frame.pauseAdvice&&(lastSpeech?.priority||0)<priority);
+      const bucket=['blocked17','wait17','mixed','crowd','pair','spread','dense','groupSide','personVehicle'].includes(id)?'busy':id==='cut17'||id.startsWith('path-')?'approach':id;
+      const recent = now - (spoken.get(bucket) ?? -Infinity) < REPEAT_GAP || priority<94&&now-(spoken.get('busy')??-Infinity)<7500&&priority<=92;
+      if (recent || speaking && (!interrupt || !urgent&&!(frame.pauseAdvice&&priority>=90)) || elapsed < (motionEscalation ? 500 : urgent ? 900 : escalate ? 2500 : VOICE_GAP)) return output(id, "", n);
+      spoken.set(bucket, now);
       lastSpeech = { at: now, priority };
       return output(id, voice, n);
     }
@@ -2773,7 +3132,7 @@ addEventListener('DOMContentLoaded',()=>{
       t("上部で「3D体験」「ビデオ走行デモ」「カメラモード」を切り替えます。乗り物はタップか左右のスライドで選べます。", "Choose Try 3D, Ride video or Camera, then tap a travel mode or slide across the three options."),
       t("3D体験では、場所を選んで「3Dデモを開始」。最初の場面は自動で進みます。", "In Try 3D, pick a street and start. The first street starts moving automatically."),
       t("ビデオ走行デモは録画した自転車の視点です。乗り物を変えると案内が変わります。映像の中の人や車を端末で検知します。", "Ride video scans a recorded bicycle view on your device. Your mode changes guidance, not the footage."),
-      t("カメラモードは停車テスト専用。安全な場所に止まり、端末を固定してから確認欄を押し、カメラを許可します。", "Camera is for stationary tests. Stop in a safe place, secure the phone, tick the confirmation, tap Try camera and grant permission."),
+      t("カメラモードでは最初に音声デモを試せます。実機は安全な場所で停止し、端末を固定して「カメラの確認を開始」を押します。方向の選択は不要です。", "Try the audio demo in Camera mode. For a stationary test, secure the phone, confirm you are stopped, and tap Start camera check. No direction selection is needed."),
       t("枠は画像から検出した候補です。人には乗員も含みます。自転車と乗員の位置が合えば1枠にまとめます。画面端の弱い人物候補は「人？」と点線で示します。秒数は1コマの処理時間です。枠がない場合も自分で周囲を確認します。", "Boxes show candidates. A person may be riding. Aligned cyclists and bikes share a box. A dashed “Person?” box marks a weak edge detection. Seconds measure one frame of processing. Check your surroundings even if there are no boxes.")
     ]) instructions.append(make("li", text));
     const tile = modes.indexOf(mode);
@@ -2792,7 +3151,7 @@ addEventListener('DOMContentLoaded',()=>{
       [t("検知 ON / OFF", "Detect ON / OFF"), t("上部のスイッチで画像判定と新たな音声案内を停止・再開します。OFFでも映像は動きます。カメラを閉じるには「終了」を押します。", "Use the top switch to pause or resume analysis and new prompts. The view continues. Press Stop to close the camera.")],
       [t("見比べる", "Compare"), t("検出したコマを静止。「検出枠 OFF」で元の画像を確認し、「続ける」で戻ります。3Dの手やハンドルは表示専用で、解析画像には入りません。", "Freeze a detected frame. Switch Boxes OFF to see the input, then resume. 3D hands and controls are a separate visual layer, outside the detector input.")],
       [t("音声案内 ／ 省電力", "Voice / Save power"), t("音声は端末内で再生。省電力は軽い検出モデルを使い、処理頻度を下げます。精度・電池消費は端末によります。", "Audio plays locally. Save power uses a smaller detector and scans less often. Accuracy and battery use vary by device.")],
-      [t("カメラ ／ 終了", "Camera / Stop"), t("カメラ映像は5秒で隠れます。終了や画面を離れたときは解析と音声を中止します。走行中は操作しません。", "The camera preview hides after five seconds. Stop or leave the page to end detection and audio. Do not operate while moving.")]
+      [t("カメラ ／ 終了", "Camera / Stop"), t("内カメラの映像は表示しません。外カメラの映像は5秒で隠れます。終了や画面を離れたときは解析と音声を中止します。走行中は操作しません。", "The front view is never shown. The rear preview hides after five seconds. Stop or leave the page to end detection and audio. Do not operate while moving.")]
     ]) list.append(make("dt", key), make("dd", desc));
     target.append(list);
   }
@@ -3282,7 +3641,7 @@ addEventListener('DOMContentLoaded',()=>{
   var districts = {
     // centre x, y, forward limit, default yaw, tilt, walking/traffic animation length, speed cap
     river: [-0.48, 0, 10.3, -0.035, -0.136, 9, 3.05],
-    crossing: [5.49, 25.28, 12.65, -0.078, -0.103, 15, 3.96],
+    crossing: [5.49, 25.28, 33.25, -0.078, -0.103, 15, 3.96],
     station: [-0.51, 0, 6.18, -0.041, -0.074, 9, 1.15],
     avenue: [0.74, 0, 7.39, -0.074, -0.13, 8, 1.84],
     park: [-0.64, 0, 8.55, -0.064, -0.126, 7, 2.4],
@@ -3451,6 +3810,45 @@ void main(){
       return buildMap(backup, options, true);
     }
   }
+// Geometry in metres. The pedestrian route uses its own two-aspect head.
+function pedestrianKit(gl){
+ const out=[];
+ function batch(draw,lit){
+  const v=[],idx=[];
+  function quad(a,b,c,d,col){
+   const n=v.length;v.push(a,b,c,d);idx.push(n,n+1,n+2,n,n+2,n+3);
+   for(const p of [a,b,c,d])p.push(...col);
+  }
+  function panel(x,z,w,h,color,y=56.3){
+   quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y,z+h],[x-w/2,y,z+h],color);
+  }
+  draw(quad,panel);
+  const raw=new Uint8Array(v.length*10),dv=new DataView(raw.buffer);
+  v.forEach(([x,y,z,...c],i)=>{[x,y-48,z].forEach((a,j)=>dv.setInt16(i*10+j*2,Math.round(a*1000),true));raw.set(c,i*10+6)});
+  const ids=new Uint16Array(idx),motion=lit?new Float32Array(300*12):null;
+  if(motion)for(let t=0;t<300;t++)motion.set([1,0,0,0,0,1,0,(t>=215)===(lit==='green')?-.035:.05,0,0,1,0],12*t);
+  out.push({rig:0,raw,ids,basis:new Float32Array([0,48,0,.001,.001,.001]),model:identity(),motion,frames:motion?300:0,indices:ids.length,vertices:gl?upload(gl,raw):raw,elements:gl?upload(gl,ids,gl.ELEMENT_ARRAY_BUFFER):ids});
+ }
+ batch((quad,panel)=>{
+  for(let n=0;n<16;n++){
+   const y=41.4+n*.9;
+   quad([-1.16,y,.035],[1.16,y,.035],[1.16,y+.44,.035],[-1.16,y+.44,.035],[246,244,227,0]);
+  }
+  panel(1.39,0,.115,3.33,[96,105,112,0],56.4);
+  panel(1.39,2.23,.63,1.16,[21,32,39,0]);
+ });
+ for(const green of [false,true])batch((quad,panel)=>{
+  const z=green?2.32:2.87,col=green?[0,245,157,7]:[255,32,25,7];
+  panel(1.39,z+.31,.118,.12,col);
+  panel(1.39,z+.145,.15,.15,col);
+  for(const side of [-1,1]){
+   panel(1.39+side*(green?.096:.052),z,.074,.16,col);
+   panel(1.39+side*.12,z+.16+(green?.038*side:0),.052,.12,col);
+  }
+ },green?'green':'red');
+ return out;
+}
+
   async function buildMap(canvas, { district, mode, eco, signal, onChange, onError, auto = true, cockpit, onFrame, pace: pace2 = () => 1 }, software) {
     const [x, y, limit, yaw, pitch, span, cap] = routeFor(district, mode);
     const [height, vmax, kind, handDrop] = rigs[mode];
@@ -3473,6 +3871,12 @@ void main(){
       if (alive) onError();
     }
     const [shapes, parts] = await Promise.all([mesh(g, district, signal), cockpit ? mesh(null, "cockpits", signal) : []]);
+    const junction17=district==='crossing';
+    if(junction17&&mode==='wheelchair')shapes.push(...pedestrianKit(g));
+    // One excerpt from a 120 s cycle. 60 s red (42 s already elapsed),
+    // 57 s green and 3 s amber. End this exercise before amber.
+    const stopAt=12.65;
+    let released=false,atLine=false;
     let drawCockpit, previousPan, previousAngle;
     let magnify = 1, dirty = false, lensChanged = false, lift = 0, aimY = 0, wireLayer, wireRender, pose;
     const animated = shapes.filter((o) => o.motion);
@@ -3586,6 +3990,9 @@ void main(){
     canvas.dataset.renderer = software ? "cpu" : "webgl";
     signal.addEventListener("abort", dispose, { once: true });
     if (!software) canvas.addEventListener("webglcontextlost", lost);
+    function mapTick(){
+      return Math.floor((junction17?Math.min(14.95,elapsed*10.75/18):elapsed)*20*animationRate+1e-6);
+    }
     function draw() {
       const walk = travel * 2.37;
       const h = height + Math.min(1, speed) * Math.sin(walk) * 8e-3;
@@ -3595,11 +4002,11 @@ void main(){
       const a = Math.cos(pan2), b = Math.sin(pan2), c = Math.cos(angle), d = Math.sin(angle);
       for (const o of shapes) {
         if (!o.motion) continue;
-        const tick = Math.min(o.frames - 1, Math.floor(elapsed * 20 * animationRate + 1e-6));
+        const tick = Math.min(o.frames - 1, mapTick());
         for (let k = 0; k < 12; k++) o.model[k % 4 * 4 + Math.floor(k / 4)] = o.motion[tick * 12 + k];
       }
       render2(eye, a, b, c, d, angle, magnify);
-      pose = { args: [eye, a, b, c, d, angle, magnify], tick: Math.floor(elapsed * 20 * animationRate + 1e-6) };
+      pose = { args: [eye, a, b, c, d, angle, magnify], tick: mapTick() };
       paintWire();
       if (drawCockpit && (lensChanged || previousAngle !== angle || previousPan === void 0 || Math.abs(pan2 - previousPan) > 6e-4)) {
         drawCockpit([0, 0, 0], a, b, c, d, angle, magnify);
@@ -3620,22 +4027,27 @@ void main(){
       if (!alive || onHold) return;
       if (!last || now - last >= (software ? eco ? 125 : 90 : eco ? 80 : 39)) {
         const wall = last ? Math.max(0, now - last) : 0;
-        const dt = elapsedStep(wall, pace2());
+        const dt = junction17&&atLine&&!released?Math.min(.65,Math.max(0,wall)*.001)*demoRate(pace2()):elapsedStep(wall,pace2());
         last = now;
-        const target = moving ? Math.min(cap, vmax, Math.sqrt(4 * Math.max(0, limit - travel))) : 0;
+        const endAt=junction17&&!released?stopAt:limit;
+        const target = moving ? Math.min(cap, vmax, Math.sqrt(4 * Math.max(0, endAt - travel))) : 0;
         const before = speed;
         speed += Math.max(-dt * 3.6, Math.min(dt * 2.2, target - speed));
-        travel = Math.min(limit, travel + (before + speed) * 0.5 * dt);
+        travel = Math.min(endAt, travel + (before + speed) * 0.5 * dt);
+        if(junction17&&!released&&travel>=stopAt-.001){
+          travel=stopAt;moving=false;speed=0;atLine=true;
+        }
         if (travel >= limit - 1e-3) {
           travel = limit;
           moving = false;
           speed = 0;
         }
         const old = elapsed;
-        elapsed = Math.min(span - 0.05, elapsed + (started ? dt : 0));
+        elapsed = junction17 ? Math.min(atLine&&!released?23:!released?17:74,elapsed+(started&&(moving||atLine&&!released)?dt:0)) : Math.min(span - 0.05, elapsed + (started ? dt : 0));
         const panBefore = xLook, beforeLift = lift;
         lift += (aimY - lift) * (1 - Math.exp(-Math.min(0.18, wall * 1e-3) * 12));
         xLook += (aim * 0.53 - xLook) * (1 - Math.exp(-Math.min(0.18, wall * 1e-3) * 12));
+        if (junction17 && atLine && !released && old<18 && elapsed>=18) onChange({moving,ended:false,look:aim||aimY,distance:travel,limit,refreshSignal:true});
         if (dirty || !frame || speed > 0 || before > 0 || old !== elapsed || Math.abs(beforeLift - lift) > 1e-4 || Math.abs(xLook - panBefore) > 1e-4) draw();
         dirty = false;
         notify();
@@ -3680,7 +4092,13 @@ void main(){
         speed = 0;
         notify();
       },
+      get atLine(){return atLine&&!released},
+      get demoPhaseReady(){return elapsed>=18},
       toggle() {
+        if(atLine&&!released){
+          if(elapsed<18)return;
+          released=true;
+        }
         if (travel < limit) {
           moving = !moving;
           started = true;
@@ -3997,6 +4415,7 @@ void main(){
     return bank && !english2 && ((_a2 = document.getElementById("native-ja")) == null ? void 0 : _a2.checked) ? localJapanese(bank) : bank;
   }
   function clips(english2 = false, previewText) {
+    let pilot,screenPrompt;const table18=globalThis.MMclips18.offsets;
     const lines3 = english2 ? lines : lines2;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
@@ -4031,10 +4450,13 @@ void main(){
       try {
         const resume = ctx.resume();
         const decode2 = (bytes) => new Promise((ok, fail) => ctx.decodeAudioData(bytes, ok, fail));
-        const load = previewText && signLines.has(previewText) ? null : decode2(globalThis.brcBytes(english2 ? "guide-en-v051.mp3" : "guide-ja-v051.mp3"));
+        const additional=previewText&&table18.has(previewText);
+        const load = additional||previewText && signLines.has(previewText) ? null : decode2(globalThis.brcBytes(english2 ? "guide-en-v051.mp3" : "guide-ja-v051.mp3"));
         const extra = previewText && !signLines.has(previewText) ? null : decode2(signBytes());
         const cancelled = new Promise((_, reject) => controller.signal.addEventListener("abort", () => reject(new Error("Cancelled")), { once: true }));
-        const data = await Promise.race([Promise.all([resume, load, extra]), cancelled]);
+        const pilotLoad=additional||(!previewText&&active&&!active.sample)?decode2(globalThis.MMclips18.bytes()):null;
+        const prompt19=(!english2&&pilotLoad)?fetch('./runtime/road-check19.m4a',{signal:controller.signal}).then(r=>r.arrayBuffer()).then(decode2).catch(()=>null):null;
+        const data = await Promise.race([Promise.all([resume, load, extra,pilotLoad,prompt19]), cancelled]);pilot=data[3];screenPrompt=data[4];
         if (disposed || ctx.state !== "running") return false;
         buffer = data[1];
         signs2 = data[2];
@@ -4062,7 +4484,7 @@ void main(){
     }
     function play(text, done) {
       const extra = signLines.has(text);
-      const part = (extra ? signLines : lines3).get(text), bank = extra ? signs2 : buffer;
+      const additional=table18.has(text);const short19=screenPrompt&&text===globalThis.MMclips18.lines.phone[0];const part = short19?[0,screenPrompt.duration]:(additional?table18:extra ? signLines : lines3).get(text), bank = short19?screenPrompt:additional?pilot:extra ? signs2 : buffer;
       if (!part || !bank || disposed || ctx.state !== "running") return false;
       stop2();
       try {
@@ -4105,7 +4527,7 @@ void main(){
       disposed = true;
       controller.abort();
       stop2();
-      buffer = signs2 = void 0;
+      screenPrompt=pilot=buffer = signs2 = void 0;
       window.mmSound.forget(ctx);
       ctx.close().catch(() => {
       });
@@ -4115,60 +4537,6 @@ void main(){
     }, get speaking() {
       return !!source;
     } };
-  }
-
-  // capture.mjs
-  var maxRecordingBytes = 32 * 1024 * 1024;
-  async function openCamera(videoElement, { signal } = {}) {
-    var _a2;
-    const checkCancellation = () => {
-      if (signal == null ? void 0 : signal.aborted) throw new DOMException("Camera request canceled.", "AbortError");
-    };
-    checkCancellation();
-    if (!((_a2 = navigator.mediaDevices) == null ? void 0 : _a2.getUserMedia)) {
-      throw new Error("カメラを使うには、対応ブラウザでHTTPSのページを開いてください。");
-    }
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 640 },
-          height: { ideal: 360 },
-          frameRate: { ideal: 15 }
-        }
-      });
-    } catch (error) {
-      checkCancellation();
-      if (error.name === "NotAllowedError" || error.name === "SecurityError") {
-        throw new Error("ブラウザのサイト設定でカメラを許可してください。", { cause: error });
-      }
-      if (error.name === "NotFoundError") {
-        throw new Error("使えるカメラが見つかりませんでした。", { cause: error });
-      }
-      throw new Error("カメラを開始できませんでした。他のアプリを閉じて再試行してください。", { cause: error });
-    }
-    function close() {
-      for (const track of stream.getTracks()) track.stop();
-      if (videoElement.srcObject === stream) {
-        videoElement.pause();
-        videoElement.srcObject = null;
-      }
-    }
-    try {
-      checkCancellation();
-      videoElement.muted = true;
-      videoElement.playsInline = true;
-      videoElement.srcObject = stream;
-      await videoElement.play();
-      checkCancellation();
-    } catch (error) {
-      close();
-      checkCancellation();
-      throw new Error("カメラ映像を表示できませんでした。ページを開き直して再試行してください。", { cause: error });
-    }
-    return { stream, close };
   }
 
   // refine.mjs
@@ -4447,7 +4815,7 @@ void main(){
           const l = Math.max(0, cx - dx), t = Math.max(0, cy - dy);
           const a = Math.min(w, cx + dx) - l, b = Math.min(h, cy + dy) - t;
           if (!(a >= 2 && b >= 2)) continue;
-          found.push({ kind, score, bbox: [l * sx, t * sy, a * sx, b * sy] });
+          found.push({ kind, score, motor:cls===3?'Moto':[2,5,7].includes(cls)?'Car':undefined, bbox: [l * sx, t * sy, a * sx, b * sy] });
         }
       }
       const kept = [];
@@ -4819,7 +5187,7 @@ void main(){
     $("language").href = file ? "#setup" : "./live.html?lang=" + $("language").lang;
     $("home").href = file ? "#setup" : tr("./index.html", "./en.html");
     if (!file) {
-      $("record").href = $("home").href + "#capture";
+      $("record").href = "./device-check.html?lang="+(english?"en":"ja");
       $("lesson").href = "./training/index.html?lang=" + lang;
       $("privacy").href = "./privacy.html#" + lang;
       $("disclaimer").href = "./safety.html#" + lang;
@@ -4887,27 +5255,406 @@ void main(){
       suppressClick = false;
     }
   }, true);
-  var intent = "none";
-  function setIntent(next = "none", reset = true) {
-    intent = next;
-    if (reset) $("intent-result").hidden = true;
-    const tip = chosenLesson(currentMode(), intent, english);
-    $("intent-box").hidden = view !== "camera" || currentMode() === "wheelchair";
-    for (const b of $("intent").children) b.setAttribute("aria-pressed", String(b.dataset.intent === intent));
-    $("intent-review").hidden = !tip;
-    if (!tip) return;
-    $("intent-label").textContent = tip.label + tr("の練習", " · Practice");
-    $("intent-tip").textContent = tip.text;
+/* The hands-free trial and the camera-free lesson share the same advisory and voice banks. */
+const S18=window.MMSafety18,J18=window.MMJ18,F18=window.MMFront18,D18=window.MMSamples18;
+$('check19').href='./device-check.html?lang='+(english?'en':'ja');
+const words18=id=>J18.phrase(id,english);
+let lesson18=null,index18=Math.max(0,D18.cases.findIndex(row=>row[0]===new URLSearchParams(location.search).get('scene')));
+function cameraOptions18(reset=false){
+ if(reset)$('selfie18').checked=$('backCheck18').checked=true;
+ const on=$('selfie18').checked;
+ const timed19=new URLSearchParams(location.search).get('test')==='1';
+ $('optSpeed19').hidden=timed19;
+ $('speed19').disabled=!on||timed19||!navigator.geolocation;
+ if(reset||$('speed19').disabled)$('speed19').checked=false;
+ $('how18').hidden=!on;$('off18').hidden=on;
+ $('backCheck18').disabled=!on;
+ if(!on)$('backCheck18').checked=false;
+ $('blind18').hidden=!on||!$('backCheck18').checked;
+ $('parked').checked=false;$('start').disabled=true;
+}
+$('selfie18').onchange=()=>{if($('selfie18').checked)$('backCheck18').checked=true;cameraOptions18()};
+$('backCheck18').onchange=$('speed19').onchange=()=>cameraOptions18();
+cameraOptions18(true);
+window.addEventListener('pageshow',e=>{if(e.persisted&&!active)cameraOptions18(true)});
+$('source18').onclick=()=>{$('why18').hidden=!$('why18').hidden;$('source18').setAttribute('aria-expanded',String(!$('why18').hidden));if(!$('why18').hidden)$('why18').scrollIntoView({block:'nearest'})};
+for(const el of document.querySelectorAll('.jump18 button'))el.onclick=()=>{lessonStop18();sceneSelect18(D18.cases.findIndex(c=>c[0]===el.dataset.id));$('trial18').scrollIntoView({block:'start'})};
+// Allow-listed technical measurements only. The server verifies the same schema.
+const Test18=(()=>{
+ const store='mm18.session.web24',labels={none:['未確認','Not checked'],dual:['内外同時','Simultaneous'],single:['内は開始時のみ・後方通知なし','Startup front check only · no rear alerts'],rearOnly:['外カメラのみ','Road camera only']};
+ let list=[],local=true,run=null;
+ try{list=JSON.parse(localStorage.getItem(store)||'[]');if(!Array.isArray(list))list=[]}catch{local=false;list=[]}
+ const create=type=>({clientBuild:'190',id:Array.from(crypto.getRandomValues(new Uint8Array(16)),a=>a.toString(16).padStart(2,'0')).join(''),rev:0,type,status:'running',mode:'none',selfie:+$('selfie18').checked,back:0,frames:0,late:0,ms:0,peak:0,observations:0,alerts:0,holds:0,elapsed:0,pass:0,total:0,audio:0,model:0});
+ const timed=new URLSearchParams(location.search).get('test')==='1';
+ const names={
+  steady:['30秒の連続解析を確認','30 s continuity verified'],gaps:['解析に途切れあり','Gaps in analysis'],short:['30秒未満で終了','Ended early'],frameStall:['映像の更新を確認できず終了','No fresh frames'],muted:['映像の入力停止','Video signal lost'],paused:['映像が一時停止','Video paused'],ended:['外カメラ切断','Road camera disconnected'],analysisError:['解析エラー','Analysis error'],interrupted:['中断','Interrupted'],stopped:['解析開始前に終了','Stopped before analysis'],hidden:['画面を閉じて終了','Page hidden'],done:['終了','Complete'],running:['測定中・終了未確認','In progress or unfinished'],denied:['カメラの許可なし','Camera blocked'],obscured:['内カメラで確認できず','Front view obscured'],cancel:['取り消し','Cancelled'],lost:['内カメラ中断','Front video interrupted'],direction:['カメラの向きが不明','Camera direction unknown'],video:['映像の準備に失敗','Video setup failed'],busy:['カメラ使用中','Camera busy'],unavailable:['カメラを利用できません','No camera'],model:['モデルの準備に失敗','Model unavailable'],error:['再確認が必要','Check failed'],lowLight:['暗所のため再確認','Low light · retry']
+ };
+ const summary=r=>names[r.status]?tr(...names[r.status]):r.status;
+ if(timed){
+   $('timed181').hidden=false;
+   $('manual181').hidden=true;
+   $('auto181').hidden=false;
+ }
+ function progress(s,x,now){
+   if(!timed)return;
+   if(x.first===undefined){
+     x.first=now;
+     s.limit181=setTimeout(()=>{
+       if(active!==s)return;
+       if(document.hidden)return stop(s);
+       const t=s.camera?.track;
+       const gap=Math.max(x.gap||0,performance.now()-x.current);
+       if(!t||t.readyState!=='live'||t.muted||feed.paused||gap>8000)return stalled181(s);
+       x.reason=x.r.holds?'lowLight':s.guarded||!s.detecting||gap>1400||x.r.frames<30?'gaps':'steady';
+       stop(s);
+     },30000);
+   }
+   x.gap=Math.max(x.gap||0,now-(x.current??now));x.current=now;
+   $('clock181').textContent=tr('停車中の自動計測　','Stationary test · ')+Math.min(30,Math.floor((now-x.first)/1000))+tr(' / 30秒　',' / 30 s · ')+x.r.frames+tr('回解析',' frames');
+ }
+ function describe(r){
+  return r.type==='check'?tr('自動テスト ','Self-test ')+r.pass+' / '+r.total+' · '+summary(r):tr('カメラ ','Camera ')+tr(...(labels[r.mode]||labels.none))+' · '+summary(r)+'\n'+tr('解析 ','Frames ')+r.frames+tr('回　平均 ',' · mean ')+r.ms+' ms · '+tr('最大 ','max ')+r.peak+' ms\n'+tr('後方の解析 ','Rear samples ')+r.observations+tr('回　暗所保留 ',' · low light ')+r.holds+tr('回　注意 ',' · alerts ')+r.alerts+tr('回','');
+ }
+ function show(){
+  const rows=list.slice(0,3);$('testHistory18').textContent=rows.map(describe).join('\n\n');
+  $('retry18').hidden=true;$('copy18').hidden=!rows.length;
+  $('sync18').textContent=!rows.length?'':local?tr('このブラウザに保存済み','Saved in this browser'):tr('未保存です。閉じる前にコピーしてください。','Not saved. Copy the results before closing.');
+ }
+ function put(r){
+  r.rev++;list=[r,...list.filter(a=>a.id!==r.id)].slice(0,15);
+  try{localStorage.setItem(store,JSON.stringify(list));local=true}catch{local=false}
+  show()
+ }
+ function start(s){
+  const x=s.qa18={r:create('camera'),at:performance.now(),last:performance.now(),sum:0};
+  $('clock181').textContent='';
+  x.r.back=$('backCheck18').checked?1:0;
+  put(x.r)
+ }
+ function frame(s,result,ms){
+  if(!s.qa18)return;const x=s.qa18,r=x.r;
+  const latency=Math.min(60000,Math.round(ms));
+  x.sum+=latency;r.frames++;r.peak=Math.max(r.peak,latency);r.ms=Math.round(x.sum/r.frames);r.late+=+(latency>350);r.holds+=+(result.key==='dark');r.alerts+=+(!!result.say);
+  const now=performance.now();r.elapsed=Math.round((now-x.at)/1000);
+  progress(s,x,now);
+  if(r.frames===1||now-x.last>=(timed?7000:15000)){x.last=now;put(r)}
+ }
+ function finish(s,message){
+  if(!s.qa18)return;
+  const x=s.qa18,r=x.r;
+  r.elapsed=Math.round((performance.now()-x.at)/1000);
+  r.status=x.reason||(document.hidden?'hidden':message?'interrupted':r.frames?(timed?'short':'done'):'stopped');
+  r.audio=s.voiceError?-1:s.voice?1:0;r.model=s.detector?1:0;
+  put(r);if(!document.hidden){$('self18').open=true;$('testOutput18').textContent=message||summary(r)+tr('。実走の安全性は未確認です。',' · Riding safety has not been verified.')}
+ }
+
+ $('copy18').onclick=async()=>{
+  const value=JSON.stringify({version:'web24',results:list.slice(0,5)},null,2);
+  try{await navigator.clipboard.writeText(value);$('copy18').textContent=tr('コピーしました','Copied')}catch{$('export18').hidden=false;$('export18').value=value;$('export18').select()}
+ };
+ $('toCamera18').onclick=()=>{$('toTest18').click()};
+ $('voiceTest18').onclick=()=>listen(words18('bothCar'),$('voiceTest18'),$('heard18'),()=>{});
+ $('diagnose18').onclick=async()=>{
+  if(active||run)return;
+  finishPreview();
+  const btn=$('diagnose18'),ctrl=run=new AbortController(),r=create('check'),at=performance.now(),out=$('testOutput18');
+  const failed=[],test=(name,fn)=>{r.total++;try{if(fn()){r.pass++;return}}catch{}failed.push(name)};
+  btn.disabled=true;out.textContent=tr('自動テスト中…','Testing…');
+  let reader,player;
+  try{
+   for(const [key,ja,en] of D18.cases)test(english?en:ja,()=>D18.scenario(key)===key&&[false,true].every(l=>window.MMclips18.offsets.has(J18.phrase(key,l))));
+   test('WebAssembly',()=>!!window.WebAssembly);test('HTTPS',()=>isSecureContext);
+   test('Camera API',()=>!!navigator.mediaDevices?.getUserMedia);
+   test('Face gate',()=>{const g=new F18.FaceGate();return g.next('eyes',0)==='hold'&&g.next('eyes',400)==='warn'&&[800,1200,1600,2000].map(t=>g.next('absent',t)).at(-1)==='open'});
+   test('Dark hold',()=>{const g=S18.lightGate();return g.read(true,1)==='warn'&&g.read(false,800)==='hold'&&g.read(false,1210)==='hold'});
+   test('No false approach',()=>{const g=S18.backTracker();return [0,420,840].every(t=>!g.read([{kind:'vehicle',motor:'Car',score:.94,bbox:[120,90,70,72]}],320,240,t))});
+   test('Screen width',()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2);
+   test('Voice files',()=>Object.values(window.MMclips18.lines).flat().every(k=>window.MMclips18.offsets.get(k)?.[1]>0));
+   player=clipAudio(english,words18('bothCar'));
+   r.audio=await player.ready?1:-1;test('Audio decode',()=>r.audio===1);
+   player.dispose();player=null;
+   try{reader=await F18.faceReader(ctrl.signal);
+    const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');
+    g.fillStyle='#84a2b7';g.fillRect(0,0,128,128);g.fillStyle='#395472';g.fillRect(50,4,21,95);
+    r.model=(await reader.read(c))==='absent'?1:-1;
+   }catch{r.model=-1}
+   test('Face model',()=>r.model===1);
+   r.status=r.pass===r.total?'done':'check';
+  }catch{r.status='error'}finally{
+   reader?.close();player?.dispose();if(ctrl.signal.aborted)r.status='stopped';
+   r.elapsed=Math.round((performance.now()-at)/1e3);btn.disabled=false;run=null;
+   out.textContent=tr('自動テスト ','Self-test ')+r.pass+' / '+r.total+(r.status==='done'?tr(' 合格。音声の聞こえ方は「音声を確認」でお試しください。',' passed. Select Check sound to listen.'):tr(' 要確認　',' Review ')+failed.join(' / '));
+   put(r)
   }
-  for (const b of $("intent").children) b.addEventListener("click", () => {
-    if (active) return;
-    finishPreview();
-    setIntent(b.dataset.intent, false);
-  });
-  $("intent-hear").addEventListener("click", () => {
-    const tip = chosenLesson(currentMode(), intent, english);
-    if (tip && !active) listen(tip.voice, $("intent-hear"), $("intent-spoken"));
-  });
+ };
+
+ window.addEventListener('pagehide',()=>run?.abort());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)run?.abort()});
+ if(new URLSearchParams(location.search).get('test')==='1'){$('self18').open=true;window.addEventListener('load',()=>{$('self18').scrollIntoView({block:'start'})},{once:true})}
+ setTimeout(show,100);
+ return {start,frame,finish,abort:()=>run?.abort(),show};
+})();
+
+function diagram18(key,t){
+ const place=(id,x,y,angle=0)=>$(id+'18').setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+ const show=(id,on)=>$(id+'18').setAttribute('visibility',on?'visible':'hidden');
+ const tee=key==='side'||key==='cycle',second=key==='second'||key==='again',exit=key==='exit';
+ show('tee',tee);show('stripes',!tee);show('lamps',!tee&&key!=='walker');
+ show('phone',key==='phone');show('vehicle',!['phone','cycle','walker','left','right','second','again'].includes(key));
+ show('otherBike',key==='cycle');show('walker',key==='walker');
+ show('alert',['hook','cross','side','cycle','walker','again'].includes(key));
+ const both=key.startsWith('both'),back=key.startsWith('back'),motor=key.endsWith('Moto');
+ const simple=both||back||['lane','restart','bus','door','hidden','urgentPed','edgePed','crowded','firstLight','pass','rain','low','blockedView','yield','stopped','blind'].includes(key);
+ show('plain',simple);show('cycleLane',key==='lane');show('roadZebra',key==='yield');
+ show('hazards',both);show('rain',key==='rain');show('night',key==='firstLight'||key==='low'||key==='blockedView');show('moto',motor);show('bus',key==='bus');show('openDoor',key==='door');show('crowd',key==='crowded');
+ if(simple){
+  show('lamps',false);show('tee',false);show('stripes',false);
+  const ahead=['lane','door','hidden'].includes(key),ped=both||['hidden','urgentPed','edgePed','yield','crowded','restart'].includes(key);
+  show('walker',ped);show('vehicle',ahead||!motor&&(both||back||key==='pass'));show('otherBike',key==='stopped');
+  show('alert',key==='blockedView'||key==='urgentPed'||key==='blind');
+  place('alert',244,127);
+  place('walker',both?208+t*10:key==='crowded'?147:key==='restart'?233:167+t*47,key==='hidden'?36:95);
+  place('vehicle',ahead?206:249,ahead?80:301-t*57);
+  place('moto',250,300-69*t);place('otherBike',211,128);
+  const xx=key==='lane'?200:key==='crowded'?150:215,yy=key==='restart'?200:213-t*17;
+  place('rider',xx,yy);$('track18').setAttribute('d','M'+xx+' 330V'+yy);
+  return;
+ }
+ if(key==='waitGreen'){show('vehicle',false);show('walker',true);place('walker',173+t*55,235)}
+ let x=215,y=275-t*19,r=0;
+ if(second){y=key==='again'?120:226-106*Math.min(1,t*1.6);r=key==='again'?90:90*Math.max(0,(t-.65)/.35)}
+ if(exit)y=174-t*116;
+ if(key==='straight')y=275-t*168;
+ if(key==='left'){x=215-84*t*t;y=275-94*t*(2-t);r=-90*t}
+ if(key==='right'){x=215;y=265-146*Math.min(1,t*1.25);r=90*Math.max(0,(t-.8)/.2)}
+ if(key==='hook'||key==='cross')y=278;
+ if(key==='walker')y=278-t*9;
+ place('rider',x,y,r);
+ $('track18').setAttribute('d',key==='left'?'M215 330V275Q215 '+y+' '+x+' '+y:'M215 330V'+y);
+ place('vehicle',287,49+t*33,180);place('alert',177,172);
+ if(key==='hook'){
+  place('vehicle',240-70*t*t,216-35*t,-88*t);place('alert',212,230);
+ }else if(key==='cross'){
+  place('vehicle',287-74*t*t,76+94*t,180+86*t);place('alert',206,191);
+ }else if(key==='cycle'){
+  place('otherBike',355-111*t,141,-90);place('alert',215,143);
+ }else if(key==='walker'){
+  place('walker',162+48*t,235);place('alert',215,198);
+ }else if(key==='again'){place('alert',348,127)}
+ else if(tee){place('vehicle',105+49*t,137,90)}
+ const green=['straight','left','right','second','exit','cross','hook','waitGreen'].includes(key);
+ $('otherRed18').setAttribute('fill',key==='again'?'#536772':'#ff665e');
+ $('otherGreen18').setAttribute('fill',key==='again'?'#69f7a3':'#3f6068');
+ $('red18').setAttribute('fill',green?'#536772':'#ff665e');
+ $('green18').setAttribute('fill',green?'#69f7a3':'#3f6068');
+}
+function lessonDraw18(){
+ const entry=D18.cases[index18],id=entry[0];
+ $('step18').textContent=String(index18+1).padStart(2,'0')+' / '+D18.cases.length;
+ $('sceneTitle18').textContent=entry[english?2:1];
+ $('sceneDetail18').textContent=entry[english?4:3];
+ $('pick18').selectedIndex=index18;
+ const src=D18.reference(id);
+ $('whyBody18').textContent=src[english?1:0];$('whyLink18').textContent=src[english?3:2]+' ↗';$('whyLink18').href=src[4];
+ $('source18').setAttribute('aria-expanded',String(!$('why18').hidden));
+ for(const el of document.querySelectorAll('.jump18 button'))el.setAttribute('aria-pressed',String(el.dataset.id===id));
+ const result=D18.scenario(id);
+ $('step18').nextElementSibling.textContent=D18.lessonOnly.has(id)?tr('教材のみ','Lesson only'):tr('模擬データ','Simulated');
+ $('words18').textContent=result?words18(result):tr('判定保留。周囲を直接確認してください。','Inconclusive. Check around you.');
+ $('voice18').toggleAttribute('data-caution',['hook','cross','cycle','walker','phone','bothCar','bothMoto','urgentPed','lane','blockedView'].includes(id));
+ diagram18(id,.32);
+ $('run18').toggleAttribute('data-playing',!!lesson18);
+ $('run18').textContent=lesson18?tr('デモを停止','Stop demo'):tr('音声デモを再生','Play with voice');
+ return result;
+}
+function lessonStop18(){
+ const prev=lesson18;lesson18=null;
+ if(prev){cancelAnimationFrame(prev.raf);clearTimeout(prev.timer);prev.player?.dispose();lessonDraw18()}
+}
+function lessonAdvance18(item){
+ if(lesson18!==item||document.hidden)return;
+ cancelAnimationFrame(item.raf);clearTimeout(item.timer);
+ item.player?.stop();
+ const id=lessonDraw18(),begin=performance.now();
+ const draw=now=>{
+  if(item!==lesson18)return;
+  const p=Math.min(1,(now-begin)/3400);
+  diagram18(id,p*p*(3-2*p));
+  if(p<1)item.raf=requestAnimationFrame(draw);
+ };
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)item.raf=requestAnimationFrame(draw);
+ const next=()=>{
+  if(item!==lesson18)return;
+  item.timer=setTimeout(()=>{
+   if(item!==lesson18)return;
+   if(!$('loop18').checked){lessonStop18();return}
+   if(index18===D18.cases.length-1){lessonStop18();$('run18').textContent=tr('最初から再生','Replay all');index18=-1;return}
+   index18++;lessonAdvance18(item);
+  },Math.max(650,4000-(performance.now()-begin)));
+ };
+ if(!id||!item.player?.play(words18(id),next)){
+  lessonStop18();$('words18').textContent=tr('音声を再生できません。設定を確認してください。','Audio unavailable. Check the sound settings.');
+ }
+}
+$('run18').onclick=async()=>{
+ if(lesson18){lessonStop18();return}
+ if(active)return;
+ if(index18<0)index18=0;
+ finishPreview();
+ const item=lesson18={player:clipAudio(english,words18('phone'))};
+ lessonDraw18();
+ if(!await item.player?.ready){
+  if(lesson18===item){lessonStop18();$('words18').textContent=tr('音声を準備できません。','Audio unavailable.')}
+  return;
+ }
+ if(lesson18===item){item.ready=true;lessonAdvance18(item)}
+};
+function sceneSelect18(i){
+ index18=i<0?0:i;
+ if(lesson18?.ready)lessonAdvance18(lesson18);else lessonDraw18();
+}
+$('skip18').onclick=()=>sceneSelect18((index18+1)%D18.cases.length);
+$('pick18').onchange=()=>sceneSelect18($('pick18').selectedIndex);
+$('toTest18').onclick=()=>{lessonStop18();$('pick').parentElement.scrollIntoView({block:'start'});$('parked').focus({preventScroll:true})};
+document.addEventListener('click',e=>{if(e.target.closest('#mm-listen-now,#open-learning,#view-help,#sampleConsent18,#start'))lessonStop18()},true);
+function setIntent(){
+ const hide=view!=='camera';
+ $('intent-box').hidden=$('trial18').hidden=hide;
+ $('intent-result').hidden=true;
+ if(hide)return;
+ if(index18<0)index18=0;
+ $('pick18').replaceChildren(...D18.cases.map((row,i)=>new Option((i+1)+'　'+row[english?2:1],i)));
+ $('terms18').href='./safety.html#'+(english?'en':'ja');
+ lessonDraw18();
+}
+function ask18(sample,loose=false,signal,manual=false){
+ const dlg=$('consent18'),p=$('participate18'),r=$('responsibility18'),ok=$('accept18');
+ if(dlg.open||signal?.aborted)return Promise.resolve(false);
+ p.checked=r.checked=false;ok.disabled=true;
+ $('sampleTag18').hidden=!sample;
+ $('cwhy18').textContent=manual?tr('内カメラをオフにしたため、顔の確認と後方の接近通知は使えません。','Front camera off. Face and rear traffic checks are unavailable.'):loose?tr('カメラの向きが不明です。外カメラを確認できない場合は中止します。','The test ends if rear orientation cannot be verified.'):tr('内カメラを利用できないため、顔や両目の確認はできません。','The front camera is unavailable. Face and eye checks will be off.');
+ ok.textContent=sample?tr('見本を閉じる','Close preview'):tr('同意して外カメラを開始','Agree and start rear camera');
+ p.onchange=r.onchange=()=>ok.disabled=!(p.checked&&r.checked);
+ return new Promise(resolve=>{
+  let done=false;
+  const finish=accepted=>{
+   if(done)return;done=true;
+   const answer=!!(accepted&&p.checked&&r.checked&&!sample&&!signal?.aborted&&!document.hidden);
+   signal?.removeEventListener('abort',cancel);
+   dlg.oncancel=null;ok.onclick=$('cancel18').onclick=null;
+   dlg.close();p.checked=r.checked=false;ok.disabled=true;resolve(answer);
+  };
+  const cancel=()=>finish(false);
+  $('cancel18').onclick=cancel;
+  ok.onclick=()=>{if(p.checked&&r.checked)finish(true)};
+  dlg.oncancel=e=>{e.preventDefault();cancel()};
+  signal?.addEventListener('abort',cancel,{once:true});
+  dlg.showModal();dlg.scrollTop=0;
+ });
+}
+$('sampleConsent18').onclick=()=>{finishPreview();ask18(true)};
+const reasons18={
+ denied:['カメラが許可されていません。端末のサイト設定を確認してください。','Camera permission denied. Check site settings.'],
+ busy:['カメラが使用中です。他のアプリを閉じて再度お試しください。','Camera busy. Close other camera apps and try again.'],
+ unavailable:['このブラウザではカメラを利用できません。Safari または Chrome で直接開いてください。','Camera unavailable. Open directly in Safari or Chrome.'],
+ direction:['外カメラの向きを確認できません。テストを終了しました。','Rear camera could not be verified. Test ended.'],
+ cancel:['同意せずに終了しました。外カメラは起動していません。','Cancelled. The rear camera was not started.'],
+ model:['顔の検出を準備できませんでした。再読み込みしてください。','Could not load the face detector. Reload the page.'],
+ obscured:['内カメラが暗いか、視界が遮られています。停止したまま明るさを確認してください。','The front view is too dark or obscured. Check it while stopped.'],
+ lost:['内カメラの映像が途切れたため、検知を終了しました。','Front camera interrupted. Test ended.'],
+ video:['カメラの映像を確認できず終了しました。','Camera video unavailable. Test ended.']
+};
+function guard18(s,on,kind){
+ if(active!==s)return;
+ $('guard18').hidden=!on;document.body.classList.toggle('check18',on);
+ if(!on)return;
+ const warning=kind==='phone'&&!!s.phone19;
+ $('guard18').toggleAttribute('data-warn',warning);
+ $('guardText18').textContent=warning?words18('phone'):({
+  checking:tr('内カメラを確認しています','Checking the front camera'),
+  preparing:tr('端末内で顔の検出を準備しています','Preparing on-device detection'),
+  unknown:tr('内カメラの映像を確認できません','Front view unclear'),
+  switching:tr('外カメラを準備しています','Preparing the rear camera'),
+  rearOnly:tr('外カメラのみで準備しています','Preparing rear-only mode'),
+  phone:tr('顔が映っているため確認を保留中です','Face in view · checks paused'),
+  partial:tr('顔の一部が映っています','A face may be visible'),
+  eyes:tr('顔と両目の位置を確認中','Checking face and eye positions'),
+  absent:tr('内カメラを確認しています','Checking the front camera')
+ }[kind]||tr('確認中です','Checking'));
+ $('guardSub18').textContent=kind==='phone'?tr('前方の解析は保留中です。顔が映らない状態が続くと、確認を再開します。','Road detection is on hold until the face is out of view.'):tr('安全な場所に停止したままお待ちください。映像は録画しません。','Remain stopped in a safe place. Video is not recorded.');
+}
+async function open18(s){
+ Test18.abort();Test18.start(s);const signal=s.abort.signal;
+ let warned=false;
+ const stopPhone19=()=>{
+  if(!s.phone19)return;
+  s.phone19=false;warned=false;
+  if(s.narrator?.finished===s.pendingPhone19)silence(s);
+ };
+ const observe19=window.MMReminder19.connect({signal,
+  enabled:$('selfie18').checked&&$('speed19').checked&&!$('speed19').disabled&&new URLSearchParams(location.search).get('test')!=='1',
+  canSpeak:()=>active===s&&s.voice&&s.detecting&&s.roadReady&&s.ready18&&!s.held&&!s.help&&!s.audioPending&&s.narrator&&!s.narrator.speaking&&!s.voiceError&&!s.phone19,
+  play:()=>{
+   s.phone19=true;warned=true;s.qa18.r.alerts++;
+   say(s,words18('phone'));
+   const pending=s.pendingPhone19=s.narrator.finished;
+   pending.then(()=>{if(s.pendingPhone19===pending){s.phone19=false;warned=false}});
+  },stop:stopPhone19});
+ const failed=e=>{if(active===s){s.qa18.reason=F18.errorType(e);stop(s,tr(...reasons18[s.qa18.reason]))}};
+ const report=kind=>{
+  if(active!==s)return;
+  if(kind==='phone'){
+   guard18(s,true,kind);notice(s,tr('前方の検知を保留中','Road detection on hold'));
+   if(!s.roadReady){clearTimeout(s.loadTimer);s.loadTimer=setTimeout(()=>stop(s,tr('確認を終了しました。','Camera check ended.')),120000)}
+   return;
+  }
+  if(['dual','single'].includes(kind)){
+   if(kind==='single')say(s,words18('single'));return;
+  }
+  guard18(s,true,kind);
+ };
+ function protect(on,kind){
+  if(active!==s)return;
+  if(on){s.back18?.clear();s.safety18?.clear()}
+  if(!s.roadReady){if(on)guard18(s,true,kind);return}
+  if(on){
+   if(!s.guarded){
+    s.generation++;s.guarded=true;clearTimeout(s.timer);clearTimeout(s.expire);s.rules.reset();s.autoDir.clear();s.junction.clear();s.analyzed=null;
+    if(!warned&&!s.narrator?.speaking)silence(s);
+    $('toggle').disabled=true;
+   }
+   guard18(s,true,kind);
+  }else if(s.guarded){
+   s.guarded=false;guard18(s,false);$('toggle').disabled=false;s.lastGood=performance.now();notice(s,s.label);
+   const ticket=++s.generation;
+   Promise.resolve(s.pending).catch(()=>{}).then(()=>{if(active===s&&s.ready18&&s.generation===ticket&&s.detecting)analyze(s)});
+  }
+ }
+ const cam=await F18.session({signal,observation:observe19,selfie:$('selfie18').checked,rear:feed,report,protect,failed,warningActive:()=>warned&&s.narrator?.speaking,
+   cleanFrame:(v,t)=>s.back18?.sample(v,t),disabled:()=>!s.detecting,consent:async (loose,manual)=>{
+    clearTimeout(s.loadTimer);const ok=await ask18(false,loose,signal,manual);
+    if(ok)s.loadTimer=setTimeout(()=>stop(s,tr('カメラの準備が時間切れになりました。','Camera setup timed out.')),60000);
+    return ok;
+   }});
+ if(active!==s){cam.close();throw new DOMException('Stopped','AbortError')}
+ s.qa18.r.mode=cam.mode;if(cam.mode!=='dual')s.qa18.r.back=0;
+ s.label=({dual:tr('内・外カメラで確認中','Both cameras active'),single:tr('内カメラは開始時のみ・後方通知なし','Front check only at startup · no rear alerts'),rearOnly:tr('外カメラのみ・顔の確認なし','Rear camera only · no face check')})[cam.mode];
+ clearTimeout(s.loadTimer);s.loadTimer=setTimeout(()=>stop(s,tr('解析の準備が時間切れになりました。','Detector setup timed out.')),60000);
+ if(cam.mode==='dual'&&$('backCheck18').checked){
+  s.back18=S18.rearMonitor({signal,disabled:()=>!s.detecting||s.guarded||s.help||s.held||active!==s||document.hidden||!s.ready18,
+  observed:()=>s.qa18.r.observations++,create:()=>openObjects(true),report:on=>{
+   s.qa18.r.back=on?2:-1;
+   if(active!==s)return;
+   s.label=on?tr('前方＋後方の接近を試験中・死角あり','Front + rear trial · blind spots remain'):tr('前方のみ・後方の接近は判定できません','Front road only · rear hazard checks unavailable');
+   if(!s.guarded)notice(s,s.label);
+   if(!on&&!s.narrator?.speaking&&!(s.currentPriority>=85))say(s,words18('blockedView'));
+  }});
+  s.label=tr('前方を確認中・後方の検知を準備中','Checking the road · preparing rear detection');
+ }else if(cam.mode==='dual')s.label=tr('前方と顔の確認のみ・後方検知オフ','Road and face checks · rear traffic off');
+ s.roadReady=true;guard18(s,false);
+ return cam;
+}
+
   var renderJunction = junctionPanel({ host: $("junction-body"), listen, finishPreview });
   $("junction").addEventListener("toggle", () => {
     if (!$("junction").open) finishPreview();
@@ -4933,6 +5680,7 @@ void main(){
   function notice(session, message) {
     if (active !== session) return;
     if (session.clipPaused && !session.held && message === session.label) message = tr("一時停止中", "Paused");
+    if(session.cross17)session.cross17.hint=null;
     status.textContent = [message, session.voiceError].filter(Boolean).join(" · ");
   }
   function silence(s) {
@@ -4967,8 +5715,13 @@ void main(){
     if (!s || active !== s) return;
     active = void 0;
     s.abort.abort();
+    if(!s.sample){
+     cameraOptions18(true);$("guard18").hidden=true;document.body.classList.remove("check18");
+     s.autoDir?.clear();s.junction?.clear();s.safety18?.clear();s.back18?.end();
+    }
     clearTimeout(s.next);
-    clearTimeout(s.mask);
+    clearTimeout(s.mask);clearTimeout(s.limit181);
+    if(s.fresh181){s.fresh181.prev?.fill(0);s.fresh181=null}
     clearTimeout(s.seekTimer);
     clearTimeout(s.fade);
     $("shield").hidden = $("street").hidden = true;
@@ -5008,14 +5761,13 @@ void main(){
       $("recap").textContent = tr("今回、アプリが見つけた候補　", "Possible matches in your run · ") + [...s.seen].join(" / ");
       $("recap").hidden = false;
     }
-    if (!s.sample) {
-      setIntent();
-      if (s.hasScan && currentMode() !== "wheelchair" && !document.hidden) {
-        const record = $("intent-result");
-        const chosen = (_e = s.reminder) == null ? void 0 : _e.prompt;
-        record.textContent = tr("撮影後の復習　", "After the camera test · ") + (chosen ? chosen.label + " · " + (s.turnSpoken ? tr("練習音声を再生しました。", "Reminder started.") : tr("自動の練習音声はありません。", "No automatic reminder.")) : "") + tr(" 方向を選んで停車中に復習できます。後方と進行の可否は判定しません。", " Choose a direction to review while stopped. Rear traffic and clearance cannot be determined.");
-        record.hidden = false;
-        if (chosen) setIntent(chosen.choice, false);
+    if(!s.sample){
+      setIntent();Test18.finish(s,message);
+      if(s.hasScan&&!document.hidden){
+       const record=$('intent-result');
+       const entries=s.events18||[];
+       record.textContent=tr('今回の注意ポイント　','This test · ')+(entries.length?entries.map(k=>S18.title(k,english)).join(' / '):tr('判定保留','Inconclusive'))+'\n'+tr('未検出でも安全とは限りません。後方や死角は直接確認してください。','Silence does not indicate safety. Check behind you and in blind spots.');
+       record.hidden=false;
       }
     }
     (_f = s.camera) == null ? void 0 : _f.close();
@@ -5036,6 +5788,7 @@ void main(){
     $("setup").hidden = false;
     $(s.sim ? "simulate" : s.sample ? s.entry : "start").focus({ preventScroll: true });
     if (s.sample) window.scrollTo(0, 0);
+    else if(!document.hidden)$("testHistory18").scrollIntoView({block:"center"});
     status.textContent = message || tr("解析を終了しました。", "Analysis stopped.");
   }
   function discCandidates({ width: w, height: h, data: d }) {
@@ -5176,6 +5929,115 @@ void main(){
       paintRegions();
     }
   }
+// Additional, synthetic scene only, narrow colour bands. No access to lamp
+// phase, positions, object ids or the renderer in this image test.
+function tinyHeads({data:d,width:w,height:h},ped){
+ const hi=Math.floor(h*.48),seen=new Uint8Array(w*hi),out=[];
+ const hue=i=>d[i*4]>212&&d[i*4+1]<93&&d[i*4+2]<90?1:d[i*4]<74&&d[i*4+1]>215&&d[i*4+2]>112&&d[i*4+2]<217?2:0;
+ function dark(x,y){
+  if(x<0||x>=w||y<0||y>=hi)return false;
+  let i=(Math.round(y)*w+Math.round(x))*4;
+  return d[i]<105&&d[i+1]<120&&d[i+2]<135;
+ }
+ for(let k=0;k<seen.length;k++){
+  const tone=hue(k);if(!tone||seen[k])continue;
+  let x=w,y=hi,r=0,b=0;
+  const q=[k];seen[k]=1;
+  for(let j=0;j<q.length;j++){
+   const a=q[j],u=a%w,v=a/w|0;
+   x=Math.min(x,u);r=Math.max(r,u);y=Math.min(y,v);b=Math.max(b,v);
+   for(let l=-1;l<=1;l++)for(let m=-1;m<=1;m++){
+    const p=a+l*w+m;
+    if(p>=0&&p<seen.length&&!seen[p]&&hue(p)===tone){seen[p]=1;q.push(p)}
+   }
+  }
+  const dx=r-x+1,dy=b-y+1,sz=Math.max(dx,dy);
+  if(q.length<(ped?4:7)||sz<3||sz>40||dx/dy<(ped?.22:.65)||dx/dy>1.45||q.length<dx*dy*(ped?.23:.56))continue;
+  const cx=(r+x)/2,cy=(y+b)/2,dir=tone===1?1:-1;
+  let n=0;
+  for(let a=1;a<=3.4;a+=.2)for(const off of [-.23,0,.23]){
+   if(ped?dark(cx+off*sz,cy+dir*a*.49*sz):dark(cx-dir*a*sz,cy+off*sz))n++;
+  }
+  if(ped&&q.length>dx*dy*.69)continue;
+  if(n<(ped?17:24))continue;
+  const bbox=ped?[cx-.85*sz,cy-(tone===1?.75:2)*sz,1.7*sz,2.75*sz]:[cx-(tone===1?3.65:.78)*sz,cy-.85*sz,4.43*sz,1.7*sz];
+  out.push({kind:'signal',bbox,color:tone===1?'red':'green',source:'demo-pixels',ped});
+ }
+ return out;
+}
+function lineState24(s,now){
+ const a=s.cross17;
+ if(!s.detecting)return 'off';
+ if(s.looking)return 'center';
+ if(!s.world.demoPhaseReady)return 'red';
+ if(s.narrator?.speaking)return 'voice';
+ if(s.markHeld)return 'mark';
+ if(!a.ready||!(now-a.checkedAt<1300)){
+  if(s.world.scale!==1&&s.world.scale!=null)return 'center';
+  if(['wait17','blocked17','cut17','stop','text-stop','no-entry'].includes(s.cue)||s.cue?.startsWith('path-'))return 'traffic';
+  return 'checking';
+ }
+ return 'move';
+}
+function lineUI24(s){
+ const a=s.cross17;
+ if(!a||active!==s||!s.world?.atLine||s.held||s.help||s.ended||s.changing)return;
+ const b=$('motion'),now=performance.now();
+ let k=lineState24(s,now);
+ if(k==='voice'){a.voiceAt??=now;if(now-a.voiceAt>10000)k='audio'}else delete a.voiceAt;
+ const enabled=k==='move'||k==='mark';
+ const label=k==='move'?tr('進む','Move'):k==='mark'?tr('確認','Check'):tr('待機','Wait');
+ if(b.textContent!==label)b.textContent=label;
+ b.disabled=!enabled;
+ if(a.hint!==k){
+   notice(s,{
+    off:tr('「検知」をオンにしてください。','Turn Detect on to check the signal.'),
+    center:tr('「正面」か ↑ で視点を戻してください。','Tap Center or press ↑ to face forward.'),
+    red:tr('赤信号です。停止して待ちましょう。','Red light. Wait here.'),
+    voice:tr('音声案内が終わるまでお待ちください。','Wait for the voice prompt to finish.'),
+    audio:tr('音声が止まったら「音声」をオフにしてください。','If audio stalled, turn Voice off.'),
+    traffic:tr('進路を確認中です。停止して待ちましょう。','Wait while the path is checked.'),
+    checking:tr('信号を再確認中です。停止して待ちましょう。','Rechecking the light. Wait here.'),
+    mark:tr('周囲を確認し「確認」を押してください。','Look around, then tap Check.'),
+    move:tr('信号と周囲を確認後、「進む」かスペースで再開。','Check all around, then tap Move or press Space.')
+   }[k]);a.hint=k;
+ }
+ clearTimeout(a.uiTimer);
+ a.uiTimer=setTimeout(()=>{if(s.cross17===a)lineUI24(s)},k==='move'?Math.max(1,Math.ceil(a.checkedAt+1300-now)):k==='voice'||k==='audio'?100:500);
+}
+function crossingGuide(s,pixels,items,result){
+ const a=s.cross17,w=s.world;
+ if(!a)return result;
+ if(a.passed)return result.priority>=70?result:{key:"traverse",priority:45,text:tr("交差点を直進中。曲がる車と横断者に注意。","Crossing. Watch for turning vehicles and people.")};
+ const heads=items.filter(i=>i.kind==='signal');
+ const light=heads[0];
+ const color=heads.length===1&&!light.multipleColors&&!light.multipleHeads&&(!light.signalContext||light.signalContext==='single')&&
+  !s.looking&&!['dark','stale','ambiguous'].includes(result.key)&&light.color;
+ const last=a.box;
+ const box=light?.bbox;
+ const stable=box&&last&&Math.abs(box[0]-last[0])<box[2]*.75&&Math.abs(box[1]-last[1])<box[3]*.8;
+ a.count=color&&color===a.color&&stable?a.count+1:1;a.color=color;a.box=box;
+ const waiting=w.atLine;
+ if(waiting&&(['wait17','blocked17','cut17','text-stop','stop','no-entry'].includes(result.key)||result.key.startsWith('path-'))){
+   a.ready=false;
+   if(result.signalChanged&&['wait17','blocked17'].includes(result.key))result.text=tr("赤から青の候補・進路に注意","Possible red to green · Watch ahead")+"\n"+result.text.split("\n").pop();
+   return result;
+ }
+ const red=color==='red'&&a.count>=2,green=color==='green'&&a.count>=2;
+ a.ready=waiting&&green;
+ a.checkedAt=a.ready?performance.now():0;
+ const phrase=(key,text)=>{
+  if(!s.narrator?.speaking&&!a[key]&&s.voice&&!s.audioPending){a[key]=true;return text}
+ };
+ if(red||waiting){
+  const label=red?tr("赤信号の候補","Possible red"):green?result.signalChanged?tr("赤から青に変化した可能性","Possible red to green"):tr("青信号の候補","Possible green"):tr("信号を確認中","Checking the signal");
+  const action=!waiting?tr("停止線の手前で止まりましょう。","Stop before the line."):green?tr((a.ped?"歩行者用信号と":"信号と")+"前後左右を確認。横断者や曲がる車に注意。","Check "+(a.ped?"the pedestrian signal":"your light")+" and all around. Watch for people and turning cars."):tr("手前で停止。信号と横断する人を確認。","Wait here. Check the signal and people crossing.");
+  const say=red?phrase('stopVoice',tr("停止線の手前で止まり、左右を確認。","Stop before the line and check both ways.")):green?phrase('checkVoice',tr("信号と、前後左右を確認。曲がる車に注意。","Check your signal and all around you. Watch for turning vehicles.")):undefined;
+  return {text:label+"\n"+action,key:red?'red':green?'green':'ambiguous',priority:green?65:95,say};
+ }
+ return result;
+}
+
   function render(s, items, result, latency, width, height) {
     var _a2, _b2;
     clearTimeout(s.expire);
@@ -5196,7 +6058,7 @@ void main(){
       const label = item.cue === "text-stop" ? tr("とまれ", "STOP") : item.kind === "sign" ? tr("標識候補", "Possible sign") : item.rider ? tr("自転車・乗員", "Bike + rider") : item.tentative ? tr("人？", "Person?") : labels[item.kind];
       if (!label || !Array.isArray(item.bbox) || !item.bbox.every(Number.isFinite)) continue;
       const [x, y, w, h] = item.bbox;
-      const key = item.cue === "text-stop" ? tr("路面の「とまれ」", "STOP marking (とまれ)") : label;
+      const key = s.cross17&&item.kind==="signal"&&["red","green"].includes(item.color)?(item.color==="red"?tr("赤信号","Red"):tr("青信号","Green")):item.cue === "text-stop" ? tr("路面の「とまれ」", "STOP marking (とまれ)") : label;
       counts.set(key, (counts.get(key) || 0) + 1);
       const color = colors2[item.rider ? "bicycle" : item.kind];
       if (s.sim && color && !item.tentative) regions.push([x / width, y / height, (x + w) / width, (y + h) / height, parseInt(color.slice(1), 16)]);
@@ -5230,7 +6092,7 @@ void main(){
       s.fade = setTimeout(() => checkOverlay(s, feed.currentTime), 240);
     }
     const observed = [...counts].map(([k, n]) => k + " ×" + n).join(" · ");
-    $("observed").textContent = observed ? tr("候補 ", "Possible ") + observed : tr("目視で確認", "Check directly");
+    $("observed").textContent = !s.sample&&result.key==="mixed"?tr("人・車","People and vehicles"):observed ? tr("候補 ", "Possible ") + observed : tr("目視で確認", "Check directly");
     $("latency").textContent = tr("解析 ", "Analysis ") + (latency / 1e3).toFixed(2) + tr(" 秒", " s");
     if (s.sample) {
       if (observed) {
@@ -5262,20 +6124,19 @@ void main(){
       s.summary.set(result.text, result.text);
       if (s.summary.size > 4) s.summary.delete(s.summary.keys().next().value);
     }
-    say(s, result.say);
-    if (!s.sample) {
-      s.hasScan = true;
-      if (s.reminder && s.voice && !s.voiceError) {
-        const reminder = s.reminder.update({ items, result, at: s.lastGood, busy: (_a2 = s.narrator) == null ? void 0 : _a2.speaking });
-        if (reminder) {
-          say(s, reminder.voice);
-          s.turnSpoken = !!((_b2 = s.narrator) == null ? void 0 : _b2.speaking);
-        }
+    if(!s.sample){
+      Test18.frame(s,result,latency);s.hasScan=true;
+      if(result.say){s.currentPriority=result.priority;s.priorityKey18=result.key}
+      if(result.key.startsWith('safety-')&&result.say){s.events18.push(result.key.slice(7));if(s.events18.length>8)s.events18.shift()}
+      if(result.key.startsWith("junction-")){
+       s.events18.push(result.key.slice(9));if(s.events18.length>8)s.events18.shift();
       }
     }
+    say(s, result.say);
+    if(s.cross17)lineUI24(s);
     s.expire = setTimeout(() => {
       var _a3, _b3;
-      if (active !== s) return;
+      if (active !== s || s.cross17 && s.world?.atLine && s.world.time>=23) return;
       if (s.sim && ((_a3 = s.world) == null ? void 0 : _a3.frame) === s.analyzed) {
         resetDisplay(tr("左右を見たり、最初に戻って試せます。", "Look left or right, or reset the scene."));
         $("source-label").textContent = tr("停止中", "Stopped");
@@ -5283,15 +6144,69 @@ void main(){
       $("advice").dataset.cue = "waiting";
       if (s.sample && !s.sim) $("source-label").textContent = tr("映像の更新待ち", "Waiting for video");
       s.rules.reset(false);
-      (_b3 = s.reminder) == null ? void 0 : _b3.clear();
+      s.junction?.clear();s.autoDir?.clear();
       if (!s.sample) silence(s);
     }, 1400);
+  }
+  // The media clock can stay at zero for a live MediaStream. Only accept
+  // new frames, never advance detection on a timer or currentTime alone.
+  function cameraFrame181(s,now) {
+    const track=s.camera?.track;
+    if(!track||track.readyState!=='live'||track.muted||feed.paused||feed.seeking||feed.readyState<2||!feed.videoWidth||!feed.videoHeight)return null;
+    const f=s.fresh181||(s.fresh181={seq:0,decoded:0,presented:0,count:0,clock:-1});
+    let decoded=0;
+    try{
+      const q=feed.getVideoPlaybackQuality?.();
+      decoded=Math.max(0,(q?.totalVideoFrames||0)-(q?.droppedVideoFrames||0),feed.webkitDecodedFrameCount||0);
+    }catch{}
+    const live=(s.frameTime!=null&&now-s.frameTime<1000&&s.seq181>f.seq);
+    const presented=s.presented181||0;
+    const clock=feed.currentTime;
+    const changed=(live&&(presented>f.presented||s.lastFrame>f.media||!presented)) || decoded>f.decoded;
+    const advanced=Number.isFinite(clock)&&clock>f.clock;
+    if(!changed&&!advanced)return null;
+    // Workaround for a missing callback AND absent frame counters. Require
+    // actual sample changes along with an advancing video clock. No storage.
+    let different=false;
+    if(!changed||!f.count||!decoded&&!presented){
+      try{
+        if(!f.g){
+         const c=document.createElement('canvas'); c.width=48;c.height=32;
+         f.g=c.getContext('2d',{willReadFrequently:true,alpha:false});
+        }
+        f.g.drawImage(feed,0,0,48,32);
+        const d=f.g.getImageData(0,0,48,32).data;
+        f.g.clearRect(0,0,48,32);
+        if(f.prev){
+         let n=0;
+         for(let i=0;i<d.length;i+=4)if(Math.abs(d[i]-f.prev[i])+Math.abs(d[i+1]-f.prev[i+1])+Math.abs(d[i+2]-f.prev[i+2])>3&&++n>=6){different=true;break}
+         f.prev.fill(0);
+        }
+        f.prev=d;
+      }catch{}
+    }else if(f.prev){f.prev.fill(0);f.prev=null}
+    f.clock=clock;f.seq=s.seq181||0;f.presented=presented;f.decoded=decoded;f.media=s.lastFrame;
+    if(!changed&&!different)return null;
+    return ++f.count;
+  }
+  function cameraLost181(s,code,ja,en){
+    if(active!==s)return;
+    if(s.qa18)s.qa18.reason=code;
+    stop(s,tr(ja,en));
+  }
+  function stalled181(s){
+    const t=s.camera?.track;
+    if(!t||t.readyState==='ended')return cameraLost181(s,'ended','外カメラが切断されました。','Road camera disconnected.');
+    if(t.muted)return cameraLost181(s,'muted','外カメラから映像が届きません。','Road camera signal lost.');
+    if(feed.paused)return cameraLost181(s,'paused','外カメラの再生が停止しました。','Road camera playback paused.');
+    return cameraLost181(s,'frameStall','外カメラの映像の更新を確認できず、検知を終了しました。','No fresh road frames. Test ended.');
   }
   function watch(s) {
     if (!feed.requestVideoFrameCallback) return;
     const next = (_, data) => {
       if (active !== s) return;
       checkOverlay(s, data.mediaTime);
+      s.seq181=(s.seq181||0)+1;s.presented181=data.presentedFrames;
       s.lastFrame = data.mediaTime;
       s.frameTime = performance.now();
       s.tick = feed.requestVideoFrameCallback(next);
@@ -5350,20 +6265,24 @@ void main(){
   }
   async function analyze(s) {
     var _a2;
-    if (!s.detecting || s.held || s.changing || s.waiting || s.help || s.clipPaused || s.scrubbing) return;
+    if (s.guarded || !s.detecting || s.held || s.changing || s.waiting || s.help || s.clipPaused || s.scrubbing) return;
     const generation = s.generation;
     if (active !== s) return;
     if (document.hidden) return stop(s);
     const start = performance.now();
     const source = s.sim ? $("world") : feed;
-    const stamp = s.sim ? s.world.frame : s.stepping ? s.presented : s.sample || !feed.requestVideoFrameCallback ? feed.currentTime : s.lastFrame;
-    if (!s.sim && (!s.stepping && feed.paused || feed.seeking || feed.readyState < 2 || !feed.videoWidth || !feed.videoHeight || stamp == null || !s.sample && start - s.frameTime > 1e3) || stamp === s.analyzed) {
+    const stamp = s.sim ? s.world.frame : s.stepping ? s.presented : s.sample ? feed.currentTime : cameraFrame181(s,start);
+    if (!s.sim && (!s.stepping && feed.paused || feed.seeking || feed.readyState < 2 || !feed.videoWidth || !feed.videoHeight || stamp == null) || stamp === s.analyzed && !s.world?.atLine) {
+      if(!s.sample && start-s.lastGood>8000)return stalled181(s);
+      if(!s.sample && feed.paused && !s.resume181 && s.camera?.track.readyState==='live'){
+        s.resume181=true;feed.play().catch(()=>{});
+      }
       if (!s.sim && start - s.lastGood > 8e3) return stop(s, tr("映像が途切れました。安全な場所で再開してください。", "Video interrupted. Restart while stopped."));
       s.timer = setTimeout(() => analyze(s), 150);
       return;
     }
     s.analyzed = stamp;
-    s.sampleTime = s.sim ? s.world.time : stamp;
+    s.sampleTime = s.sim ? s.world.time : s.sample ? stamp : feed.currentTime;
     if (s.sim) s.samplePose = s.world.pose;
     if (s.sim) s.lensTicket = s.lookTicket;
     s.samplePan = s.sim ? s.world.pan : 0;
@@ -5375,11 +6294,12 @@ void main(){
       if (s.frame.width !== w || s.frame.height !== h) {
         s.frame.width = w;
         s.frame.height = h;
-        s.rules.reset(false);
+        s.rules.reset(false);s.junction?.clear();s.autoDir?.clear();
       }
       paint2(s.ctx, source, w, h);
       const pixels = s.ctx.getImageData(0, 0, w, h);
-      const dark = hasLowLight(pixels);
+      const rawDark=hasLowLight(pixels),lighting=s.light18?.read(rawDark,start);
+      const dark=s.sample?rawDark:lighting!=='ok';
       const extra = dark ? [] : scanUpper(s, source, w, h);
       let items = [];
       if (!dark) {
@@ -5390,25 +6310,76 @@ void main(){
         items = await s.pending;
       }
       if (active !== s || document.hidden || generation !== s.generation || s.ended) return;
+      if(s.cross17 && start<s.refresh18){s.timer=setTimeout(()=>analyze(s),10);return}
+      if(s.cross17&&!dark){
+        const found=s.cross17.passed?[]:tinyHeads(pixels,s.cross17.ped);
+        if(s.cross17.ped){
+          // Vehicle lights do not authorize the pedestrian route.
+          items=items.filter(i=>i.kind!=='signal');
+        }
+        if(!s.cross17.ped&&found.length===1){
+          // In the one-head exercise, an unclassified detector rectangle
+          // cannot establish a second light. Preserve all actual conflicts.
+          items=items.filter(i=>i.kind!=='signal'||i.color!=='unknown'||i.multipleColors||i.multipleHeads);
+          for(const i of items)if(i.kind==='signal'&&i.signalContext==='multiple')i.signalContext='single';
+        }
+        items=mergeSignals(items,found);
+      }
       const now = performance.now(), latency = now - start;
       if (s.sim && s.lookTicket !== s.lensTicket) {
         s.timer = setTimeout(() => analyze(s), 70);
         return;
       }
-      const result = s.rules.update({ items, width: w, height: h, now, latency, dark, speaking: (_a2 = s.narrator) == null ? void 0 : _a2.speaking, looking: s.looking });
+      if(dark||latency>350){s.autoDir?.clear();s.junction?.clear()}
+      const flow=s.autoDir&&!dark&&latency<=350?s.autoDir.step(pixels,start,items):null;
+      if(s.junction){
+       if(flow==='left'||flow==='right'){
+        if(!s.panning18)s.rules.reset(true);
+        s.panning18=true;
+       }else if(s.panning18){s.panning18=false;s.rules.reset(true)}
+      }
+      // Use the same rider association for motion, junction, front/rear
+      // conflict and the overlay. Keep raw items intact for labels and signs.
+      const tracked=items.some(o=>o.kind==='bicycle')&&items.some(o=>o.kind==='person')?displayCandidates(items,w,h):items;
+      const result = s.rules.update({ items, tracked,activePriority:s.currentPriority,width: w, height: h, now, latency, dark,pan:flow==='left'||flow==='right', pauseAdvice:!s.sample&&/^(junction-|safety-)/.test(s.priorityKey18||'')&&s.currentPriority<94, speaking: (_a2 = s.narrator) == null ? void 0 : _a2.speaking, looking: s.looking });
       if (!dark) for (const p of discCandidates(pixels)) {
         if (!items.some((q) => q.kind === "sign" && overlaps(q.bbox, p.bbox))) items.push({ kind: "sign", cue: p.kind, bbox: p.bbox });
       }
-      render(s, items, readMarkAdvice(s, pixels, items, result), performance.now() - start, w, h);
-      const period = s.eco ? 470 : 285;
+      let output18=crossingGuide(s,pixels,items,readMarkAdvice(s, pixels, items, result));
+      if(s.junction&&flow&&latency<=350&&!dark){
+        const observation=J18.observe(tracked,w,h,J18.markings(pixels));
+        const busy=s.narrator?.speaking?(s.currentPriority>=93?'urgent':true):false;
+        const k=s.junction.step(observation,start,flow,result,busy);
+        if(k)output18=J18.combine(k,result,english);
+      }
+      if(!s.sample){
+       if(dark){output18={key:'dark',priority:94,text:tr('暗所のため判定保留','Too dark to assess')+'\n'+words18('low'),say:lighting==='warn'?words18('low'):''}}
+       if(dark||latency>350||['dark','stale'].includes(result.key)){s.back18?.clear();s.safety18.clear()}
+       else{
+        const now18=performance.now(),inVoice=!!s.narrator?.speaking;
+        const key18=result.key,high=['red','yellow','ambiguous','stop','text-stop','no-entry'].includes(key18);
+        const lower=inVoice&&/^(junction-|safety-)/.test(s.priorityKey18||'')&&s.currentPriority<94;
+        if(inVoice&&((high&&/^(junction-|safety-)/.test(s.priorityKey18||''))||lower&&result.priority>=91))silence(s);
+        const recent=s.back18?.current(now18)||'';
+        const safety=s.safety18.step(tracked,w,h,start,recent,result,{busy:s.narrator?.speaking,priority:s.currentPriority,locked:['red','yellow','ambiguous','stop','text-stop'].includes(s.priorityKey18)});
+        if(safety.id){
+         const candidate=S18.describe(safety.id,english);
+         if(candidate.priority>(output18.priority||0))output18=candidate;
+        }else if(safety.hush&&(output18.priority||0)<94&&!high&&!output18.key.startsWith('junction-')&&output18.key!=='cut17'&&!output18.key.startsWith('path-')&&!(output18.key==='person'&&output18.priority===93))output18={...output18,say:''};
+       }
+      }
+      if(s.guarded)return;
+      render(s, items, output18, performance.now() - start, w, h);
+      const period = s.world?.atLine&&s.world.time>=23?850:s.eco?470:285;
       s.timer = setTimeout(() => analyze(s), Math.max(s.eco ? 150 : 60, period - latency));
     } catch {
+      if(generation===s.generation&&!s.sample)return cameraLost181(s,'analysisError','前方の解析に失敗しました。案内を終了しました。','Road analysis failed. Test ended.');
       if (generation === s.generation) stop(s, tr("解析が中断されました。案内は停止しています。", "Analysis failed. Guidance has stopped."));
     }
   }
   async function begin(sample, sim = false, entry = "sample") {
     var _a2, _b2, _c, _d;
-    if (active || document.hidden || !sample && !$("parked").checked) return;
+    if (active || document.hidden || !sample && (view!=="camera"||!$("parked").checked)) return;
     finishPreview();
     const frame = document.createElement("canvas");
     const s = active = {
@@ -5425,7 +6396,8 @@ void main(){
       voice: $("voice").checked,
       eco: $("eco").checked,
       label: sim ? tr("枠はアプリが検出した候補です", "Boxes show possible matches") : sample ? tr("ビデオ走行デモを解析中", "Scanning ride video") : tr("停車テスト中・移動中は見ない、触らない", "Stationary test · Eyes off the screen when moving"),
-      reminder: sample ? null : turnReminder(currentMode(), intent, english),
+      autoDir: sample?null:J18.flowReader(),
+      junction: sample?null:J18.guide(currentMode()),safety18:sample?null:S18.control(),light18:sample?null:S18.lightGate(),events18:[],
       rules: createLiveRules({ mode: currentMode(), english, interrupt: !sample })
     };
     document.body.classList.add("running");
@@ -5474,14 +6446,15 @@ void main(){
           say(s, tr("試作版です。周囲を直接確認してください。", "Demo only. Look around you."));
       });
     }
-    s.loadTimer = setTimeout(() => stop(s, tr("準備がタイムアウトしました。保存データとカメラの設定を確認。", "Setup timed out. Check offline data and camera permissions.")), 6e4);
+    s.loadTimer = setTimeout(() => stop(s, tr("準備がタイムアウトしました。通信とカメラの設定を確認してください。", "Setup timed out. Check your connection and camera permissions.")), 6e4);
     try {
       if (sample && !sim) {
         await mediaPack();
         if (active !== s) return;
         s.url = localFile("clip-clean-v041.mp4", "video/mp4");
       } else if (!sample) {
-        s.camera = await openCamera(feed, { signal: s.abort.signal });
+        try{s.camera=await open18(s)}
+        catch(e){if(active===s){if(s.qa18)s.qa18.reason=F18.errorType(e);stop(s,tr(...reasons18[F18.errorType(e)]))}return}
         if (active !== s) return s.camera.close();
         s.mask = setTimeout(() => {
           if (active !== s) return;
@@ -5491,7 +6464,7 @@ void main(){
         const track = s.camera.stream.getVideoTracks()[0];
         if (!track || track.readyState === "ended" || ((_b2 = track.getSettings) == null ? void 0 : _b2.call(track).facingMode) === "user")
           return stop(s, tr("前方を映せる背面カメラを確認してください。", "Check the rear camera and its direction."));
-        track.addEventListener("ended", () => stop(s, tr("カメラが切断されました。", "Camera disconnected.")), { once: true });
+        track.addEventListener("ended", () => cameraLost181(s,'ended','外カメラが切断されました。','Road camera disconnected.'), { once: true });
       }
       if (active !== s) return;
       if (!s.eco) await largeModel();
@@ -5530,7 +6503,8 @@ void main(){
       clearTimeout(s.loadTimer);
       notice(s, s.label);
       s.lastGood = performance.now();
-      $("quick-help").disabled = $("toggle").disabled = false;
+      $("quick-help").disabled = false;$("toggle").disabled=!!s.guarded;
+      s.ready18=true;s.back18?.start();
       playerState(s);
       watch(s);
       await analyze(s);
@@ -5542,6 +6516,7 @@ void main(){
   }
   var preview;
   function finishPreview() {
+    lessonStop18();
     var _a2, _b2;
     if (preview) {
       (_a2 = preview.player) == null ? void 0 : _a2.dispose();
@@ -5610,9 +6585,12 @@ void main(){
       paintRegions();
       return;
     }
+    if(s.guarded)return;
     const ticket = ++s.generation;
-    s.detecting = !s.detecting;
-    (_a2 = s.reminder) == null ? void 0 : _a2.clear();
+    if(s.cross17){s.cross17.ready=false;s.cross17.count=0;}
+    s.autoDir?.clear();s.safety18?.clear();s.back18?.clear();s.detecting = !s.detecting;
+    if(s.cross17)lineUI24(s);
+    s.junction?.clear();
     clearTimeout(s.timer);
     clearTimeout(s.expire);
     s.lastMatch = null;
@@ -5642,6 +6620,7 @@ void main(){
     if (!(s == null ? void 0 : s.sample) || !s.lastMatch || s.changing || s.ended) return;
     if (s.held) {
       s.held = false;
+      if(s.cross17){s.cross17.ready=false;s.cross17.count=0;lineUI24(s)}
       playerState(s);
       if (s.sim) {
         for (const btn of $("drive").children) btn.disabled = false;
@@ -5712,7 +6691,7 @@ void main(){
     const mode = currentMode();
     if (!file) {
       $("home").href = tr("./index.html", "./en.html") + "?mode=" + mode;
-      $("record").href = $("home").href + "#capture";
+      $("record").href = "./device-check.html?lang="+(english?"en":"ja");
     }
     $("mode").dataset.index = String(radios.indexOf(modeRadio()));
     $("mode-note").textContent = modeNote(mode, english);
@@ -5752,7 +6731,8 @@ void main(){
     if (active !== s || !s.ended || s.changing) return;
     const menu = $("street");
     const next = menu.options[(menu.selectedIndex + 1) % menu.options.length].value;
-    loadStreet(s, false, next, true);
+    if(s.cross17)s.next=setTimeout(()=>loadStreet(s,false,next,true),2300);
+    else loadStreet(s, false, next, true);
   }
   async function finishGuide(s, arrival = false) {
     var _a2;
@@ -5781,6 +6761,7 @@ void main(){
     const ticket = ++s.generation;
     const current = () => active === s && ticket === s.generation;
     $("quick-help").disabled = $("toggle").disabled = true;
+    s.cross17=district==="crossing"?{ped:currentMode()==='wheelchair'}:null;
     s.markDone = s.markHeld = s.markSpoken = false;
     s.changing = true;
     s.ended = false;
@@ -5840,12 +6821,21 @@ void main(){
         signal: s.abort.signal,
         onError: failed,
         onFrame: (time, pan2) => checkOverlay(s, time, pan2),
-        onChange: ({ moving, ended, look }) => {
+        onChange: ({ moving, ended, look,refreshSignal }) => {
           if (active !== s || s.world !== world) return;
+          if(refreshSignal && s.cross17 && !s.held){
+            s.cross17.ready=false;s.cross17.count=0;s.refresh18=performance.now();
+            if(s.detecting){
+             silence(s);resetDisplay(tr("信号を再確認中。停止して待ちましょう。","Rechecking the signal. Wait here."));$("advice").dataset.cue='waiting';
+             $("observed").textContent='';boxes.style.opacity="0";paintRegions();
+            }
+          }
+          if(s.cross17&&s.looking!==(look!==0)){s.cross17.ready=false;s.cross17.count=0;s.cross17.box=null;s.lookTicket=(s.lookTicket||0)+1;}
           s.looking = look !== 0;
           $("motion").textContent = ended ? tr("到着", "End") : moving ? tr("止まる", "Brake") : tr("進む", "Move");
           $("motion").disabled = ended || s.held;
           $("motion").toggleAttribute("data-parked", !moving);
+          if(s.cross17)lineUI24(s);
           $("left").setAttribute("aria-pressed", String(look > 0));
           $("right").setAttribute("aria-pressed", String(look < 0));
           $("left").textContent = look > 0 ? tr("正面", "Ahead") : tr("← 左", "← Left");
@@ -5856,6 +6846,12 @@ void main(){
             $("hold").disabled = true;
             clearTimeout(s.timer);
             clearTimeout(s.expire);
+            if(s.cross17){
+              resetDisplay(tr("交差点を渡り終えました。","You reached the far side."));
+              $("advice").dataset.cue='crossed';
+              $("source-label").textContent=tr("交差点デモ終了","Crossing complete");
+              boxes.style.opacity="0";paintRegions();
+            }
             notice(s, tr("到着。次のシーンで停止します。", "End of street. The next starts stopped."));
             nextStreet(s);
           }
@@ -5901,6 +6897,19 @@ void main(){
       }
       s.markDone = true;
       s.markHeld = false;
+      if(s.cross17&&s.world.atLine){s.cross17.ready=false;s.cross17.count=0;lineUI24(s);return}
+    }
+    if(s.cross17&&s.world.atLine){
+      if(!s.detecting){
+        notice(s,tr("検出をオンにして、信号と周囲を確認してください。","Turn detection on and check the signal and your surroundings."));
+        return;
+      }
+      if(!s.world.demoPhaseReady||!s.cross17.ready||!(performance.now()-s.cross17.checkedAt<1300)||s.narrator?.speaking||s.looking){
+        notice(s,tr("停止中。正面を向き、信号と周囲を確認。案内が終わるまで待ちましょう。","Stopped. Face forward, check the light and surroundings and wait for the prompt to finish."));
+        return;
+      }
+      s.cross17.passed=true;
+      notice(s,tr("交差点を直進中。曲がる車と横断者に注意。","Crossing. Watch for people and turning vehicles."));
     }
     s.world.toggle();
     if (s.waiting) {
@@ -6044,6 +7053,7 @@ void main(){
     return (s == null ? void 0 : s.world) && !s.held && !s.changing && !s.help && !s.ended && !document.body.classList.contains("zoomed");
   }
   function lookAt(s, x, y) {
+    if(s.cross17){s.cross17.ready=false;s.cross17.count=0;lineUI24(s)}
     s.lookTicket = (s.lookTicket || 0) + 1;
     s.world.look(x, y);
     s.rules.reset(false);
@@ -6069,6 +7079,7 @@ void main(){
   function lens(s, n) {
     if (!canLook(s)) return;
     s.world.lens(n);
+    if(s.cross17){s.cross17.ready=false;s.cross17.count=0;lineUI24(s)}
     s.lookTicket = (s.lookTicket || 0) + 1;
     boxes.style.opacity = "0";
     paintRegions();
@@ -6270,6 +7281,8 @@ void main(){
       tr("左右のボタンで視点を変え、もう一度押すと正面へ。キーボードでは ← → で左右、↑ で正面。", "Tap Left or Right to look around, then tap again to face forward. On a keyboard use ← → and ↑."),
       tr("1本指で上下左右、2本指で拡大・縮小。正面で向きと倍率を戻します。", "Drag to look around. Pinch to zoom. Center resets direction and zoom."),
       tr("「駅前の商店街」で路面の「とまれ」を検出すると、赤枠が付き、デモが停止します。案内後に周囲を確認し「進む」で再開します。", "In Station, detecting the white STOP lettering pauses the demo and adds a red box. Check your surroundings and tap Move after the prompt."),
+      tr("交差点では停止線の手前で自動停止します。信号が青に変わったら、前後左右と横断者を確認し、正面に戻して音声の後に「進む」。向こう側で終了します。", "The intersection demo stops before the line. When the light changes to green, check all around for people and traffic. Face forward and tap Move after the prompt. The scene ends on the far side."),
+      tr("信号は120秒周期を想定し、赤の残り18秒から始まる教材です。操作待ちでは時間が止まります。実際の信号の予測には使えません。", "This exercise starts 18 seconds before red ends in a model 120-second cycle. Time pauses for input. It cannot predict real traffic lights."),
       tr("ワイヤーは3Dモデルの三角形を表示します。検出には常にカラー映像を使用します。「見比べる」で同じコマを固定して切り替えられます。", "Wireframe shows mesh triangles. Detection always uses the color view. Tap Compare to switch views on the same detected frame."),
       tr("スペースは横を見ていれば正面へ。正面では進む・止まる。次の場面は音声の終了後に停止状態で始まります。", "Space looks forward from a side view, otherwise it toggles motion. Each new street starts stopped after the voice finishes.")
     ] : key === "video" ? [
@@ -6277,11 +7290,12 @@ void main(){
       tr("一時停止、5秒戻し、再生バーで見たい場面を探せます。停止中に位置を変えたら再生して検知を再開。", "Pause, go back five seconds, or drag the timeline. Play again to restart detection after seeking while paused.")
     ] : [
       tr("安全な場所に止まり、端末を固定。停車確認後にカメラを許可し、前方を確認します。", "Stop somewhere safe and mount the phone. Confirm you are parked, allow camera access and check the view."),
-      tr("5秒で映像を隠します。検知OFFだけではカメラは閉じません。終了またはヘルプでカメラを閉じます。", "The view hides after 5 seconds. Detection OFF keeps the camera open. Stop or Help closes it."),
+      tr("外カメラの映像は5秒で隠れます。検知OFFだけではカメラは閉じません。終了またはヘルプでカメラを閉じます。", "The view hides after 5 seconds. Detection OFF keeps the camera open. Stop or Help closes it."),
       tr("公道での判断には使えません。走行中は画面を見たり操作したりしないでください。", "Do not rely on this on public roads or view or touch the screen while moving.")
     ];
-    if (key === "camera" && currentMode() !== "wheelchair") instructions.push(
-      tr("停車中に直進・左折・右折を選びます。右折は二段階。方向は推定しません。終了後は候補がなくても音声で復習できます。", "Choose a direction before starting. Right turns use two stages. After the test, review a direction even if no signal was found.")
+    if(key==="camera")instructions.push(
+      tr("方向は自動推定です。正確な進路、発進の可否、画面を見ているかは判断できません。","Direction is estimated. The app cannot infer intentions, permission to go, or gaze."),
+      tr("顔が映ると解析を保留します。画面への注意音声は任意で、移動と顔・両目の位置を続けて確認できた場合に限ります。同時使用できない場合は開始時のみ確認します。内カメラがない場合やオフの場合は参加と自己責任への同意が必要です。","A face pauses analysis. Optional screen reminders need ongoing movement and face landmarks. Single-camera browsers check only at startup. If a front camera is off or unavailable, two confirmations are required.")
     );
     if (key !== "camera") instructions.push(
       tr("検知スイッチで解析を切り替えます。「見比べる」では同じコマの検出枠だけを表示・非表示にできます。", "The switch controls detection. In Compare, it toggles boxes on a frozen frame."),
@@ -6417,21 +7431,28 @@ void main(){
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+      if($("consent18").open)$("cancel18").click();
+      $("parked").checked=false;$("start").disabled=true;
       finishPreview();
       stop(active);
     }
   });
   window.addEventListener("pagehide", () => {
+    if($("consent18").open)$("cancel18").click();
+    $("parked").checked=false;$("start").disabled=true;
     finishPreview();
     stop(active);
   });
   var stored = "loading";
+  navigator.serviceWorker?.addEventListener("message",e=>{if(e.data?.type==='mm17-status'){stored=e.data.off?'paused':'ok';storageLabel();}});
   function storageLabel() {
-    $("storage").textContent = stored === "ok" ? tr("オフライン用データを保存済み", "Offline data saved") : stored === "unsupported" ? tr("このブラウザでは保存できません。オンラインで開くか、PCの単体版を使ってください。", "Offline installation is unavailable. Open online or use the standalone file on a computer.") : stored === "loading" ? tr("初回データを保存中…", "Saving the offline files…") : tr("オフライン保存を確認できません。空き容量とブラウザ設定を確認してください。", "Offline storage unconfirmed. Check free space and browser settings.");
+    $("mm-manage").href="./live.html?lang="+document.documentElement.lang+"#phone";
+    if(stored==="paused"){$("storage").textContent=tr("自動保存は停止中です。「アプリの管理」から再保存できます。","Automatic saving is off. Open Manage app to save again.");return;}
+    $("storage").textContent = stored === "ok" ? tr("オフライン用データを保存済み", "Offline data saved") : stored === "unsupported" ? tr("このブラウザでは起動時に通信が必要です。", "This browser needs a connection to start.") : stored === "loading" ? tr("初回データを保存中…", "Saving the offline files…") : tr("オフライン保存を確認できません。空き容量とブラウザ設定を確認してください。", "Offline storage unconfirmed. Check free space and browser settings.");
   }
   async function install() {
     if (file) return;
-    if (!("serviceWorker" in navigator) || !window.isSecureContext) {
+    if (!("serviceWorker" in navigator)) {
       stored = "unsupported";
       storageLabel();
       return;
@@ -6465,11 +7486,11 @@ void main(){
         const t = setTimeout(() => resolve(false), 6e3);
         channel.port1.onmessage = (e) => {
           clearTimeout(t);
-          resolve(e.data === "056");
+          resolve(e.data);
         };
         reg.active.postMessage("offline-version", [channel.port2]);
       });
-      stored = ok ? "ok" : "unconfirmed";
+      stored = ok==="paused"?"paused":ok==="056"?"ok":"unconfirmed";
     } catch (e) {
       stored = (e == null ? void 0 : e.name) === "SecurityError" ? "unsupported" : "unconfirmed";
     }
@@ -6480,7 +7501,7 @@ void main(){
     if (active) return;
     finishPreview();
     english = !english;
-    translate();
+    $("parked").checked=false;$("start").disabled=true;translate();
     try {
       localStorage.setItem("brc.live.lang", english ? "en" : "ja");
     } catch {
@@ -6536,12 +7557,12 @@ void main(){
   }
   async function prepare() {
     await install();
-    if (file || stored === "ok" && navigator.serviceWorker.controller) return;
+    if (file || stored==="unsupported" || stored==="paused" || stored === "ok" && navigator.serviceWorker.controller) return;
     await Promise.all([pack("media", "clip-clean-v041.mp4"), pack("weights0", "tiny0"), pack("weights1", "tiny1")]);
   }
   var _a, _b;
   if (!((_a = globalThis.brcData) == null ? void 0 : _a["river.bin"]) || !((_b = globalThis.brcData) == null ? void 0 : _b["guide-ja-v051.mp3"]) || !globalThis.brcBytes) {
-    $("boot").textContent = tr("データを読み込めません。初回保存をやり直してください。", "Missing offline data. Reload to save the complete app.");
+    $("boot").textContent = tr("データを読み込めません。通信を確認し、再読み込みしてください。", "Could not load the app. Check your connection and reload.");
   } else {
     $("boot").hidden = true;
     $("play-video").disabled = $("simulate").disabled = $("sample").disabled = $("preview").disabled = false;
@@ -6574,7 +7595,7 @@ void main(){
     if (pref.get("embed") === "1" && parent !== window) try {
       if (parent.mmDemoHost) {
         window.mmUnlocked = parent.mmDemoHost.take(window);
-        $("native-ja").checked = pref.get("tts") !== "0";
+        $("native-ja").checked = pref.get("tts") === "1";
         $("voice").checked = pref.get("voice") !== "0";
         embedded = true;
       }
